@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>年末ジャンボシミュレーター｜1等が当たるまで何年かかる？無料で確率を体験</title>
+    <meta name="description" content="年末ジャンボ2026を「当たるまで買い続けたら何年・いくらかかるか」で試す、非公式・無料の仮想シミュレーション。実際の購入はできません。" />
+    <meta property="og:url" content="https://kakugen-labo.github.io/jumbo/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="年末ジャンボシミュレーター" />
+    <meta property="og:title" content="年末ジャンボシミュレーター｜当たるまで何年かかる？" />
+    <meta property="og:description" content="年末ジャンボを当たるまで買い続けたら、何年・いくらかかる？ 確率の現実を数字で出す無料シミュレーター。あなたの結果は何年？" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="年末ジャンボシミュレーター｜当たるまで何年かかる？" />
+    <meta name="twitter:description" content="年末ジャンボを当たるまで買い続けたら、何年・いくらかかる？ 確率の現実を数字で出す無料シミュレーター。あなたの結果は何年？" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f7f2e7;
+        --bg-soft: #efe7d3;
+        --card: #fffdf6;
+        --ink: #262219;
+        --ink-soft: #5c5545;
+        --line: #ddd2b8;
+        --red: #b3272d;
+        --red-ink: #ffffff;
+        --green: #1e5b45;
+        --green-soft: #e3efe7;
+        --gold: #9a7414;
+        --gold-soft: #f7ecd2;
+        --gold-bright: #c9962a;
+        --neg: #b3272d;
+        --pos: #1e7a4f;
+        --shadow: 0 2px 10px rgba(60, 48, 20, .10);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12160f;
+          --bg-soft: #1a2013;
+          --card: #1d241a;
+          --ink: #efe9d8;
+          --ink-soft: #b3ab94;
+          --line: #39412f;
+          --red: #e0584f;
+          --red-ink: #ffffff;
+          --green: #57b78f;
+          --green-soft: #22352a;
+          --gold: #d9a94f;
+          --gold-soft: #37301c;
+          --gold-bright: #e5b95c;
+          --neg: #e0584f;
+          --pos: #57c78f;
+          --shadow: 0 2px 12px rgba(0, 0, 0, .45);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 56px; }
+      h1, h2, h3 { font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif; line-height: 1.35; }
+      .num { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+      /* ---------- brand header ---------- */
+      .brand-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+      .brand-mark {
+        flex: 0 0 auto; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+        font-size: 1.65rem; line-height: 1; background: var(--gold-soft); border: 1px solid var(--line); border-radius: 12px;
+      }
+      .brand-name { font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif; font-size: 1.22rem; font-weight: 800; letter-spacing: .05em; line-height: 1.3; }
+      .brand-content { font-size: .82rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-soft); margin-top: 1px; }
+      .footer-brand { display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--ink); margin: 0 0 10px; }
+      .footer-brand .fb-mark { font-size: 1.15rem; line-height: 1; }
+      .footer-brand .fb-name { font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif; font-weight: 800; letter-spacing: .04em; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 34px 0 8px; text-align: left; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .badge {
+        display: inline-block; padding: 4px 12px; border-radius: 999px;
+        font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+        background: var(--gold-soft); color: var(--gold); border: 1px solid var(--line);
+      }
+      .badge.red { background: var(--red); color: var(--red-ink); border-color: transparent; }
+      .hero h1 { font-size: clamp(1.7rem, 5.4vw, 2.6rem); font-weight: 800; margin: 0 0 12px; }
+      .hero h1 .hl { color: var(--red); }
+      .hero p.lead { font-size: 1rem; color: var(--ink-soft); margin: 0 0 6px; max-width: 40em; }
+      .hero p.lead strong { color: var(--ink); }
+
+      /* ---------- generic blocks ---------- */
+      section.panel { padding-top: 18px; }
+      .hidden { display: none !important; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .card + .card { margin-top: 16px; }
+      h2.sec { font-size: 1.3rem; margin: 26px 0 10px; }
+      h3.sub { font-size: 1.05rem; margin: 0 0 10px; }
+      .note { font-size: .85rem; color: var(--ink-soft); }
+      .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+      .seg button {
+        flex: 1 1 auto; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; padding: 10px 12px;
+      }
+      .seg button[aria-pressed="true"] { border-color: var(--red); background: var(--gold-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--red); }
+      .seg.green button[aria-pressed="true"] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: var(--green-soft); }
+      .field-label { font-weight: 900; font-size: .92rem; margin: 18px 0 8px; }
+      .field-label:first-child { margin-top: 0; }
+      .run-btn {
+        display: block; width: 100%; margin-top: 22px; padding: 16px;
+        border: 0; border-radius: 12px; background: var(--red); color: var(--red-ink);
+        font: inherit; font-size: 1.12rem; font-weight: 900; cursor: pointer; letter-spacing: .03em;
+      }
+      .run-btn.green { background: var(--green); color: #fff; }
+      @media (prefers-color-scheme: dark) { .run-btn.green { color: #0e130c; } }
+      .run-btn:disabled { opacity: .55; cursor: wait; }
+      .ghost-btn {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; padding: 10px 16px;
+      }
+      .reset-btn {
+        display: block; width: 100%; margin-top: 16px; padding: 13px;
+        border: 2px solid var(--red); border-radius: 12px; background: transparent; color: var(--red);
+        font: inherit; font-size: 1rem; font-weight: 900; cursor: pointer; letter-spacing: .03em;
+      }
+
+      /* lottery choice cards */
+      .lotto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .lotto-grid { grid-template-columns: 1fr; } }
+      .lotto-card {
+        text-align: left; border: 2px solid var(--line); border-radius: var(--radius);
+        background: var(--card); padding: 16px; cursor: pointer; font: inherit; color: var(--ink); width: 100%;
+      }
+      .lotto-card[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+      .lotto-card .kai { font-size: .75rem; color: var(--ink-soft); font-weight: 700; }
+      .lotto-card .name { font-family: "Shippori Mincho B1", serif; font-size: 1.25rem; font-weight: 800; margin: 2px 0 6px; }
+      .lotto-card .big { font-size: 1.7rem; font-weight: 900; color: var(--red); line-height: 1.2; }
+      .lotto-card .row { display: flex; justify-content: space-between; font-size: .82rem; margin-top: 8px; color: var(--ink-soft); }
+      .lotto-card .row b { color: var(--ink); }
+
+      /* ---------- ad placeholder ---------- */
+      .ad-slot { margin: 22px 0; text-align: center; }
+      .ad-slot .ad-pr { font-size: .72rem; font-weight: 700; color: var(--ink-soft); letter-spacing: .06em; margin-bottom: 6px; }
+      .ad-slot a { display: inline-block; line-height: 0; }
+      .ad-slot img { max-width: 100%; height: auto; }
+      .ad-slot .ad-amazon-btn {
+        display: inline-block; line-height: 1.5; text-decoration: none;
+        background: #ff9900; color: #131921; font-weight: 900; font-size: 1rem;
+        padding: 13px 26px; border-radius: 10px; border: 1.5px solid #e88b00;
+        box-shadow: var(--shadow); max-width: 100%;
+      }
+
+      /* ---------- result card ---------- */
+      .result-card {
+        border: 2px solid var(--gold-bright); border-radius: var(--radius);
+        background: var(--card); box-shadow: var(--shadow); padding: 22px 20px; margin-top: 20px;
+      }
+      .result-card .rc-head { font-size: .8rem; font-weight: 900; letter-spacing: .14em; color: var(--gold); }
+      .result-card .rc-main { font-family: "Shippori Mincho B1", serif; font-size: clamp(1.5rem, 5vw, 2.2rem); font-weight: 800; margin: 6px 0 4px; }
+      .result-card .rc-main .accent { color: var(--red); }
+      .rc-comment { color: var(--ink-soft); margin: 4px 0 14px; }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
+      .stat { background: var(--bg-soft); border-radius: 10px; padding: 10px 12px; }
+      .stat .k { font-size: .72rem; font-weight: 700; color: var(--ink-soft); letter-spacing: .04em; }
+      .stat .v { font-size: 1.12rem; font-weight: 900; margin-top: 2px; }
+      .stat .v.neg { color: var(--neg); }
+      .stat .v.pos { color: var(--pos); }
+      table.breakdown { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+      table.breakdown th, table.breakdown td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+      table.breakdown th:first-child, table.breakdown td:first-child { text-align: left; }
+      table.breakdown th { font-size: .75rem; color: var(--ink-soft); letter-spacing: .05em; }
+      table.breakdown tr.total td { font-weight: 900; border-bottom: 0; }
+      .share-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .share-btn {
+        flex: 1 1 160px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 10px; font: inherit; font-weight: 900; cursor: pointer; padding: 12px; text-decoration: none;
+      }
+      .share-btn.x { background: #000; color: #fff; border: 1px solid #000; }
+      .share-btn.copy { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
+      .copied-msg { font-size: .85rem; color: var(--pos); font-weight: 700; align-self: center; }
+
+      /* live counters */
+      .live-stage { text-align: center; padding: 26px 16px; }
+      .live-big { font-family: "Shippori Mincho B1", serif; font-size: clamp(2rem, 8vw, 3.4rem); font-weight: 800; line-height: 1.2; }
+      .live-big .accent { color: var(--red); }
+      .live-sub { color: var(--ink-soft); margin-top: 6px; }
+      /* facts */
+      .fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 640px) { .fact-grid { grid-template-columns: 1fr; } }
+      .fact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+      .fact .f-num { font-family: "Shippori Mincho B1", serif; font-size: 1.45rem; font-weight: 800; color: var(--red); }
+      .fact p { margin: 4px 0 0; font-size: .9rem; color: var(--ink-soft); }
+      details.prize { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px; box-shadow: var(--shadow); margin-top: 12px; }
+      details.prize summary { font-weight: 900; cursor: pointer; padding: 10px 0; }
+      /* ---------- special FX (4等以上) ---------- */
+      #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+      #fx-flash { position: fixed; inset: 0; background: #fff8d6; opacity: 0; pointer-events: none; z-index: 9997; transition: opacity .45s ease; }
+      #fx-flash.on { opacity: .55; transition: opacity .05s ease; }
+      #fx-flash.rainbow { background: linear-gradient(115deg,#ff4d6d,#ff9f1c,#ffe74c,#3ddc84,#4dc3ff,#b388ff,#ff4d6d); background-size: 300% 300%; animation: rainbowSlide .45s linear infinite; }
+      @keyframes rainbowSlide { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
+      @keyframes rainbowGlow { 0%{box-shadow:0 0 46px rgba(255,77,109,.8)} 17%{box-shadow:0 0 46px rgba(255,159,28,.8)} 34%{box-shadow:0 0 46px rgba(240,200,40,.85)} 50%{box-shadow:0 0 46px rgba(61,220,132,.8)} 67%{box-shadow:0 0 46px rgba(77,195,255,.8)} 84%{box-shadow:0 0 46px rgba(179,136,255,.8)} 100%{box-shadow:0 0 46px rgba(255,77,109,.8)} }
+      .special-banner {
+        text-align: center; font-weight: 900; letter-spacing: .06em;
+        border-radius: 10px; padding: 12px 10px; margin-bottom: 14px;
+        animation: specialPop .55s cubic-bezier(.2,1.6,.4,1) both;
+      }
+      .special-banner .sb-stars { display:block; font-size: .78rem; letter-spacing: .35em; opacity:.85; }
+      .special-banner .sb-title { display:block; font-family: "Shippori Mincho B1", serif; line-height:1.25; }
+      .special-banner .sb-prize { display:block; font-size:.9rem; margin-top:2px; }
+      .special-banner.lv1 { background:#fdf3d0; color:#7a5a00; border:1.5px solid #d9b84a; font-size:1.05rem; }
+      .special-banner.lv2 { background:linear-gradient(135deg,#fdf3d0,#fbe08a); color:#6b4e00; border:2px solid #c9962a; font-size:1.2rem; box-shadow:0 4px 18px rgba(201,150,42,.35); }
+      .special-banner.lv3 { background:linear-gradient(135deg,#b3272d,#d94f2a); color:#fff; border:2px solid #f2c14e; font-size:1.35rem; box-shadow:0 6px 24px rgba(179,39,45,.4); }
+      .special-banner.lv4 { background:linear-gradient(135deg,#7a0e14,#b3272d 45%,#e08a00); color:#fff; border:2px solid #ffe38a; font-size:1.5rem; box-shadow:0 8px 32px rgba(179,39,45,.55); }
+      .special-banner.lv5 { background:linear-gradient(120deg,#ff4d6d,#ff9f1c,#ffe74c,#3ddc84,#4dc3ff,#b388ff,#ff4d6d); background-size:300% 100%; color:#fff; text-shadow:0 1px 8px rgba(60,0,40,.55); border:3px solid #fff3b0; font-size:1.7rem; box-shadow:0 10px 44px rgba(255,120,80,.6); animation: specialPop .6s cubic-bezier(.2,1.6,.4,1) both, rainbowSlide 2.4s linear infinite; }
+      @media (prefers-color-scheme: dark) {
+        .special-banner.lv1 { background:#37301c; color:#e5b95c; }
+        .special-banner.lv2 { background:linear-gradient(135deg,#37301c,#5a4712); color:#ffd970; }
+      }
+      @keyframes specialPop { 0%{transform:scale(.7); opacity:0} 100%{transform:scale(1); opacity:1} }
+      @keyframes goldShimmer { 0%{background-position:0% 0} 100%{background-position:220% 0} }
+      @keyframes cardGlow { 0%,100%{box-shadow:0 0 0 rgba(201,150,42,0)} 50%{box-shadow:0 0 34px rgba(201,150,42,.55)} }
+      @keyframes cardGlowBig { 0%,100%{box-shadow:0 0 18px rgba(201,150,42,.45)} 50%{box-shadow:0 0 58px rgba(242,193,78,.9)} }
+      .result-card.special-1 { border-color:#d9b84a; border-width:2.5px; }
+      .result-card.special-2 { border-color:#c9962a; border-width:3px; animation: cardGlow 1.8s ease-in-out infinite; }
+      .result-card.special-3 { border-color:#b3272d; border-width:3px; animation: cardGlow 1.4s ease-in-out infinite; }
+      .result-card.special-4 { border-color:#e08a00; border-width:3.5px; animation: cardGlowBig 1.3s ease-in-out infinite; }
+      .result-card.special-5 { border-width:4px; border-color:#c9962a; animation: rainbowGlow 1.8s linear infinite; }
+      /* celebration overlay (本演出＆プレビュー共通) */
+      #celebration {
+        position: fixed; inset: 0; z-index: 9999; display:flex; align-items:center; justify-content:center;
+        background: rgba(20,14,0,.45); padding: 20px; cursor: pointer;
+      }
+      #celebration .cel-box { max-width: 520px; width:100%; }
+      #celebration .cel-note { text-align:center; color:#fff; font-size:.82rem; margin-top:10px; text-shadow:0 1px 4px rgba(0,0,0,.6); }
+      /* preview (目立たない位置に小さく) */
+      details.preview { margin-top:14px; border:1px dashed var(--line); border-radius:10px; padding:4px 14px; background:transparent; }
+      details.preview summary { font-size:.85rem; font-weight:700; color:var(--ink-soft); cursor:pointer; padding:9px 0; }
+      .preview-btns { display:flex; flex-wrap:wrap; gap:7px; padding:4px 0 12px; }
+      .preview-btns button {
+        border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+        border-radius:999px; font:inherit; font-size:.82rem; font-weight:700; cursor:pointer; padding:7px 13px; min-height:2.4rem;
+      }
+      .preview-btns button.pv-5 { border-color:var(--gold-bright); background:var(--gold-soft); color:var(--gold); }
+      @media (prefers-reduced-motion: reduce) {
+        .special-banner, .result-card.special-2, .result-card.special-3, .result-card.special-4, .result-card.special-5, #fx-flash.rainbow { animation: none !important; }
+      }
+      /* 演出OFF時は発光アニメーションを止める */
+      body.fx-off .result-card.special-2, body.fx-off .result-card.special-3, body.fx-off .result-card.special-4, body.fx-off .result-card.special-5, body.fx-off .special-banner.lv5 { animation: none !important; }
+      /* 演出ON/OFFトグル */
+      .fx-toggle-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding-top:14px; border-top:1px dashed var(--line); }
+      .fx-toggle-label { font-size:.85rem; font-weight:700; color:var(--ink-soft); }
+      .fx-toggle { border:1.5px solid var(--gold-bright); background:var(--gold-soft); color:var(--gold); border-radius:999px; font:inherit; font-size:.85rem; font-weight:900; cursor:pointer; padding:8px 18px; min-height:2.5rem; white-space:nowrap; }
+      .fx-toggle[aria-pressed="false"] { background:var(--card); color:var(--ink-soft); border-color:var(--line); }
+      /* ---------- share funnel ---------- */
+      .share-block { margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 16px; }
+      .share-head { font-weight: 900; font-size: 1.02rem; }
+      .share-sub { font-size: .86rem; color: var(--ink-soft); margin: 2px 0 0; }
+      .share-block .share-row { margin-top: 12px; }
+      .share-btn.line { background: #06c755; color: #fff; border: 1px solid #06c755; }
+      .share-btn.native { background: var(--gold-soft); color: var(--gold); border: 1.5px solid var(--gold-bright); }
+      .hero-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+      .hero-share .hs-label { font-size: .85rem; font-weight: 900; color: var(--ink-soft); margin-right: 2px; }
+      .mini-share {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        border-radius: 999px; font: inherit; font-size: .88rem; font-weight: 900; cursor: pointer;
+        padding: 9px 18px; text-decoration: none; min-height: 2.75rem;
+      }
+      .mini-share.x { background: #000; color: #fff; border: 1px solid #000; }
+      .mini-share.line { background: #06c755; color: #fff; border: 1px solid #06c755; }
+      .mini-share.plain { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
+      .share-cta-card {
+        margin-top: 34px; border: 2px solid var(--gold-bright); border-radius: var(--radius);
+        background: var(--card); box-shadow: var(--shadow); padding: 24px 20px; text-align: center;
+      }
+      .share-cta-card h2 { font-size: 1.35rem; margin: 0 0 8px; }
+      .share-cta-card p { color: var(--ink-soft); margin: 0 auto 6px; max-width: 34em; font-size: .95rem; }
+      .share-cta-card .share-row { justify-content: center; }
+      .sticky-share {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000;
+        display: flex; align-items: center; gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: var(--card); border-top: 1.5px solid var(--line); box-shadow: 0 -4px 18px rgba(0,0,0,.14);
+        transform: translateY(115%); transition: transform .3s ease;
+      }
+      .sticky-share.show { transform: translateY(0); }
+      .sticky-share .ss-label { font-size: .8rem; font-weight: 900; color: var(--ink-soft); white-space: nowrap; }
+      .sticky-share .ss-btn {
+        flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 10px; font-size: .92rem; font-weight: 900; padding: 11px 8px;
+        text-decoration: none; min-height: 2.75rem;
+      }
+      .sticky-share .ss-btn.x { background: #000; color: #fff; }
+      .sticky-share .ss-btn.line { background: #06c755; color: #fff; }
+      .sticky-share .ss-close {
+        flex: 0 0 auto; border: 0; background: transparent; color: var(--ink-soft);
+        font-size: 1.25rem; font-weight: 700; cursor: pointer; padding: 6px 8px; min-height: 2.75rem;
+      }
+      @media (max-width: 480px) { .sticky-share .ss-label { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .sticky-share { transition: none; } }
+      /* ---------- note banner ---------- */
+      .note-banner {
+        margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .note-banner h2 { font-size: 1.12rem; margin: 0 0 8px; }
+      .note-banner p { margin: 0 0 8px; font-size: .92rem; color: var(--ink-soft); }
+      .note-banner p strong { color: var(--ink); }
+      .note-banner .note-link {
+        display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+        font-weight: 900; font-size: .95rem; color: var(--green); text-decoration: none;
+        border: 1.5px solid var(--green); border-radius: 10px; padding: 10px 18px; min-height: 2.75rem;
+      }
+      .note-banner .note-link:hover { background: var(--green-soft); }
+      footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .82rem; color: var(--ink-soft); }
+      footer a { color: var(--red); }
+      footer p { margin: 6px 0; }
+    </style>
+  </head>
+  <body>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div id="fx-flash" aria-hidden="true"></div>
+    <div id="celebration" class="hidden" role="dialog" aria-label="当せん演出">
+      <div class="cel-box">
+        <div class="special-banner" id="celebration-banner"></div>
+        <div class="cel-note">タップで閉じる</div>
+      </div>
+    </div>
+    <div class="wrap">
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <div class="brand-header">
+          <span class="brand-mark" aria-hidden="true">🧪</span>
+          <div>
+            <div class="brand-name">確率の現実LABO</div>
+            <div class="brand-content">年末ジャンボシミュレーター</div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge red">非公式・無料シミュレーション</span>
+          <span class="badge">実際の購入・支払いはありません</span>
+        </div>
+        <h1>「当たるまで買い続ける」と、<br /><span class="hl">何年かかる？</span></h1>
+        <p class="lead">
+          年末ジャンボの1等、その確率は知っているようでピンとこない。
+          ならば<strong>当たるまで毎年買い続ける前提</strong>で、かかる年数と総額を数字で出してしまおう——という実験シミュレーターです。
+          結果はだいたい笑えます。そして少しだけ、現実が見えます。
+        </p>
+        <div class="hero-share">
+          <span class="hs-label">まず試して、結果をシェア：</span>
+          <a class="mini-share x" data-gx href="#" target="_blank" rel="noopener">Xでシェア</a>
+          <a class="mini-share line" data-gline href="#" target="_blank" rel="noopener">LINEで送る</a>
+          <button type="button" class="mini-share plain" data-gnative>シェアする</button>
+          <span class="copied-msg hidden">コピーしました</span>
+        </div>
+      </header>
+
+      <!-- ================= JUMBO PANEL ================= -->
+      <section class="panel" id="panel-jumbo">
+        <div class="card">
+          <div class="field-label">モードを選ぶ</div>
+          <div class="seg" id="jumbo-mode-seg" role="group" aria-label="ジャンボのモード">
+            <button type="button" data-mode="until" aria-pressed="true">当たるまで買い続ける</button>
+            <button type="button" data-mode="once" aria-pressed="false">1回だけ買ってみる</button>
+          </div>
+
+          <div class="field-label">くじを選ぶ</div>
+          <div class="lotto-grid">
+            <button type="button" class="lotto-card" id="lotto-jumbo" aria-pressed="true">
+              <div class="kai">第1134回 全国自治宝くじ</div>
+              <div class="name">年末ジャンボ</div>
+              <div class="big num">10億円</div>
+              <div class="note">1等・前後賞合わせて</div>
+              <div class="row"><span>1枚 <b>300円</b></span><span>1等 <b>7億円</b></span></div>
+              <div class="row"><span>1等の確率</span><b>2,000万分の1</b></div>
+            </button>
+            <button type="button" class="lotto-card" id="lotto-mini" aria-pressed="false">
+              <div class="kai">第1135回 全国自治宝くじ</div>
+              <div class="name">年末ジャンボミニ</div>
+              <div class="big num" style="color:var(--green)">5,000万円</div>
+              <div class="note">1等・前後賞合わせて</div>
+              <div class="row"><span>1枚 <b>300円</b></span><span>1等 <b>3,000万円</b></span></div>
+              <div class="row"><span>1等の確率</span><b>100万分の1</b></div>
+            </button>
+          </div>
+
+          <div id="jumbo-until-fields">
+            <div class="field-label">毎年、何枚買う？</div>
+            <div class="seg" id="jumbo-until-count" role="group" aria-label="毎年の購入枚数">
+              <button type="button" data-n="10" aria-pressed="false">10枚（3,000円）</button>
+              <button type="button" data-n="30" aria-pressed="true">30枚（9,000円）</button>
+              <button type="button" data-n="100" aria-pressed="false">100枚（3万円）</button>
+              <button type="button" data-n="300" aria-pressed="false">300枚（9万円）</button>
+            </div>
+            <p class="note">毎年年末に同じ枚数を買い続け、1等が出るまでの年数・総額を確率モデルで1回試行します。運が良ければ数年、悪ければ…下のボタンでどうぞ。</p>
+            <button class="run-btn" id="jumbo-until-run" type="button">当たるまで回す</button>
+          </div>
+
+          <div id="jumbo-once-fields" class="hidden">
+            <div class="field-label">何枚買う？</div>
+            <div class="seg" id="jumbo-once-count" role="group" aria-label="購入枚数">
+              <button type="button" data-n="10" aria-pressed="true">10枚</button>
+              <button type="button" data-n="30" aria-pressed="false">30枚</button>
+              <button type="button" data-n="100" aria-pressed="false">100枚</button>
+              <button type="button" data-n="300" aria-pressed="false">300枚</button>
+              <button type="button" data-n="1000" aria-pressed="false">1,000枚</button>
+            </div>
+            <p class="note">仮想のくじ券を発行し、公式の当せん本数にもとづく確率で1枚ずつ抽せんします（バラ買い相当）。</p>
+            <button class="run-btn" id="jumbo-once-run" type="button">買ったつもりで抽せんする</button>
+          </div>
+          <button class="reset-btn" id="jumbo-reset" type="button">↺ リセット（最初からやり直す）</button>
+          <div class="fx-toggle-row">
+            <span class="fx-toggle-label">当せん演出（紙吹雪・虹色フラッシュ・振動）</span>
+            <button type="button" id="fx-toggle" class="fx-toggle" aria-pressed="true">演出 ON</button>
+          </div>
+        </div>
+
+        <details class="preview" id="fx-preview">
+          <summary>演出プレビュー ― 4等以上のスペシャル演出を試す（通常の抽せんでは滅多に見られません）</summary>
+          <p class="note">4等→3等→2等→1等前後賞→1等の順に、紙吹雪・花火・金貨・虹色フラッシュの演出が豪華になっていきます。選んでいるくじ（ジャンボ／ミニ）の賞金で表示します。1等は虹色に光る最大級の演出です。</p>
+          <div class="preview-btns" role="group" aria-label="演出プレビュー">
+            <button type="button" data-preview="1">4等を見る</button>
+            <button type="button" data-preview="2">3等を見る</button>
+            <button type="button" data-preview="3">2等を見る</button>
+            <button type="button" data-preview="4">1等前後賞を見る</button>
+            <button type="button" data-preview="5" class="pv-5">★ 1等を見る ★</button>
+          </div>
+        </details>
+
+        <div class="ad-slot">
+          <div class="ad-pr">PR（広告）</div>
+          <a href="https://px.a8.net/svt/ejp?a8mat=4BIGB4+8YOZFE+1LP8+CALN5" rel="nofollow">
+          <img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261201424542&wid=002&eno=01&mid=s00000007478002065000&mc=1"></a>
+          <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIGB4+8YOZFE+1LP8+CALN5" alt="">
+        </div>
+
+        <!-- live stage: until mode -->
+        <div class="card live-stage hidden" id="jumbo-live" aria-live="polite">
+          <div class="live-sub" id="jumbo-live-label">買い続けて経過…</div>
+          <div class="live-big num"><span class="accent" id="jumbo-live-years">0</span> 年目</div>
+          <div class="live-sub num" id="jumbo-live-spend">累計購入額 0円</div>
+          <button class="ghost-btn js-reset" type="button" style="margin-top:14px">↺ リセット</button>
+        </div>
+
+        <!-- result: until mode -->
+        <div class="result-card hidden" id="jumbo-until-result" aria-live="polite"></div>
+
+        <!-- result: once mode -->
+        <div class="result-card hidden" id="jumbo-once-result" aria-live="polite"></div>
+
+        <h2 class="sec">確率の現実（年末ジャンボ）</h2>
+        <div class="fact-grid">
+          <div class="fact">
+            <div class="f-num num">2,000万分の1</div>
+            <p>年末ジャンボ1等の確率。東京ドーム（約5.5万人収容）およそ364個分の中から、たった1人をピンポイントで当てるようなもの。</p>
+          </div>
+          <div class="fact">
+            <div class="f-num num">約150円</div>
+            <p>くじ1枚（300円）の当せん金期待値。つまり買った瞬間に、統計上は約半分が消える計算。還元率は約50%です。</p>
+          </div>
+          <div class="fact">
+            <div class="f-num num">約67万年</div>
+            <p>毎年30枚買い続けた場合に1等が出るまでの平均年数（確率上の期待値）。現生人類が誕生する前から買い始めても、まだ当たらない計算です。</p>
+          </div>
+          <div class="fact">
+            <div class="f-num num">100万分の1</div>
+            <p>ミニの1等確率。ジャンボの20倍当たりやすい代わりに、1等は3,000万円。「当たりやすさ」と「金額」はきれいにトレードオフ。</p>
+          </div>
+        </div>
+
+        <details class="prize">
+          <summary>年末ジャンボ（第1134回）の賞金・本数を見る</summary>
+          <table class="breakdown">
+            <thead><tr><th>等級</th><th>当せん金</th><th>本数（23ユニット）</th><th>確率</th></tr></thead>
+            <tbody>
+              <tr><td>1等</td><td class="num">7億円</td><td class="num">23本</td><td class="num">2,000万分の1</td></tr>
+              <tr><td>1等の前後賞</td><td class="num">1億5,000万円</td><td class="num">46本</td><td class="num">1,000万分の1</td></tr>
+              <tr><td>1等の組違い賞</td><td class="num">10万円</td><td class="num">4,577本</td><td class="num">約10万分の1</td></tr>
+              <tr><td>2等</td><td class="num">1億円</td><td class="num">23本</td><td class="num">2,000万分の1</td></tr>
+              <tr><td>3等</td><td class="num">1,000万円</td><td class="num">46本</td><td class="num">1,000万分の1</td></tr>
+              <tr><td>4等</td><td class="num">100万円</td><td class="num">1,380本</td><td class="num">約33万分の1</td></tr>
+              <tr><td>5等</td><td class="num">1万円</td><td class="num">138万本</td><td class="num">約333分の1</td></tr>
+              <tr><td>6等</td><td class="num">3,000円</td><td class="num">460万本</td><td class="num">100分の1</td></tr>
+              <tr><td>7等</td><td class="num">300円</td><td class="num">4,600万本</td><td class="num">10分の1</td></tr>
+            </tbody>
+          </table>
+          <p class="note">発売総額1,380億円・23ユニット（1ユニット2,000万枚）の場合。発売期間2026年11月24日〜12月25日、抽せん日12月31日。</p>
+        </details>
+
+        <details class="prize">
+          <summary>年末ジャンボミニ（第1135回）の賞金・本数を見る</summary>
+          <table class="breakdown">
+            <thead><tr><th>等級</th><th>当せん金</th><th>本数（15ユニット）</th><th>確率</th></tr></thead>
+            <tbody>
+              <tr><td>1等</td><td class="num">3,000万円</td><td class="num">150本</td><td class="num">100万分の1</td></tr>
+              <tr><td>1等の前後賞</td><td class="num">1,000万円</td><td class="num">300本</td><td class="num">50万分の1</td></tr>
+              <tr><td>2等</td><td class="num">100万円</td><td class="num">150本</td><td class="num">100万分の1</td></tr>
+              <tr><td>3等</td><td class="num">3万円</td><td class="num">4万5,000本</td><td class="num">約3,333分の1</td></tr>
+              <tr><td>4等</td><td class="num">1万円</td><td class="num">45万本</td><td class="num">約333分の1</td></tr>
+              <tr><td>5等</td><td class="num">3,000円</td><td class="num">150万本</td><td class="num">100分の1</td></tr>
+              <tr><td>6等</td><td class="num">300円</td><td class="num">1,500万本</td><td class="num">10分の1</td></tr>
+            </tbody>
+          </table>
+          <p class="note">発売総額450億円・15ユニット（1ユニット1,000万枚）の場合。発売・抽せん日は年末ジャンボと同じ。</p>
+        </details>
+      </section>
+
+      <!-- ================= SHARE CTA ================= -->
+      <section class="share-cta-card" aria-label="このシミュレーターをシェア">
+        <h2>あなたの周りは、何年かかる？</h2>
+        <p>結果は人によって桁違いに変わります。家族や友達にも試してもらって、「何年かかったか」を比べてみてください。年末の会話のネタにどうぞ。</p>
+        <div class="share-row">
+          <a class="share-btn x" data-gx href="#" target="_blank" rel="noopener">Xでポストする</a>
+          <a class="share-btn line" data-gline href="#" target="_blank" rel="noopener">LINEで送る</a>
+          <button type="button" class="share-btn native" data-gnative>シェアする</button>
+          <button type="button" class="share-btn copy" data-gcopy>シェア文をコピー</button>
+          <span class="copied-msg hidden">コピーしました</span>
+        </div>
+      </section>
+
+      <!-- ================= RAKUTEN AD ================= -->
+      <div class="ad-slot">
+        <div class="ad-pr">PR（広告）</div>
+        <a href="https://rpx.a8.net/svt/ejp?a8mat=4BIGB0+555UOQ+2HOM+656YP&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26120190891_4BIGB0_555UOQ_2HOM_656YP%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F" target="_blank" rel="nofollow noopener">
+        <img src="http://hbb.afl.rakuten.co.jp/hsb/0ec09ba3.bc2429d5.0eb4bbaa.95151395/" border="0" alt=""></a>
+        <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGB0+555UOQ+2HOM+656YP" alt="">
+      </div>
+
+      <!-- ================= AMAZON AD ================= -->
+      <div class="ad-slot">
+        <div class="ad-pr">PR（広告）</div>
+        <a class="ad-amazon-btn" href="https://www.amazon.co.jp/s?k=%E5%AE%9D%E3%81%8F%E3%81%98+%E7%A2%BA%E7%8E%87+%E6%9C%AC&tag=museafi-22" target="_blank" rel="nofollow noopener sponsored">宝くじ・確率の本をAmazonで見る</a>
+      </div>
+
+      <!-- ================= NOTE BANNER ================= -->
+      <section class="note-banner" aria-label="noteへのご案内">
+        <h2>確率の読み方を、もっと詳しく</h2>
+        <p>確率の読み方を、もっと詳しく。運営ブランド<strong>『確率の現実LABO🧪』</strong>は、noteで実験の読み方を公開しています。</p>
+        <p>教育編『当たる』のに、なぜ負けるのか／競馬編『5レース全部当てる』がどれだけ遠いか、などを公開中です。</p>
+        <a class="note-link" href="https://note.com/kakugen_labo" target="_blank" rel="noopener">確率の現実LABO🧪のnoteを見る →</a>
+      </section>
+
+      <!-- ================= FOOTER ================= -->
+      <footer>
+        <p class="footer-brand"><span class="fb-mark" aria-hidden="true">🧪</span><span>運営：<span class="fb-name">確率の現実LABO</span></span></p>
+        <p><strong>このサイトについて：</strong>「年末ジャンボシミュレーター」は、運営ブランド「確率の現実LABO🧪」による非公式・無料の仮想シミュレーションです。宝くじの発売元・受託銀行とは関係がなく、表示される当せん番号・結果はすべて仮想のものです。実際の購入・支払い・払戻しは一切できません。実際の当せん番号は公式の発表でご確認ください。</p>
+        <p>年末ジャンボの賞金・当せん本数は2026年（第1134回・第1135回）の公式発表に基づきます。抽せんは公式本数にもとづく確率モデルによる仮想抽せんです。</p>
+        <p>出典：<a href="https://www.takarakuji-official.jp/news/recent/?newsId=261101" target="_blank" rel="noopener">宝くじ公式サイト 宝ニュース（年末ジャンボ／ミニ発売案内）</a>／<a href="https://www.takarakuji-official.jp/ec/normal/?kujiprdShbt=11&blkCode=50&jmbShbt=5" target="_blank" rel="noopener">宝くじ公式サイト 商品概要</a>。</p>
+        <p>宝くじで買うのは「確率」ではなく「夢」のほう。数字で現実を見たうえで、余裕のある範囲で楽しみましょう。</p>
+        <p>Amazonのアソシエイトとして、本サイトは適格販売により収入を得ています。</p>
+      </footer>
+    </div>
+
+    <div class="sticky-share" id="sticky-share" aria-label="シェアバー">
+      <span class="ss-label">結果をシェア</span>
+      <a class="ss-btn x" data-gx href="#" target="_blank" rel="noopener">Xでポスト</a>
+      <a class="ss-btn line" data-gline href="#" target="_blank" rel="noopener">LINEで送る</a>
+      <button type="button" class="ss-close" id="sticky-share-close" aria-label="シェアバーを閉じる">×</button>
+    </div>
+
+<script>
+"use strict";
+var $ = function (id) { return document.getElementById(id);};
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- formatting ---------- */
+function fmtInt(n) { return Math.round(n).toLocaleString("ja-JP");}
+function fmtMoney(n) {
+var neg = n < 0; var v = Math.abs(Math.round(n));
+if (v === 0) return "0円";
+var oku = Math.floor(v / 100000000);
+var man = Math.floor((v % 100000000) / 10000);
+var rest = v % 10000;
+var s = "";
+if (oku) s += fmtInt(oku) + "億";
+if (man) s += fmtInt(man) + "万";
+if (rest || (!oku &&!man)) s += fmtInt(rest);
+return (neg? "−": "") + s + "円";
+}
+function fmtSigned(n) {
+if (n > 0) return "+" + fmtMoney(n);
+if (n < 0) return fmtMoney(n);
+return "±0円";
+}
+function esc(s) {
+return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* ---------- lottery data (per unit, official 2026) ---------- */
+var LOTTOS = {
+jumbo: {
+name: "年末ジャンボ", kai: "第1134回", groups: 200, unit: 20000000, firstPrize: 700000000,
+tiers: [
+{ label: "1等", prize: 700000000, count: 1},
+{ label: "1等の前後賞", prize: 150000000, count: 2},
+{ label: "1等の組違い賞", prize: 100000, count: 199},
+{ label: "2等", prize: 100000000, count: 1},
+{ label: "3等", prize: 10000000, count: 2},
+{ label: "4等", prize: 1000000, count: 60},
+{ label: "5等", prize: 10000, count: 60000},
+{ label: "6等", prize: 3000, count: 200000},
+{ label: "7等", prize: 300, count: 2000000}
+]
+},
+mini: {
+name: "年末ジャンボミニ", kai: "第1135回", groups: 100, unit: 10000000, firstPrize: 30000000,
+tiers: [
+{ label: "1等", prize: 30000000, count: 10},
+{ label: "1等の前後賞", prize: 10000000, count: 20},
+{ label: "2等", prize: 1000000, count: 10},
+{ label: "3等", prize: 30000, count: 3000},
+{ label: "4等", prize: 10000, count: 30000},
+{ label: "5等", prize: 3000, count: 100000},
+{ label: "6等", prize: 300, count: 1000000}
+]
+}
+};
+function lottoEV(l) {
+var s = 0; for (var i = 0; i < l.tiers.length; i++) s += l.tiers[i].prize * l.tiers[i].count;
+return s / l.unit;
+}
+function lottoLowerEV(l) {
+// 1等と前後賞を除いた期待値（1枚あたり）
+var s = 0;
+for (var i = 0; i < l.tiers.length; i++) {
+if (l.tiers[i].label === "1等" || l.tiers[i].label === "1等の前後賞") continue;
+s += l.tiers[i].prize * l.tiers[i].count;
+}
+return s / l.unit;
+}
+
+/* ---------- segmented helpers ---------- */
+function segValue(containerId) {
+var btns = document.querySelectorAll("#" + containerId + " button");
+for (var i = 0; i < btns.length; i++) if (btns[i].getAttribute("aria-pressed") === "true") return btns[i];
+return btns[0];
+}
+function segInit(containerId, onChange) {
+var btns = document.querySelectorAll("#" + containerId + " button");
+btns.forEach(function (b) {
+b.addEventListener("click", function () {
+btns.forEach(function (x) { x.setAttribute("aria-pressed", "false");});
+b.setAttribute("aria-pressed", "true");
+if (onChange) onChange(b);
+});
+});
+}
+
+/* ---------- share helpers ---------- */
+var SITE_URL = "https://kakugen-labo.github.io/jumbo/";
+var GENERIC_SHARE_TEXT = "年末ジャンボ、1等が当たるまで買い続けたら何年かかる？ 無料シミュレーターで試したら、確率の現実がエグかった…。あなたは何年かかる？ #年末ジャンボ #宝くじ #シミュレーター";
+function withSiteUrl(text) { return text.indexOf(SITE_URL) >= 0 ? text : text + "\n" + SITE_URL; }
+function xShareURL(text) { return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(withSiteUrl(text)); }
+function lineShareURL(text) { return "https://line.me/R/msg/text/?" + encodeURIComponent(withSiteUrl(text)); }
+function shareRowHTML(text, copiedId) {
+var fullText = withSiteUrl(text);
+return '<div class="share-block">' +
+'<div class="share-head">この結果をシェアする</div>' +
+'<p class="share-sub">友達や家族は何年かかる？ 結果を送って比べてみよう。</p>' +
+'<div class="share-row">' +
+'<a class="share-btn x" href="' + xShareURL(text) + '" target="_blank" rel="noopener">Xで結果をポストする</a>' +
+'<a class="share-btn line" href="' + lineShareURL(text) + '" target="_blank" rel="noopener">LINEで送る</a>' +
+'<button type="button" class="share-btn native" data-nshare="' + esc(text) + '">シェアする</button>' +
+'<button type="button" class="share-btn copy" data-copy="' + esc(fullText) + '">シェア文をコピー</button>' +
+'<span class="copied-msg hidden" id="' + copiedId + '">コピーしました</span></div></div>';
+}
+/* generic (page-level) share buttons */
+document.querySelectorAll("[data-gx]").forEach(function (el) { el.setAttribute("href", xShareURL(GENERIC_SHARE_TEXT)); });
+document.querySelectorAll("[data-gline]").forEach(function (el) { el.setAttribute("href", lineShareURL(GENERIC_SHARE_TEXT)); });
+document.querySelectorAll("[data-gcopy]").forEach(function (el) { el.setAttribute("data-copy", withSiteUrl(GENERIC_SHARE_TEXT)); el.classList.add("copy"); });
+document.querySelectorAll("[data-gnative]").forEach(function (el) { el.setAttribute("data-nshare", GENERIC_SHARE_TEXT); });
+/* native share (Web Share API) with copy fallback */
+document.addEventListener("click", function (e) {
+var t = e.target;
+var btn = t && t.closest ? t.closest("[data-nshare]") : null;
+if (!btn) return;
+var text = btn.getAttribute("data-nshare");
+var done = function () {
+var box = btn.parentElement;
+var msg = box ? box.querySelector(".copied-msg") : null;
+if (msg) { msg.classList.remove("hidden"); setTimeout(function () { msg.classList.add("hidden"); }, 2500); }
+};
+if (navigator.share) {
+navigator.share({ title: document.title, text: text, url: SITE_URL }).catch(function () { /* user cancelled */ });
+} else if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(withSiteUrl(text)).then(done, function () { fallbackCopy(withSiteUrl(text)); done(); });
+} else { fallbackCopy(withSiteUrl(text)); done(); }
+});
+/* sticky share bar: appears after scrolling past the hero */
+var stickyShare = $("sticky-share"), stickyDismissed = false;
+if (stickyShare) {
+window.addEventListener("scroll", function () {
+if (stickyDismissed) return;
+stickyShare.classList.toggle("show", window.scrollY > 420);
+}, { passive: true });
+$("sticky-share-close").addEventListener("click", function () {
+stickyDismissed = true;
+stickyShare.classList.remove("show");
+});
+}
+document.addEventListener("click", function (e) {
+var t = e.target;
+if (t && t.classList && t.classList.contains("copy")) {
+var text = t.getAttribute("data-copy");
+var done = function () {
+var row = t.parentElement;
+var msg = row? row.querySelector(".copied-msg"): null;
+if (msg) { msg.classList.remove("hidden"); setTimeout(function () { msg.classList.add("hidden");}, 2500);}
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done();});
+} else { fallbackCopy(text); done();}
+}
+});
+function fallbackCopy(text) {
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy");} catch (e) { /* noop */}
+document.body.removeChild(ta);
+}
+
+/* ================================================================
+SPECIAL FX ― 4等以上で段階的に豪華になる演出
+Lv1=4等 / Lv2=3等 / Lv3=2等 / Lv4=1等前後賞 / Lv5=1等
+================================================================ */
+var SPECIAL_STARS = ["", "★", "★★", "★★★", "★★★★", "★★★★★"];
+var SPECIAL_TITLES = ["", "4等 当せん！", "3等 当せん！", "2等 当せん！！", "1等前後賞 当せん！！", "1等 当せん！！！"];
+function getSpecialLevel(lottoKey, tierIdx) {
+var map = lottoKey === "mini" ? { 0: 5, 1: 4, 2: 3, 3: 2, 4: 1 } : { 0: 5, 1: 4, 3: 3, 4: 2, 5: 1 };
+return map[tierIdx] || 0;
+}
+function tierForLevel(lottoKey, level) {
+var lotto = LOTTOS[lottoKey];
+var rev = lottoKey === "mini" ? { 5: 0, 4: 1, 3: 2, 2: 3, 1: 4 } : { 5: 0, 4: 1, 3: 3, 2: 4, 1: 5 };
+var idx = rev[level];
+return { idx: idx, label: lotto.tiers[idx].label, prize: lotto.tiers[idx].prize };
+}
+function specialBannerHTML(level, label, prize) {
+return '<div class="special-banner lv' + level + '">' +
+'<span class="sb-stars">' + SPECIAL_STARS[level] + '</span>' +
+'<span class="sb-title">' + esc(label) + ' 当せん！</span>' +
+'<span class="sb-prize num">' + fmtMoney(prize) + '</span></div>';
+}
+/* --- canvas particle engine --- */
+var fxCanvas = $("fx-canvas"), fxCtx = fxCanvas.getContext("2d");
+var fxParticles = [], fxRAF = null, fxEndAt = 0, fxTimers = [];
+function fxResize() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+window.addEventListener("resize", fxResize); fxResize();
+function stopFX() {
+fxTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+fxTimers = []; fxParticles = [];
+if (fxRAF) cancelAnimationFrame(fxRAF); fxRAF = null;
+fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+$("fx-flash").classList.remove("on", "rainbow");
+}
+var FX_COLORS = ["#c9962a", "#f2c14e", "#b3272d", "#fff3b0", "#1e5b45", "#e08a00"];
+var RAINBOW_COLORS = ["#ff4d6d", "#ff9f1c", "#ffe74c", "#3ddc84", "#4dc3ff", "#b388ff"];
+/* --- 演出ON/OFF（セッション内のみ保持） --- */
+var fxOn = true;
+$("fx-toggle").addEventListener("click", function () {
+fxOn = !fxOn;
+this.setAttribute("aria-pressed", fxOn ? "true" : "false");
+this.textContent = fxOn ? "演出 ON" : "演出 OFF";
+document.body.classList.toggle("fx-off", !fxOn);
+if (!fxOn) { stopFX(); hideCelebration(); if (navigator.vibrate) navigator.vibrate(0); }
+});
+/* --- 金額カウントアップ --- */
+function countUp(el, target, dur) {
+if (!el) return;
+if (reducedMotion || !fxOn) { el.textContent = fmtMoney(target); return; }
+var start = null;
+var stepFn = function (ts) {
+if (!start) start = ts;
+var t = Math.min(1, (ts - start) / dur);
+var eased = 1 - Math.pow(1 - t, 4);
+el.textContent = fmtMoney(Math.round(target * eased));
+if (t < 1) requestAnimationFrame(stepFn);
+};
+el.textContent = "0円";
+requestAnimationFrame(stepFn);
+}
+function spawnConfetti(n, spread, palette) {
+var cols = palette || FX_COLORS;
+for (var i = 0; i < n; i++) {
+fxParticles.push({ type: "confetti", x: Math.random() * fxCanvas.width, y: -20 - Math.random() * (spread || 120),
+vx: -1.2 + Math.random() * 2.4, vy: 2 + Math.random() * 3.6, w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+rot: Math.random() * Math.PI, vr: -0.12 + Math.random() * 0.24, color: cols[Math.floor(Math.random() * cols.length)], life: 1 });
+}
+}
+function spawnCoins(n) {
+for (var i = 0; i < n; i++) {
+fxParticles.push({ type: "coin", x: Math.random() * fxCanvas.width, y: -24 - Math.random() * 160,
+vx: -0.6 + Math.random() * 1.2, vy: 2.6 + Math.random() * 3, r: 6 + Math.random() * 7, rot: Math.random() * Math.PI, vr: -0.08 + Math.random() * 0.16, life: 1 });
+}
+}
+function spawnFirework() {
+var cx = fxCanvas.width * (0.15 + Math.random() * 0.7), cy = fxCanvas.height * (0.12 + Math.random() * 0.3);
+var color = FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)];
+for (var i = 0; i < 42; i++) {
+var a = (Math.PI * 2 * i) / 42, sp = 1.6 + Math.random() * 3.4;
+fxParticles.push({ type: "spark", x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2.4, color: color, life: 1, decay: 0.011 + Math.random() * 0.01 });
+}
+}
+function fxLoop() {
+fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+fxParticles = fxParticles.filter(function (p) { return p.life > 0 && p.y < fxCanvas.height + 40; });
+fxParticles.forEach(function (p) {
+if (p.type === "spark") { p.vy += 0.03; p.life -= p.decay; }
+p.x += p.vx; p.y += p.vy; if (p.rot !== undefined) p.rot += p.vr;
+fxCtx.save(); fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+if (p.type === "confetti") {
+fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.fillStyle = p.color;
+fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.sin(p.rot * 2)) + 1);
+} else if (p.type === "coin") {
+fxCtx.translate(p.x, p.y); fxCtx.fillStyle = "#f2c14e"; fxCtx.strokeStyle = "#9a7414"; fxCtx.lineWidth = 1.5;
+fxCtx.beginPath(); fxCtx.ellipse(0, 0, p.r * Math.abs(Math.cos(p.rot)) + 1.5, p.r, 0, 0, Math.PI * 2); fxCtx.fill(); fxCtx.stroke();
+} else {
+fxCtx.fillStyle = p.color; fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fxCtx.fill();
+}
+fxCtx.restore();
+});
+if (fxParticles.length || Date.now() < fxEndAt) { fxRAF = requestAnimationFrame(fxLoop); }
+else { fxRAF = null; fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); }
+}
+function flashScreen(times, rainbow) {
+var f = $("fx-flash"), i = 0;
+f.classList.toggle("rainbow", !!rainbow);
+var tick = function () { if (i >= times) { f.classList.remove("on", "rainbow"); return; } f.classList.add("on");
+fxTimers.push(setTimeout(function () { f.classList.remove("on"); i++; fxTimers.push(setTimeout(tick, 140)); }, 90)); };
+tick();
+}
+var celTimer = null;
+function hideCelebration() { $("celebration").classList.add("hidden"); if (celTimer) { clearTimeout(celTimer); celTimer = null; } }
+$("celebration").addEventListener("click", hideCelebration);
+function showCelebration(level, label, prize) {
+var b = $("celebration-banner");
+b.className = "special-banner lv" + level;
+b.innerHTML = '<span class="sb-stars">' + SPECIAL_STARS[level] + '</span>' +
+'<span class="sb-title">' + esc(label) + ' 当せん！</span>' +
+'<span class="sb-prize num" id="cel-prize">' + fmtMoney(prize) + '</span>';
+$("celebration").classList.remove("hidden");
+countUp($("cel-prize"), prize, 500 + level * 320);
+if (celTimer) clearTimeout(celTimer);
+celTimer = setTimeout(hideCelebration, 2200 + level * 800);
+}
+function playSpecial(level, label, prize, withOverlay, force) {
+if (!level) return;
+if (!fxOn && !force) return;
+if (withOverlay) showCelebration(level, label, prize);
+if (navigator.vibrate) {
+var vpats = { 2: [40], 3: [50, 40, 90], 4: [70, 50, 140], 5: [90, 60, 90, 60, 90, 60, 280] };
+if (vpats[level]) navigator.vibrate(vpats[level]);
+}
+if (reducedMotion) return;
+fxResize();
+var confettiN = [0, 60, 110, 190, 300, 520][level];
+spawnConfetti(confettiN, 100 + level * 60, level >= 5 ? RAINBOW_COLORS : null);
+if (level >= 3) spawnCoins([0, 0, 0, 36, 64, 120][level]);
+fxEndAt = Date.now() + [0, 1800, 2600, 3600, 4800, 7200][level];
+if (level >= 2) {
+var fw = [0, 0, 2, 4, 7, 12][level];
+for (var i = 0; i < fw; i++) { (function (k) { fxTimers.push(setTimeout(spawnFirework, 250 + k * 420)); })(i); }
+}
+if (level >= 4) flashScreen(level === 5 ? 4 : 2, level === 5);
+if (level === 5) {
+var waves = 0;
+var iv = setInterval(function () { waves++; spawnConfetti(55, 60, RAINBOW_COLORS); if (waves % 2 === 0) spawnCoins(18); if (waves >= 8) clearInterval(iv); }, 550);
+fxTimers.push(iv);
+}
+if (!fxRAF) fxRAF = requestAnimationFrame(fxLoop);
+}
+/* --- preview buttons --- */
+document.querySelectorAll("[data-preview]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+stopFX(); hideCelebration();
+var level = parseInt(btn.getAttribute("data-preview"), 10);
+var t = tierForLevel(jumboState.lotto, level);
+setTimeout(function () { playSpecial(level, t.label, t.prize, true, true); }, 60);
+});
+});
+
+/* ================================================================
+JUMBO
+================================================================ */
+var jumboState = { lotto: "jumbo", mode: "until"};
+$("lotto-jumbo").addEventListener("click", function () { setLotto("jumbo");});
+$("lotto-mini").addEventListener("click", function () { setLotto("mini");});
+function setLotto(k) {
+jumboState.lotto = k;
+$("lotto-jumbo").setAttribute("aria-pressed", k === "jumbo"? "true": "false");
+$("lotto-mini").setAttribute("aria-pressed", k === "mini"? "true": "false");
+}
+segInit("jumbo-mode-seg", function (b) {
+jumboState.mode = b.getAttribute("data-mode");
+$("jumbo-until-fields").classList.toggle("hidden", jumboState.mode!== "until");
+$("jumbo-once-fields").classList.toggle("hidden", jumboState.mode!== "once");
+});
+segInit("jumbo-until-count");
+segInit("jumbo-once-count");
+
+/* ---------- reset ---------- */
+var simEpoch = 0;
+function segReset(containerId, matchAttr, matchVal) {
+var btns = document.querySelectorAll("#" + containerId + " button");
+btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute(matchAttr) === matchVal? "true": "false");});
+}
+function resetSim() {
+simEpoch++;
+if (jumboAnim) { cancelAnimationFrame(jumboAnim); jumboAnim = null;}
+$("jumbo-live").classList.add("hidden");
+$("jumbo-until-result").classList.add("hidden");
+$("jumbo-once-result").classList.add("hidden");
+$("jumbo-until-result").className = "result-card hidden";
+$("jumbo-once-result").className = "result-card hidden";
+hideCelebration(); stopFX();
+$("jumbo-live-years").textContent = "0";
+$("jumbo-live-spend").textContent = "累計購入額 0円";
+var onceBtn = $("jumbo-once-run");
+onceBtn.disabled = false; onceBtn.textContent = "買ったつもりで抽せんする";
+setLotto("jumbo");
+jumboState.mode = "until";
+segReset("jumbo-mode-seg", "data-mode", "until");
+segReset("jumbo-until-count", "data-n", "30");
+segReset("jumbo-once-count", "data-n", "10");
+$("jumbo-until-fields").classList.remove("hidden");
+$("jumbo-once-fields").classList.add("hidden");
+$("panel-jumbo").scrollIntoView({ behavior: reducedMotion? "auto": "smooth", block: "start"});
+}
+$("jumbo-reset").addEventListener("click", resetSim);
+document.addEventListener("click", function (e) {
+var t = e.target;
+if (t && t.classList && t.classList.contains("js-reset")) resetSim();
+});
+
+function yearScaleComment(years) {
+if (years <= 1) return "1年目で決着。宝くじ売り場の行列に並ぶ前に人生が変わるレベルの引きです。";
+if (years <= 10) return "10年以内に当選。かなりの強運ですが、世の中には本当にこういう人がいます。";
+if (years <= 50) return "一生涯に一度あるかないかの期間で当選。現役世代のうちに間に合いました。";
+if (years <= 100) return "約1世紀。生まれ変わってもまだ買っている計算です。";
+if (years <= 500) return "室町時代から買い続けていれば、そろそろ当たる頃合いです。";
+if (years <= 2000) return "弥生時代スタートでも足りません。銅鐸を眺めながら買い続けるイメージです。";
+if (years <= 10000) return "縄文時代から毎年欠かさず買って、ようやくこの年です。土器づくりより長い道のりでした。";
+if (years <= 100000) return "ネアンデルタール人と並んで売り場に並ぶ頃から始めて、やっと当選です。";
+if (years <= 1000000) return "約100万年スケール。人類の進化を横目に買い続けた末の当選です。";
+return "地球の歴史レベル。もはや「買う」という行為そのものが地層に記録されます。";
+}
+
+/* ----- until mode ----- */
+var jumboAnim = null;
+$("jumbo-until-run").addEventListener("click", function () {
+var myEpoch = simEpoch;
+var lotto = LOTTOS[jumboState.lotto];
+var perYear = parseInt(segValue("jumbo-until-count").getAttribute("data-n"), 10);
+var p1 = lotto.tiers[0].count / lotto.unit; // 1枚で1等
+var pYear = 1 - Math.pow(1 - p1, perYear); // 1年で1等
+var u = Math.random();
+var years = Math.floor(Math.log(1 - u) / Math.log(1 - pYear)) + 1;
+var meanYears = 1 / pYear;
+var medianYears = Math.log(0.5) / Math.log(1 - pYear);
+
+var totalTickets = years * perYear;
+var totalSpent = totalTickets * 300;
+var lowerRecovery = Math.round(lottoLowerEV(lotto) * totalTickets);
+var finalBalance = lotto.firstPrize + lowerRecovery - totalSpent;
+var winYear = 2026 + years - 1;
+
+$("jumbo-until-result").classList.add("hidden");
+$("jumbo-once-result").classList.add("hidden");
+var live = $("jumbo-live");
+live.classList.remove("hidden");
+$("jumbo-live-label").textContent = lotto.name + "を毎年" + fmtInt(perYear) + "枚買い続けて経過…";
+
+var showResult = function () {
+if (myEpoch!== simEpoch) return;
+live.classList.add("hidden");
+var shareText = "" + lotto.name + "を毎年" + fmtInt(perYear) +
+"枚買い続けたら、1等が当たるまで" + fmtInt(years) + "年かかった。総購入額" + fmtMoney(totalSpent) +
+"、当選は西暦" + fmtInt(winYear) + "年…確率の現実、エグい。あなたは何年かかる？ 無料で試せるよ。 #年末ジャンボ #宝くじ #シミュレーター" + "\n" + SITE_URL;
+var html = "";
+html += specialBannerHTML(5, lotto.tiers[0].label, lotto.firstPrize);
+html += '<div class="rc-head">結果カード｜当たるまでモード</div>';
+html += '<div class="rc-main">1等が出るまで <span class="accent num">' + fmtInt(years) + '年</span></div>';
+html += '<p class="rc-comment">' + esc(yearScaleComment(years)) + '</p>';
+html += '<div class="stat-grid">';
+html += '<div class="stat"><div class="k">当選した年</div><div class="v num">西暦' + fmtInt(winYear) + '年</div></div>';
+html += '<div class="stat"><div class="k">総購入枚数</div><div class="v num">' + fmtInt(totalTickets) + '枚</div></div>';
+html += '<div class="stat"><div class="k">総購入額</div><div class="v num">' + fmtMoney(totalSpent) + '</div></div>';
+html += '<div class="stat"><div class="k">1等賞金</div><div class="v num">' + fmtMoney(lotto.firstPrize) + '</div></div>';
+html += '<div class="stat"><div class="k">下位賞の回収見込み（期待値）</div><div class="v num">' + fmtMoney(lowerRecovery) + '</div></div>';
+html += '<div class="stat"><div class="k">最終収支</div><div class="v num ' + (finalBalance >= 0? "pos": "neg") + '">' + fmtSigned(finalBalance) + '</div></div>';
+html += '</div>';
+html += '<p class="note">統計の目安：この買い方で1等が出るまでの平均は約' + fmtInt(meanYears) + '年、中央値は約' + fmtInt(medianYears) +
+'年。今回はその' + (years <= medianYears? "「運がいい側」": "「運が悪い側」") + 'の結果です。下位賞の回収は期待値による換算で、実際の試行では前後します。</p>';
+html += shareRowHTML(shareText, "jumbo-until-copied");
+html += '<button type="button" class="reset-btn js-reset">↺ リセット（最初からやり直す）</button>';
+html += '<div class="ad-slot" style="margin-bottom:0"><div class="ad-pr">PR（広告）</div>' +
+'<a href="https://px.a8.net/svt/ejp?a8mat=4BIGB4+8J7PP6+2PEO+C4LLD" rel="nofollow">' +
+'<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261201424516&wid=002&eno=01&mid=s00000012624002037000&mc=1"></a>' +
+'<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIGB4+8J7PP6+2PEO+C4LLD" alt=""></div>';
+var rc = $("jumbo-until-result");
+rc.innerHTML = html;
+rc.className = "result-card special-5";
+rc.classList.remove("hidden");
+rc.scrollIntoView({ behavior: reducedMotion? "auto": "smooth", block: "start"});
+var bp = rc.querySelector(".special-banner .sb-prize");
+if (bp) countUp(bp, lotto.firstPrize, 1700);
+playSpecial(5, lotto.tiers[0].label, lotto.firstPrize, true);
+};
+
+if (jumboAnim) cancelAnimationFrame(jumboAnim);
+if (reducedMotion || years <= 2) {
+$("jumbo-live-years").textContent = fmtInt(years);
+$("jumbo-live-spend").textContent = "累計購入額 " + fmtMoney(totalSpent);
+setTimeout(showResult, reducedMotion? 60: 500);
+return;
+}
+var start = null, dur = 2300;
+var stepFn = function (ts) {
+if (myEpoch!== simEpoch) return;
+if (!start) start = ts;
+var t = Math.min(1, (ts - start) / dur);
+var eased = 1 - Math.pow(1 - t, 3);
+var cur = Math.max(1, Math.floor(years * eased));
+$("jumbo-live-years").textContent = fmtInt(cur);
+$("jumbo-live-spend").textContent = "累計購入額 " + fmtMoney(cur * perYear * 300);
+if (t < 1) { jumboAnim = requestAnimationFrame(stepFn);}
+else { setTimeout(showResult, 350);}
+};
+jumboAnim = requestAnimationFrame(stepFn);
+});
+
+/* ----- once mode ----- */
+function drawTier(lotto) {
+var r = Math.random() * lotto.unit;
+var acc = 0;
+for (var i = 0; i < lotto.tiers.length; i++) {
+acc += lotto.tiers[i].count;
+if (r < acc) return i;
+}
+return -1;
+}
+$("jumbo-once-run").addEventListener("click", function () {
+var myEpoch = simEpoch;
+var btn = this;
+var lotto = LOTTOS[jumboState.lotto];
+var n = parseInt(segValue("jumbo-once-count").getAttribute("data-n"), 10);
+btn.disabled = true; btn.textContent = "抽せん中…";
+var finish = function () {
+if (myEpoch!== simEpoch) return;
+btn.disabled = false; btn.textContent = "買ったつもりで抽せんする";
+var counts = lotto.tiers.map(function () { return 0;});
+var winners = [];
+for (var i = 0; i < n; i++) {
+var ti = drawTier(lotto);
+if (ti >= 0) {
+counts[ti]++;
+if (winners.length < 30) {
+var g = 1 + Math.floor(Math.random() * lotto.groups);
+var num = 100000 + Math.floor(Math.random() * 100000);
+winners.push({ tier: ti, label: String(g).padStart(2, "0") + "組 " + num});
+}
+}
+}
+var spent = n * 300, won = 0, best = -1;
+counts.forEach(function (c, i) { won += c * lotto.tiers[i].prize; if (c > 0 && best < 0) best = i;});
+var balance = won - spent;
+var rate = spent? (won / spent * 100): 0;
+
+var comment;
+if (best === 0) comment = "1等が出ました。シミュレーションとはいえ、画面の前で声が出るやつです。";
+else if (best >= 0 && lotto.tiers[best].prize >= 1000000) comment = "高額当せん！ ……ただし確率は、もう一度上の表で見直してみてください。";
+else if (won === 0) comment = "全ハズレ。7等（300円）すら出ない回でした。現実でも、まあまああります。";
+else if (rate >= 100) comment = "プラス収支！ 滅多にない回を引きました。この運、本物で使いたい。";
+else if (rate >= 40) comment = "期待値（約50%）に近い、きわめて「普通」の結果です。普通はこうなります。";
+else comment = "回収率は期待値（約50%）を下回りました。下振れ回です。現実はだいたいこの辺。";
+
+var specialLevel = 0, specialTier = -1;
+counts.forEach(function (c, i) { if (c > 0) { var lv = getSpecialLevel(jumboState.lotto, i); if (lv > specialLevel) { specialLevel = lv; specialTier = i; } } });
+var shareText = "" + lotto.name + "を" + fmtInt(n) + "枚（" +
+fmtMoney(spent) + "）買ったつもりで抽せんしたら、当せん金" + fmtMoney(won) + "・回収率" + rate.toFixed(1) +
+"%、最高は" + (best >= 0 ? lotto.tiers[best].label : "なし（全ハズレ）") + "でした。あなたの運はどう？ 無料で試せるよ。 #年末ジャンボ #宝くじ #シミュレーター" + "\n" + SITE_URL;
+var html = "";
+if (specialLevel > 0) html += specialBannerHTML(specialLevel, lotto.tiers[specialTier].label, lotto.tiers[specialTier].prize);
+html += '<div class="rc-head">結果カード｜1回だけモード</div>';
+html += '<div class="rc-main">当せん金 <span class="accent num">' + fmtMoney(won) + '</span></div>';
+html += '<p class="rc-comment">' + esc(comment) + '</p>';
+html += '<div class="stat-grid">';
+html += '<div class="stat"><div class="k">購入</div><div class="v num">' + fmtInt(n) + '枚 ／ ' + fmtMoney(spent) + '</div></div>';
+html += '<div class="stat"><div class="k">収支</div><div class="v num ' + (balance >= 0? "pos": "neg") + '">' + fmtSigned(balance) + '</div></div>';
+html += '<div class="stat"><div class="k">回収率</div><div class="v num">' + rate.toFixed(1) + '%</div></div>';
+html += '<div class="stat"><div class="k">最高等級</div><div class="v">' + (best >= 0? esc(lotto.tiers[best].label): "なし（全ハズレ）") + '</div></div>';
+html += '</div>';
+html += '<table class="breakdown"><thead><tr><th>等級</th><th>当せん金</th><th>本数</th><th>小計</th></tr></thead><tbody>';
+lotto.tiers.forEach(function (t, i) {
+html += '<tr><td>' + esc(t.label) + '</td><td class="num">' + fmtMoney(t.prize) + '</td><td class="num">' +
+fmtInt(counts[i]) + '本</td><td class="num">' + fmtMoney(counts[i] * t.prize) + '</td></tr>';
+});
+var loseCount = n - counts.reduce(function (a, b) { return a + b;}, 0);
+html += '<tr><td>ハズレ</td><td class="num">0円</td><td class="num">' + fmtInt(loseCount) + '本</td><td class="num">0円</td></tr>';
+html += '<tr class="total"><td>合計</td><td></td><td class="num">' + fmtInt(n) + '枚</td><td class="num">' + fmtMoney(won) + '</td></tr>';
+html += '</tbody></table>';
+if (winners.length) {
+html += '<p class="note" style="margin-top:12px">当せんした仮想くじ券（最大30件）：' +
+winners.map(function (w) { return esc(w.label) + "（" + esc(lotto.tiers[w.tier].label) + "）";}).join("、") + '</p>';
+}
+html += shareRowHTML(shareText, "jumbo-once-copied");
+html += '<button type="button" class="reset-btn js-reset">↺ リセット（最初からやり直す）</button>';
+var rc = $("jumbo-once-result");
+rc.innerHTML = html;
+rc.className = "result-card" + (specialLevel > 0 ? " special-" + specialLevel : "");
+rc.classList.remove("hidden");
+$("jumbo-until-result").classList.add("hidden");
+$("jumbo-live").classList.add("hidden");
+rc.scrollIntoView({ behavior: reducedMotion? "auto": "smooth", block: "start"});
+if (specialLevel > 0) {
+var bp2 = rc.querySelector(".special-banner .sb-prize");
+if (bp2) countUp(bp2, lotto.tiers[specialTier].prize, 500 + specialLevel * 300);
+var amt = rc.querySelector(".rc-main .accent");
+if (amt) countUp(amt, won, 500 + specialLevel * 300);
+playSpecial(specialLevel, lotto.tiers[specialTier].label, lotto.tiers[specialTier].prize, specialLevel >= 3);
+}
+};
+setTimeout(finish, reducedMotion? 60: 700);
+});
+
+</script>
+</body>
+</html>
