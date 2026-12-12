@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>WIN5シミュレーター｜毎週買い続けたらいつ当たる？無料で確率を体験</title>
+<meta name="description" content="WIN5を毎週買い続けたら的中まで何年・いくらかかる？的中確率と収支を無料シミュレーションで確かめられます。">
+<meta property="og:title" content="WIN5シミュレーター｜毎週買い続けたらいつ当たる？無料で確率を体験">
+<meta property="og:description" content="WIN5を毎週買い続けたら的中まで何年・いくらかかる？的中確率と収支を無料シミュレーションで確かめられます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kakugen-labo.github.io/win5/">
+<link rel="canonical" href="https://kakugen-labo.github.io/win5/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+--bg:#07160e; --surface:#10241a; --surface2:#16301f; --ink:#f4ecd2; --ink2:#c2bfa5;
+--line:#3d5a40; --turf:#2fbf71; --turf-dark:#1f9d57; --gold:#c9970d; --gold-bright:#f5c542;
+--gold-light:#ffe98a; --red:#ff8a70; --red-soft:#3a201a; --green-soft:#173d27;
+--shadow:0 18px 38px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,233,138,.18);
+color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);line-height:1.65;position:relative;overflow-x:hidden;
+font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;
+background:
+ radial-gradient(900px 420px at 15% -5%, rgba(245,197,66,.22), transparent 60%),
+ radial-gradient(900px 500px at 90% 0%, rgba(47,191,113,.20), transparent 60%),
+ linear-gradient(180deg,#04120a 0%,#082416 34%,#06170e 68%,#030b06 100%);}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px;position:relative;z-index:2}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+button{font-family:inherit;cursor:pointer}
+
+/* ===== background race ===== */
+.race-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.race-sky-glow{position:absolute;inset:0;background:radial-gradient(700px 300px at 50% 0%,rgba(255,233,138,.10),transparent 65%)}
+.turf-strip{position:absolute;left:0;right:0;bottom:0;height:64px;
+background:repeating-linear-gradient(90deg,#14532d 0 56px,#176338 56px 112px);
+border-top:3px solid rgba(255,255,255,.5);opacity:.55}
+.fence{position:absolute;left:0;right:0;bottom:52px;height:34px;opacity:.7;
+background:
+ linear-gradient(#f8fafc,#f8fafc) 0 4px/100% 4px no-repeat,
+ linear-gradient(#f8fafc,#f8fafc) 0 22px/100% 3px no-repeat,
+ repeating-linear-gradient(90deg,#f8fafc 0 4px,transparent 4px 64px);}
+.fence-bg{bottom:58px}
+.horse-runner{position:absolute;left:0;width:190px;will-change:transform;animation-name:raceAcross;animation-timing-function:linear;animation-iteration-count:infinite}
+.hero-race .horse-runner{width:132px}
+@keyframes raceAcross{from{transform:translateX(-260px)}to{transform:translateX(112vw)}}
+.horse-bob{animation:horseBob .36s ease-in-out infinite alternate;position:relative}
+@keyframes horseBob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-7px) rotate(1.2deg)}}
+.horse-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35));overflow:visible}
+.horse-svg .leg{transform-box:fill-box;transform-origin:20% 8%;animation:legSwing .36s ease-in-out infinite alternate}
+.horse-svg .leg-b1{animation-delay:0s}.horse-svg .leg-f1{animation-delay:.05s}
+.horse-svg .leg-b2{animation-delay:.18s}.horse-svg .leg-f2{animation-delay:.22s}
+@keyframes legSwing{from{transform:rotate(-17deg)}to{transform:rotate(19deg)}}
+.horse-svg .h-mane{transform-box:fill-box;transform-origin:20% 80%;animation:maneFlutter .28s ease-in-out infinite alternate}
+.horse-svg .h-tail{transform-box:fill-box;transform-origin:90% 20%;animation:maneFlutter .32s ease-in-out infinite alternate-reverse}
+@keyframes maneFlutter{from{transform:rotate(-4deg) skewX(-3deg)}to{transform:rotate(6deg) skewX(5deg)}}
+.horse-name{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% - 4px);white-space:nowrap;
+font-size:.62rem;font-weight:900;letter-spacing:.04em;color:#231a00;background:linear-gradient(180deg,var(--gold-light),var(--gold-bright));
+padding:1px 8px;border-radius:999px;border:1px solid #8a6508;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hero-race .horse-name{font-size:.58rem}
+.sparkle-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.sparkle-layer span{position:absolute;color:var(--gold-light);font-size:15px;text-shadow:0 0 12px var(--gold-bright);animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0deg)}50%{opacity:.95;transform:scale(1.25) rotate(28deg)}}
+
+/* ===== hero ===== */
+header.hero{position:relative;padding:30px 22px 18px;margin-top:6px;border-radius:22px;overflow:hidden;
+border:1px solid rgba(245,197,66,.65);
+background:
+ radial-gradient(600px 220px at 50% -40px, rgba(255,233,138,.38), transparent 65%),
+ repeating-linear-gradient(90deg, rgba(23,99,56,.55) 0 54px, rgba(16,72,40,.55) 54px 108px),
+ linear-gradient(180deg,#0d3520,#071c11 78%);
+box-shadow:0 22px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25), inset 0 -18px 30px rgba(0,0,0,.35)}
+.spot{position:absolute;top:-30px;width:180px;height:340px;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+background:linear-gradient(180deg,rgba(255,240,170,.85),rgba(255,240,170,0) 78%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.spot-l{left:6%;transform:rotate(14deg);animation:spotSway 7s ease-in-out infinite alternate}
+.spot-r{right:6%;transform:rotate(-14deg);animation:spotSway 8s ease-in-out infinite alternate-reverse}
+@keyframes spotSway{from{margin-left:-14px}to{margin-left:14px}}
+.floodlights{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.floodlights i{width:9px;height:9px;border-radius:50%;background:#fff8c9;box-shadow:0 0 14px 5px rgba(255,233,138,.75);animation:twinkle 2.2s infinite}
+.brand{display:flex;align-items:center;gap:10px;position:relative;z-index:2;margin-bottom:14px}
+.brand-symbol{font-size:1.7rem;line-height:1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55))}
+.brand-name{font-size:clamp(1.18rem,3.6vw,1.5rem);font-weight:900;letter-spacing:.07em;color:#fff;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.brand-name em{font-style:normal;color:var(--gold-light)}
+.brand-sub{font-size:.66rem;font-weight:800;letter-spacing:.14em;color:#d8d2b2;border:1px solid rgba(245,197,66,.45);border-radius:999px;padding:3px 9px;background:rgba(0,0,0,.35);white-space:nowrap}
+@media(max-width:480px){.brand-sub{display:none}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;position:relative;z-index:2}
+.badge{font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:4px 11px;border-radius:999px;border:1px solid rgba(245,197,66,.6);background:rgba(0,0,0,.42);color:#ffeec0}
+.badge.unofficial{background:linear-gradient(180deg,var(--gold-light),var(--gold-bright));color:#231a00;border-color:#fff2b0}
+h1{font-size:clamp(2.3rem,7.5vw,3.6rem);font-weight:900;line-height:1.12;margin:0 0 10px;letter-spacing:.02em;position:relative;z-index:2;
+background:linear-gradient(100deg,#8a6508 0%,#f5c542 22%,#fff6b7 40%,#f5c542 58%,#b8860b 78%,#ffe98a 100%);
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 3px 0 rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(245,197,66,.35));animation:shineText 5s linear infinite}
+@keyframes shineText{from{background-position:120% 0}to{background-position:-120% 0}}
+.lead{color:#e8e2c8;font-size:.99rem;margin:0;max-width:44em;position:relative;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.lead strong{color:var(--gold-light)}
+.hero-race{position:relative;height:118px;margin:18px -6px 4px;overflow:hidden;border-radius:14px;
+border-top:1px solid rgba(255,255,255,.25);
+background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12)),repeating-linear-gradient(90deg,#177a3e 0 52px,#126333 52px 104px)}
+.hero-race .fence{bottom:22px}.hero-race .turf-strip{height:28px;bottom:0;opacity:.9}
+.legends{position:relative;z-index:2;margin-top:12px;background:rgba(0,0,0,.38);border:1px solid rgba(245,197,66,.4);border-radius:12px;padding:10px 12px}
+.legends-title{margin:0 0 8px;font-weight:900;color:var(--gold-light);font-size:.9rem}
+.legends-title span{font-weight:600;color:#d8d2b2;font-size:.72rem}
+.legend-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.legend-list li{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 10px 4px 5px;font-size:.78rem;font-weight:800}
+.legend-list small{color:var(--ink2);font-weight:600;font-size:.66rem}
+.silk{width:20px;height:20px;border-radius:50%;border:3px solid #ccc;flex:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+
+/* ===== cards ===== */
+.card{position:relative;background:linear-gradient(165deg,#173824,#0e2417 70%);border:1px solid rgba(245,197,66,.55);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-top:20px}
+.card::before{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 28%)}
+.card h2{font-size:1.12rem;font-weight:900;margin:0 0 5px;display:flex;align-items:center;gap:9px;
+color:#ffe98a;text-shadow:0 0 14px rgba(245,197,66,.25)}
+.card h2 .step,.card h2.step{flex:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6b7,var(--gold-bright) 55%,#a87b06);color:#231a00;-webkit-text-fill-color:#231a00;display:inline-flex;align-items:center;justify-content:center;font-size:.88rem;box-shadow:0 3px 10px rgba(0,0,0,.45), inset 0 1px 0 #fff}
+.hint{color:var(--ink2);font-size:.86rem;margin:0 0 14px}
+.amount-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.amount-input-box{flex:1 1 220px}
+.amount-input-box label,.slider-box label{display:block;font-size:.8rem;font-weight:800;color:var(--gold-light);margin-bottom:6px}
+.yen-input{display:flex;align-items:center;gap:6px}
+.yen-input input{flex:1;min-width:0;font-size:1.35rem;font-weight:800;padding:9px 12px;border:2px solid var(--gold-bright);border-radius:12px;background:#07160e;color:#fff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 3px rgba(245,197,66,.15)}
+.yen-input .unit{font-weight:800;color:var(--ink2)}
+.points-box{flex:0 1 auto;background:linear-gradient(180deg,#ffe98a,#e9b949);border:1px solid #fff2b0;border-radius:12px;padding:10px 18px;text-align:center;color:#231a00;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.points-box .num{font-size:1.55rem;font-weight:900;line-height:1.1}
+.points-box .lbl{font-size:.72rem;font-weight:800;opacity:.75}
+.slider-box{margin-top:16px}
+input[type="range"]{width:100%;accent-color:var(--gold-bright);min-height:2.75rem;padding:0}
+.slider-scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink2);margin-top:-6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.preset{border:1px solid rgba(245,197,66,.5);background:rgba(255,255,255,.06);color:var(--ink);border-radius:999px;padding:6px 15px;font-size:.86rem;font-weight:800;min-height:2.75rem}
+.preset.active{background:linear-gradient(180deg,var(--gold-light),var(--gold-bright));color:#231a00;border-color:#fff2b0;box-shadow:0 0 16px rgba(245,197,66,.45)}
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.prob-cell{background:rgba(0,0,0,.32);border:1px solid rgba(245,197,66,.32);border-radius:12px;padding:11px 13px}
+.prob-cell .v{font-size:1.03rem;font-weight:800;color:#fff}
+.prob-cell .k{font-size:.72rem;color:var(--ink2);font-weight:800}
+@media (max-width:560px){.prob-grid{grid-template-columns:1fr 1fr}.prob-cell:last-child{grid-column:1/-1}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:680px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:rgba(0,0,0,.32);border:1px solid rgba(245,197,66,.30);border-radius:12px;padding:12px 14px}
+.stat .k{font-size:.72rem;font-weight:800;color:var(--ink2)}
+.stat .v{font-size:1.25rem;font-weight:800;line-height:1.25;word-break:break-all;color:#fff}
+.stat.balance{grid-column:span 2;background:linear-gradient(160deg,#1d4a2d,#0e2417);border:2px solid var(--gold-bright);box-shadow:0 0 22px rgba(245,197,66,.28)}
+@media (max-width:680px){.stat.balance{grid-column:1/-1}}
+.stat.balance .v{font-size:1.95rem}
+.stat .v.plus{color:#5eeaa0}.stat .v.minus{color:#ff9a84}
+.stat.pool{grid-column:span 2;background:linear-gradient(160deg,#3a2a05,#171000);border:2px solid var(--gold);overflow:hidden}
+@media (max-width:680px){.stat.pool{grid-column:1/-1}}
+.stat.pool .v{font-size:1.7rem;background:linear-gradient(90deg,#ffe98a,#f5c542,#fff6b7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat.pool.hot{border-color:var(--gold-light);animation:poolGlow 1.6s ease-in-out infinite}
+.stat.pool.hot .v{font-size:2rem}
+@keyframes poolGlow{0%,100%{box-shadow:0 0 14px rgba(245,197,66,.35), inset 0 0 12px rgba(245,197,66,.12)}50%{box-shadow:0 0 38px rgba(245,197,66,.85), inset 0 0 24px rgba(245,197,66,.3)}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{position:relative;overflow:hidden;border-radius:13px;border:1px solid rgba(245,197,66,.5);background:rgba(255,255,255,.07);color:var(--ink);font-size:1rem;font-weight:900;padding:10px 22px;min-height:3.25rem}
+.btn.primary,.btn.gold{background:linear-gradient(180deg,#fff3a6 0%,var(--gold-bright) 38%,#d99a06 72%,#b57f04 100%);border-color:#fff2b0;color:#231a00;flex:1 1 220px;font-size:1.12rem;box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 20px rgba(245,197,66,.35), inset 0 1px 0 #fff, inset 0 -3px 0 rgba(0,0,0,.22);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.btn.primary::after,.btn.gold::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:btnShine 3.2s ease-in-out infinite}
+@keyframes btnShine{0%,55%{left:-70%}90%,100%{left:130%}}
+.btn.gold{flex:1 1 220px}
+.btn.danger{color:#ffab97;border-color:#a34a36}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.status-line{margin-top:12px;font-size:.92rem;color:var(--ink2);min-height:1.6em}
+.status-line strong{color:var(--gold-light)}
+.chart-wrap{margin-top:6px} svg.chart{width:100%;height:auto;display:block}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--ink2);margin-top:8px}
+.chart-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart-empty{color:var(--ink2);font-size:.9rem;text-align:center;padding:28px 0}
+.hit-panel{border:2px solid var(--gold-bright);background:linear-gradient(180deg,#2c2104,#14240f)}
+.hit-panel .payout{font-size:clamp(2.1rem,7vw,3.2rem);font-weight:900;line-height:1.15;background:linear-gradient(90deg,#ffe98a,#f5c542,#fff6b7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(245,197,66,.45))}
+.carry-badge{display:inline-block;margin:2px 0 8px;padding:7px 18px;border-radius:999px;background:linear-gradient(180deg,#fff3a6,var(--gold-bright) 60%,#d99a06);color:#231a00;font-weight:900;font-size:1.08rem;letter-spacing:.04em;box-shadow:0 0 26px rgba(245,197,66,.75);animation:poolGlow 1.4s infinite}
+.carry-tag{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--gold-bright);color:#231a00;font-weight:900;font-size:.75rem}
+.verdict{font-size:1.28rem;font-weight:900;margin:0 0 6px;color:var(--gold-light)}
+.share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.x{background:#000;border-color:#555;color:#fff;text-decoration:none;display:inline-flex;align-items:center;border-radius:12px;font-weight:900;padding:10px 20px;min-height:3.25rem;font-size:1rem}
+.copy-note{font-size:.8rem;color:#5eeaa0;min-height:1.4em;margin-top:6px;font-weight:800}
+.btn.line{background:#06c755;border-color:#06c755;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-weight:900;padding:10px 20px;min-height:3.25rem;font-size:1rem}
+.share-lead{font-size:.95rem;margin:0}.share-lead strong{color:var(--gold-light)}
+.share-row .btn.x,.share-row .btn.line{flex:1 1 190px}.share-row .btn{flex:0 1 auto}
+.sticky-share{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0b1f13;border-top:2px solid var(--gold);box-shadow:0 -8px 26px rgba(0,0,0,.6);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.sticky-share .ss-text{flex:1 1 auto;font-size:.78rem;font-weight:800;line-height:1.35;min-width:0;color:var(--ink2)}
+.sticky-share .ss-text .mono{display:block;font-size:.95rem;color:var(--ink)}
+.sticky-share .btn,.sticky-share a.btn{min-height:2.75rem;padding:8px 16px;font-size:.92rem;flex:none}
+body.has-sticky .wrap{padding-bottom:110px}
+@media (max-width:480px){.sticky-share .ss-text{display:none}.sticky-share .btn,.sticky-share a.btn{flex:1 1 0;justify-content:center}}
+.hits-list{list-style:none;margin:10px 0 0;padding:0}
+.hits-list li{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;padding:9px 12px;border:1px solid rgba(245,197,66,.35);border-radius:10px;margin-bottom:8px;background:rgba(0,0,0,.3);font-size:.9rem}
+.hits-list .pay{color:var(--gold-bright);font-weight:800}
+.ad-slot{margin-top:18px;border:1.5px dashed var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--ink2);text-align:center;padding:22px 12px;font-size:.8rem;letter-spacing:.08em;position:relative;z-index:2}
+.ad-slot.real{border:1px solid rgba(245,197,66,.4);padding:14px 12px 18px;background:#f7f3e6}
+.ad-slot .pr-label{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#5a5540;margin-bottom:8px}
+.ad-slot.real a{display:inline-block;cursor:pointer}.ad-slot.real img{max-width:100%;height:auto;display:block}
+.ad-slot.amazon-card{background:linear-gradient(165deg,#173824,#0e2417 70%);border:1px solid rgba(245,197,66,.55)}
+.ad-slot.amazon-card .pr-label{color:var(--ink2)}
+.ad-slot .amazon-btn{display:inline-block;background:linear-gradient(180deg,#fff3a6 0%,var(--gold-bright) 45%,#d99a06 78%,#b57f04 100%);border:1px solid #fff2b0;color:#231a00;font-weight:900;font-size:1.02rem;letter-spacing:.02em;text-decoration:none;padding:13px 30px;border-radius:12px;box-shadow:0 10px 22px rgba(0,0,0,.45),0 0 18px rgba(245,197,66,.35), inset 0 1px 0 #fff, inset 0 -3px 0 rgba(0,0,0,.22);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.ad-slot .amazon-note{margin:10px 0 0;font-size:.76rem;color:var(--ink2);letter-spacing:0}
+footer .amazon-disclosure{display:block;margin-top:6px;font-size:.72rem}
+.notes{font-size:.82rem;color:var(--ink2)} .notes h2{font-size:.95rem} .notes ul{margin:6px 0 0;padding-left:1.2em} .notes li{margin-bottom:4px}
+footer{margin-top:26px;font-size:.78rem;color:var(--ink2);text-align:center;position:relative;z-index:2}
+.hidden{display:none!important}
+.fx-layer{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
+.fx-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),rgba(255,214,64,.55) 45%,rgba(255,214,64,0) 75%)}
+.fx-flash.go{animation:fxFlash .55s ease-out}.fx-flash.go2{animation:fxFlash2 1.1s ease-out}
+@keyframes fxFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@keyframes fxFlash2{0%{opacity:0}10%{opacity:1}30%{opacity:.15}48%{opacity:.95}100%{opacity:0}}
+.fx-rays{position:absolute;left:50%;top:42%;width:160vmax;height:160vmax;border-radius:50%;opacity:0;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,215,0,.20) 0deg 10deg,rgba(255,0,128,.10) 10deg 20deg,rgba(0,200,255,.12) 20deg 30deg,transparent 30deg 40deg)}
+.fx-rays.go{animation:fxRays 2.6s ease-out}
+@keyframes fxRays{0%{opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(50deg) scale(1.05)}}
+.fx-piece{position:absolute;top:-6vh;border-radius:2px;animation-name:fxFall;animation-timing-function:cubic-bezier(.2,.6,.6,1);animation-fill-mode:forwards}
+.fx-coin{position:absolute;top:-8vh;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#7a5200;border:2px solid #a87b06;box-shadow:0 2px 6px rgba(0,0,0,.25);background:radial-gradient(circle at 35% 30%,#ffe98a,#f5c542 55%,#c9930a);animation-name:fxCoin;animation-timing-function:cubic-bezier(.2,.6,.6,1);animation-fill-mode:forwards}
+@keyframes fxFall{to{transform:translate(var(--dx,0px),112vh) rotate(var(--rot,540deg))}}
+@keyframes fxCoin{to{transform:translate(var(--dx,0px),116vh) rotateY(var(--spin,720deg)) rotate(var(--rot,40deg))}}
+.hit-panel.fx-glow{animation:fxGlow 1.1s ease-in-out 3}
+@keyframes fxGlow{0%,100%{box-shadow:0 0 0 rgba(255,0,90,0)}20%{box-shadow:0 0 42px 6px rgba(255,0,90,.55)}40%{box-shadow:0 0 42px 6px rgba(255,170,0,.6)}60%{box-shadow:0 0 42px 6px rgba(0,200,120,.5)}80%{box-shadow:0 0 42px 6px rgba(0,140,255,.55)}}
+@keyframes fxGlowSoft{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 24px 2px rgba(233,185,73,.45)}}
+.hit-panel .payout.fx-pop{animation:fxPop .5s ease-out}
+@keyframes fxPop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.fx-row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.fx-toggle{display:inline-flex;align-items:center;gap:10px;background:none;border:none;color:var(--ink);font-size:.92rem;font-weight:800;padding:6px 4px;min-height:2.75rem}
+.fx-pill{position:relative;width:50px;height:28px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);flex:none;transition:background .2s}
+.fx-pill::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--ink2);transition:left .2s,background .2s}
+.fx-toggle[aria-checked="true"] .fx-pill{background:var(--gold-bright);border-color:var(--gold)}
+.fx-toggle[aria-checked="true"] .fx-pill::after{left:24px;background:#231a00}
+.fx-state{font-size:.8rem;font-weight:900;color:var(--gold-bright)}
+/* ===== info sections (guide / data) ===== */
+.info-section h2{font-size:1.18rem}
+.info-section h3{font-size:.98rem;font-weight:900;color:var(--gold-light);margin:20px 0 8px;padding-left:10px;border-left:3px solid var(--gold-bright);line-height:1.4}
+.info-section h3:first-of-type{margin-top:14px}
+.info-section p{font-size:.92rem;color:#e6dfc2;margin:0 0 10px;line-height:1.85}
+.info-section p strong{color:#fff}
+.info-section ul{margin:6px 0 12px;padding-left:1.25em}
+.info-section li{font-size:.90rem;color:#e6dfc2;line-height:1.8;margin-bottom:5px}
+.info-section li strong{color:var(--gold-light)}
+.guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}
+@media(max-width:640px){.guide-steps{grid-template-columns:1fr}}
+.guide-step{background:rgba(0,0,0,.32);border:1px solid rgba(245,197,66,.32);border-radius:12px;padding:13px 14px}
+.guide-step .gs-num{font-size:.68rem;font-weight:900;letter-spacing:.08em;color:var(--gold-bright);margin-bottom:4px}
+.guide-step .gs-title{font-weight:900;font-size:.92rem;color:#fff;margin-bottom:4px}
+.guide-step p{font-size:.82rem;margin:0;color:var(--ink2);line-height:1.7}
+.carry-box{background:linear-gradient(160deg,#3a2a05,#171000);border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin-top:12px}
+.carry-box .cb-title{font-weight:900;color:var(--gold-light);font-size:.95rem;margin-bottom:6px}
+.carry-box p{font-size:.88rem;margin:0}
+.data-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
+@media(max-width:680px){.data-summary{grid-template-columns:1fr 1fr}}
+.data-summary .ds{background:rgba(0,0,0,.32);border:1px solid rgba(245,197,66,.30);border-radius:12px;padding:12px 13px}
+.data-summary .ds .k{font-size:.70rem;font-weight:800;color:var(--ink2);letter-spacing:.02em}
+.data-summary .ds .v{font-size:1.08rem;font-weight:900;color:#fff;line-height:1.35;margin-top:2px;word-break:break-all}
+.data-summary .ds.highlight{border-color:var(--gold-bright);background:linear-gradient(160deg,#1d4a2d,#0e2417)}
+.data-summary .ds.highlight .v{color:var(--gold-light);font-size:1.18rem}
+.data-table-wrap{margin-top:14px;border:1px solid rgba(245,197,66,.35);border-radius:12px;overflow:hidden}
+.data-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.data-table th{background:rgba(0,0,0,.45);color:var(--gold-light);font-weight:900;text-align:left;padding:10px 12px;border-bottom:1px solid rgba(245,197,66,.35);font-size:.80rem;letter-spacing:.02em}
+.data-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);color:#ece5c8;vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table td.num{text-align:right;font-weight:800;color:#fff;white-space:nowrap}
+.data-table td.bar-cell{width:38%}
+@media(max-width:560px){.data-table td.bar-cell{display:none}.data-table th.bar-th{display:none}}
+.dist-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;min-width:80px}
+.dist-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--turf),var(--gold-bright))}
+.source-note{font-size:.76rem;color:var(--ink2);margin-top:10px;line-height:1.7}
+.about-box{margin-top:20px;background:rgba(0,0,0,.28);border:1px solid rgba(245,197,66,.35);border-radius:14px;padding:18px 20px;text-align:left}
+.about-box h2{font-size:.98rem;font-weight:900;color:var(--gold-light);margin:0 0 8px}
+.about-box p{font-size:.84rem;color:var(--ink2);line-height:1.85;margin:0 0 8px}
+.about-box p:last-child{margin-bottom:0}
+.about-box strong{color:#e8e2c8}
+.note-banner{margin-top:20px;background:linear-gradient(165deg,#173824,#0e2417 70%);border:1px solid rgba(245,197,66,.5);border-radius:14px;padding:18px 20px;text-align:left;position:relative;z-index:2;box-shadow:var(--shadow)}
+.note-banner .nb-lead{font-size:.9rem;color:#e8e2c8;margin:0 0 12px;line-height:1.8}
+.note-banner .nb-lead strong{color:var(--gold-light)}
+.note-banner ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.note-banner li a{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.32);border:1px solid rgba(245,197,66,.32);border-radius:10px;padding:11px 14px;color:#fff;text-decoration:none;font-size:.9rem;font-weight:800;line-height:1.55;min-height:2.75rem}
+.note-banner li a:hover{border-color:var(--gold-bright)}
+.note-banner li a .nb-arrow{flex:none;color:var(--gold-bright);font-weight:900}
+.note-banner li a .nb-tag{flex:none;font-size:.66rem;font-weight:900;letter-spacing:.06em;color:#231a00;background:linear-gradient(180deg,var(--gold-light),var(--gold-bright));border-radius:999px;padding:2px 8px}
+@media (prefers-reduced-motion: reduce){
+.fx-piece,.fx-coin,.fx-rays,.fx-flash{display:none}
+.hit-panel.fx-glow{animation:fxGlowSoft 1.2s ease-in-out 1}
+.hit-panel .payout.fx-pop{animation:none}
+.horse-runner{animation:none!important}
+.bg-r1{transform:translateX(4vw)}.bg-r2{transform:translateX(28vw)}.bg-r3{transform:translateX(52vw)}.bg-r4{transform:translateX(70vw)}.bg-r5{transform:translateX(16vw)}
+.hero-r1{transform:translateX(6%)}.hero-r2{transform:translateX(90%)}.hero-r3{transform:translateX(170%)}.hero-r4{transform:translateX(250%)}.hero-r5{transform:translateX(40%)}
+.horse-bob,.horse-svg .leg,.horse-svg .h-mane,.horse-svg .h-tail,.sparkle-layer span,.floodlights i,.spot,h1,.btn.primary::after,.btn.gold::after,.stat.pool.hot{animation:none!important}
+}
+
+</style>
+</head>
+<body>
+
+<div class="race-bg" aria-hidden="true">
+  <div class="race-sky-glow"></div>
+  <div class="horse-runner bg-r1" style="top:2%;animation-duration:21s;animation-delay:-0.0s;opacity:.16"><div class="horse-bob" style="animation-delay:0.0s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#0a0a0d"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#17171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#17171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#17171c"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#17171c"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#17171c"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#0a0a0d"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#0a0a0d" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#17171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#17171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#c8102e"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">7</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#111111"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#ffd21f"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#ffd21f" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#ffd21f"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">キタサンブラック</span></div></div>
+<div class="horse-runner bg-r2" style="top:22%;animation-duration:26s;animation-delay:-9.6s;opacity:.16"><div class="horse-bob" style="animation-delay:0.07s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#9aa0ad"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#c9ccd4"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#c9ccd4"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#c9ccd4"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#9aa0ad"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#9aa0ad" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#d92323"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">6</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#d92323"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#ffffff"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#ffffff" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#d92323"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">ゴールドシップ</span></div></div>
+<div class="horse-runner bg-r3" style="top:42%;animation-duration:23s;animation-delay:-17.0s;opacity:.16"><div class="horse-bob" style="animation-delay:0.14s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#160d08"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#3a2417"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#3a2417"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#3a2417"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#160d08"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#160d08" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#1d5fa8"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">5</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#ffe600"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#1d9e4b"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#1d9e4b" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#1d9e4b"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">ディープインパクト</span></div></div>
+<div class="horse-runner bg-r4" style="top:62%;animation-duration:28s;animation-delay:-3.1s;opacity:.16"><div class="horse-bob" style="animation-delay:0.21000000000000002s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#5f2d0c"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#a85a1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#a85a1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#a85a1e"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#a85a1e"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#a85a1e"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#5f2d0c"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#5f2d0c" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#a85a1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#a85a1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#e60012"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">8</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#111111"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#ffe600"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#ffe600" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#e60012"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">オルフェーヴル</span></div></div>
+<div class="horse-runner bg-r5" style="top:80%;animation-duration:19s;animation-delay:-9.1s;opacity:.16"><div class="horse-bob" style="animation-delay:0.28s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#0f0a08"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#241a14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#241a14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#241a14"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#241a14"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#241a14"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#0f0a08"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#0f0a08" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#241a14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#241a14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#173f7a"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">1</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#2b6fd6"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#2b6fd6"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#2b6fd6" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#e60012"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">イクイノックス</span></div></div>
+  <div class="fence fence-bg"></div>
+  <div class="turf-strip"></div>
+</div>
+<div class="sparkle-layer" aria-hidden="true">
+  <span style="left:6%;top:12%;animation-delay:0s">✦</span><span style="left:14%;top:64%;animation-delay:.7s">✧</span>
+  <span style="left:88%;top:18%;animation-delay:1.1s">✦</span><span style="left:93%;top:58%;animation-delay:.3s">✧</span>
+  <span style="left:76%;top:82%;animation-delay:1.6s">✦</span><span style="left:4%;top:86%;animation-delay:1.3s">✧</span>
+  <span style="left:52%;top:6%;animation-delay:.9s">✦</span><span style="left:34%;top:92%;animation-delay:2s">✧</span>
+</div>
+
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+<div class="wrap">
+<header class="hero">
+<div class="spot spot-l" aria-hidden="true"></div><div class="spot spot-r" aria-hidden="true"></div>
+<div class="floodlights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="brand" aria-label="確率の現実LABO">
+<span class="brand-symbol" aria-hidden="true">🧪</span>
+<span class="brand-name">確率の現実<em>LABO</em></span>
+<span class="brand-sub">PROBABILITY REALITY LAB</span>
+</div>
+<div class="badges">
+<span class="badge unofficial">非公式・仮想シミュレーション</span>
+<span class="badge">実際には購入できません</span>
+</div>
+<h1>WIN5<span class="gold">シミュレーター</span></h1>
+<p class="lead">毎週WIN5を買い続けたら、<strong>いつ当たって、生涯収支はどうなるのか</strong>。
+毎週の購入金額を<strong>2万円〜500万円</strong>で設定して、的中するまで高速で週を回します。
+当たった瞬間に「ここで辞める／続ける」を選ぶのはあなたです。</p>
+
+<div class="hero-race" aria-hidden="true">
+  <div class="horse-runner hero-r1" style="top:0%;animation-duration:21s;animation-delay:-0.0s;opacity:1"><div class="horse-bob" style="animation-delay:0.0s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#0a0a0d"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#17171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#17171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#17171c"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#17171c"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#17171c"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#0a0a0d"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#0a0a0d" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#17171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#17171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#c8102e"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">7</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#111111"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#ffd21f"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#ffd21f" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#ffd21f"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">キタサンブラック</span></div></div>
+<div class="horse-runner hero-r2" style="top:18%;animation-duration:26s;animation-delay:-9.6s;opacity:1"><div class="horse-bob" style="animation-delay:0.07s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#9aa0ad"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#c9ccd4"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#c9ccd4"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#c9ccd4"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#9aa0ad"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#9aa0ad" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#d92323"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">6</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#d92323"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#ffffff"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#ffffff" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#d92323"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">ゴールドシップ</span></div></div>
+<div class="horse-runner hero-r3" style="top:36%;animation-duration:23s;animation-delay:-17.0s;opacity:1"><div class="horse-bob" style="animation-delay:0.14s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#160d08"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#3a2417"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#3a2417"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#3a2417"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#160d08"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#160d08" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#1d5fa8"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">5</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#ffe600"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#1d9e4b"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#1d9e4b" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#1d9e4b"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">ディープインパクト</span></div></div>
+<div class="horse-runner hero-r4" style="top:54%;animation-duration:28s;animation-delay:-3.1s;opacity:1"><div class="horse-bob" style="animation-delay:0.21000000000000002s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#5f2d0c"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#a85a1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#a85a1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#a85a1e"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#a85a1e"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#a85a1e"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#5f2d0c"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#5f2d0c" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#a85a1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#a85a1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#e60012"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">8</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#111111"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#ffe600"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#ffe600" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#e60012"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">オルフェーヴル</span></div></div>
+<div class="horse-runner hero-r5" style="top:70%;animation-duration:19s;animation-delay:-9.1s;opacity:1"><div class="horse-bob" style="animation-delay:0.28s"><svg class="horse-svg" viewBox="0 0 240 124" aria-hidden="true">
+<g class="h-tail"><path d="M28 52 Q6 44 10 78 Q13 92 24 84 Q18 66 34 62 Z" fill="#0f0a08"/></g>
+<g class="leg leg-b1"><path d="M58 78 L34 104 L28 118" fill="none" stroke="#241a14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-b2"><path d="M72 80 L58 106 L60 120" fill="none" stroke="#241a14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="98" cy="66" rx="56" ry="21" fill="#241a14"/>
+<path d="M138 54 L168 26 Q176 18 186 26 L190 34 L162 62 Q148 66 138 54Z" fill="#241a14"/>
+<path d="M168 26 L204 18 Q214 16 212 26 L206 36 L182 40 Z" fill="#241a14"/>
+<circle cx="200" cy="26" r="2.4" fill="#fff" opacity=".85"/>
+<g class="h-mane"><path d="M142 50 Q150 28 172 18 Q162 34 158 52 Q150 58 142 50Z" fill="#0f0a08"/><path d="M132 56 Q136 38 152 28 Q146 44 144 58Z" fill="#0f0a08" opacity=".8"/></g>
+<g class="leg leg-f1"><path d="M140 78 L168 96 L184 94" fill="none" stroke="#241a14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg leg-f2"><path d="M128 80 L146 108 L160 118" fill="none" stroke="#241a14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="82" y="46" width="38" height="24" rx="5" fill="#173f7a"/>
+<text x="101" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="sans-serif">1</text>
+<g class="jockey">
+<path d="M96 46 L104 24 L118 22 L116 46 Z" fill="#2b6fd6"/>
+<path d="M104 24 L128 34 L124 44 L108 36Z" fill="#2b6fd6"/>
+<path d="M118 22 L138 44 L132 50 L116 34Z" fill="#2b6fd6" opacity=".92"/>
+<circle cx="108" cy="16" r="7.5" fill="#f2c49b"/>
+<path d="M100 14 Q108 5 117 13 L118 17 L100 17Z" fill="#e60012"/>
+<path d="M112 46 L126 66 L120 70 L104 50Z" fill="#f5f5f5"/>
+</g></svg><span class="horse-name">イクイノックス</span></div></div>
+  <div class="fence"></div><div class="turf-strip"></div>
+</div>
+<div class="legends" aria-label="疾走する名馬の紹介">
+  <p class="legends-title">🏇 疾走する名馬たち <span>— 名馬へのリスペクトを込めたファン装飾です（公式コンテンツではありません）</span></p>
+  <ul class="legend-list">
+    <li><span class="silk" style="background:#111;border-color:#ffd21f"></span>キタサンブラック<small>黒地に黄袖・赤のゼッケン</small></li>
+    <li><span class="silk" style="background:#c9ccd4;border-color:#d92323"></span>ゴールドシップ<small>芦毛に赤系の勝負服</small></li>
+    <li><span class="silk" style="background:#ffe600;border-color:#1d9e4b"></span>ディープインパクト<small>黄に緑十字・緑袖</small></li>
+    <li><span class="silk" style="background:#111;border-color:#e60012"></span>オルフェーヴル<small>栗毛の金色のたてがみ</small></li>
+    <li><span class="silk" style="background:#2b6fd6;border-color:#e60012"></span>イクイノックス<small>青に赤のアクセント</small></li>
+  </ul>
+</div>
+</header>
+
+<!-- 設定 -->
+<section class="card" aria-label="購入金額の設定">
+<h2><span class="step">1</span>毎週の購入金額を決める</h2>
+<p class="hint">WIN5は1点100円。金額を決めると点数（金額 ÷ 100）が自動で計算されます。買う金額が大きいほど毎週の的中確率は上がりますが、ハズレ続けたときの減り方も速くなります。</p>
+<div class="amount-row">
+<div class="amount-input-box">
+<label for="amountInput">毎週の購入金額（2万円〜500万円）</label>
+<div class="yen-input">
+<input id="amountInput" class="mono" type="number" inputmode="numeric" min="20000" max="5000000" step="10000" value="20000" />
+<span class="unit">円</span>
+</div>
+</div>
+<div class="points-box">
+<div class="num mono" id="pointsView">200</div>
+<div class="lbl">点 ／ 週（1点100円）</div>
+</div>
+</div>
+<div class="slider-box">
+<label for="amountSlider">スライダーで調整（対数スケール）</label>
+<input id="amountSlider" type="range" min="0" max="1000" value="0" aria-label="毎週の購入金額スライダー" />
+<div class="slider-scale mono"><span>2万円</span><span>10万円</span><span>50万円</span><span>500万円</span></div>
+</div>
+<div class="presets" id="presets" role="group" aria-label="金額プリセット">
+<button type="button" class="preset mono" data-amt="20000">2万円</button>
+<button type="button" class="preset mono" data-amt="50000">5万円</button>
+<button type="button" class="preset mono" data-amt="100000">10万円</button>
+<button type="button" class="preset mono" data-amt="300000">30万円</button>
+<button type="button" class="preset mono" data-amt="1000000">100万円</button>
+<button type="button" class="preset mono" data-amt="5000000">500万円</button>
+</div>
+<div class="prob-grid">
+<div class="prob-cell"><div class="k">毎週の的中確率（仮定ベース）</div><div class="v mono" id="weeklyProbView">約0.20%</div></div>
+<div class="prob-cell"><div class="k">的中までの期待期間</div><div class="v mono" id="expectView">約500週（約9.6年）</div></div>
+<div class="prob-cell"><div class="k">的中までに使う見込み額</div><div class="v mono" id="expectCostView">約1,000万円</div></div>
+</div>
+</section>
+
+<div class="ad-slot real" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIGB4+8YP076+1LP8+CALN5" rel="nofollow noopener" target="_blank">
+<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261201424542&wid=003&eno=01&mid=s00000007478002065000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIGB4+8YP076+1LP8+CALN5" alt="">
+</div>
+
+<!-- 実行 -->
+<section class="card" aria-label="シミュレーション実行">
+<h2><span class="step">2</span>回して、収支を見届ける</h2>
+<p class="hint">「次の的中まで回す」を押すと週が高速で進みます。的中した週で自動停止し、「辞める／続ける」を選べます。的中が出ない週が続くほどキャリーオーバーが積み上がり、次の配当が膨らみます。100年（5,200週）当たらなければ一旦止まります。</p>
+<div class="stats">
+<div class="stat"><div class="k">経過</div><div class="v mono" id="statWeek">0週</div><div class="k mono" id="statYear">（0.0年）</div></div>
+<div class="stat"><div class="k">累計購入金額</div><div class="v mono" id="statSpent">0円</div></div>
+<div class="stat"><div class="k">累計配当</div><div class="v mono" id="statWon">0円</div></div>
+<div class="stat"><div class="k">的中回数</div><div class="v mono" id="statHits">0回</div></div>
+<div class="stat pool" id="statPoolBox"><div class="k">キャリーオーバー（積み上がり中）</div><div class="v mono" id="statPool">0円</div><div class="k mono" id="statPoolWeeks">的中なし 0週連続</div></div>
+<div class="stat balance"><div class="k">生涯収支</div><div class="v mono" id="statBalance">0円</div><div class="k mono" id="statRate">回収率 ―</div></div>
+</div>
+<div class="controls">
+<button type="button" class="btn primary" id="runBtn">▶ 次の的中まで回す</button>
+<button type="button" class="btn" id="pauseBtn" disabled>一時停止</button>
+<button type="button" class="btn danger" id="resetBtn">↺ リセット</button>
+</div>
+<div class="fx-row">
+<button type="button" class="fx-toggle" id="fxToggle" role="switch" aria-checked="true">
+<span class="fx-pill" aria-hidden="true"></span>
+<span>的中時の演出（紙吹雪・フラッシュ・振動）</span>
+</button>
+<span class="fx-state" id="fxState">ON</span>
+</div>
+<p class="status-line" id="statusLine">まだ回していません。金額を決めてスタートしてください。</p>
+</section>
+
+<!-- シェア -->
+<section class="card" aria-label="結果をシェア">
+<h2>📣 結果をシェアして、周りにも回してもらおう</h2>
+<p class="share-lead" id="shareLead">まだ回していません。回した結果はそのまま投稿文になります。<strong>的中の瞬間がいちばんのシェアどき</strong>です。</p>
+<div class="share-row">
+<a class="btn x" id="inviteShareX" href="#" target="_blank" rel="noopener">𝕏 で投稿する</a>
+<a class="btn line" id="inviteShareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="btn" id="inviteCopyBtn">シェア文をコピー</button>
+<button type="button" class="btn hidden" id="nativeShareBtn">その他のアプリでシェア</button>
+</div>
+<p class="copy-note" id="inviteCopyNote"></p>
+</section>
+
+<!-- 的中パネル -->
+<section class="card hit-panel hidden" id="hitPanel" aria-live="polite">
+<h2>🎯 的中！</h2>
+<div><span class="carry-badge hidden" id="hitCarryBadge">キャリーオーバー級！</span></div>
+<div class="payout mono" id="hitPayout">0円</div>
+<p class="hint" id="hitDetail" style="margin-top:6px"></p>
+<p style="margin:0">さあ、どうしますか。<strong>ここで辞めればこの収支で確定</strong>。続けてもう一回当てにいけば、また長いハズレ街道が始まるかもしれません。</p>
+<div class="controls">
+<button type="button" class="btn gold" id="quitBtn">ここで辞める（結果を確定）</button>
+<button type="button" class="btn primary" id="continueBtn" style="flex:0 1 auto">続ける（次の的中へ）</button>
+</div>
+<div class="share-row">
+<a class="btn x" id="hitShareX" href="#" target="_blank" rel="noopener">𝕏 で結果を投稿する</a>
+<a class="btn line" id="hitShareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="btn" id="hitCopyBtn">シェア文をコピー</button>
+</div>
+<p class="copy-note" id="hitCopyNote"></p>
+</section>
+
+<!-- 最終結果 -->
+<section class="card hidden" id="finalPanel" aria-live="polite">
+<h2>🏁 最終結果</h2>
+<p class="verdict" id="finalVerdict"></p>
+<p class="hint" id="finalDetail" style="margin-bottom:0"></p>
+<div class="share-row">
+<a class="btn x" id="finalShareX" href="#" target="_blank" rel="noopener">𝕏 で結果を投稿する</a>
+<a class="btn line" id="finalShareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="btn" id="finalCopyBtn">シェア文をコピー</button>
+<button type="button" class="btn danger" id="finalResetBtn">↺ リセットして最初から</button>
+</div>
+<p class="copy-note" id="finalCopyNote"></p>
+<div class="ad-slot real" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIGB4+8J7QGY+2PEO+C4LLD" rel="nofollow noopener" target="_blank">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261201424516&wid=003&eno=01&mid=s00000012624002037000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIGB4+8J7QGY+2PEO+C4LLD" alt="">
+</div>
+<div class="ad-slot real" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a href="https://rpx.a8.net/svt/ejp?a8mat=4BIGB0+555VGI+2HOM+656YP&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26120190891_4BIGB0_555VGI_2HOM_656YP%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F" rel="nofollow noopener" target="_blank">
+<img src="http://hbb.afl.rakuten.co.jp/hsb/0ec09ba3.bc2429d5.0eb4bbaa.95151395/" border="0" alt=""></a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGB0+555VGI+2HOM+656YP" alt="">
+</div>
+<div class="ad-slot real amazon-card" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a class="amazon-btn" href="https://www.amazon.co.jp/s?k=%E7%AB%B6%E9%A6%AC%20%E4%BA%88%E6%83%B3%20%E6%9C%AC&tag=museafi-22" target="_blank" rel="nofollow noopener sponsored">競馬の本をAmazonで見る</a>
+<p class="amazon-note">予想の腕を磨く一冊を、Amazonで探せます。</p>
+</div>
+</section>
+
+<!-- グラフ -->
+<section class="card" aria-label="生涯収支グラフ">
+<h2><span class="step">3</span>生涯収支の推移（週ごとの累積）</h2>
+<p class="hint">1本＝1週（週数が多い場合は数週分をまとめて表示）。的中した区間は金色になります。右肩下がりの直線に、たまに大きな跳ね上がり——それがWIN5の収支の形です。</p>
+<div class="chart-wrap">
+<p class="chart-empty" id="chartEmpty">まだデータがありません。回すとここに収支の棒グラフが出ます。</p>
+<svg class="chart hidden" id="chartSvg" viewBox="0 0 720 280" role="img" aria-label="週ごとの累積収支棒グラフ"></svg>
+</div>
+<div class="chart-legend">
+<span><span class="sw" style="background:var(--gold-bright)"></span>的中した区間</span>
+<span><span class="sw" style="background:var(--turf)"></span>プラス圏の週</span>
+<span><span class="sw" style="background:var(--red)"></span>マイナス圏の週</span>
+</div>
+</section>
+
+<!-- 的中履歴 -->
+<section class="card hidden" id="historyCard" aria-label="的中履歴">
+<h2>的中履歴</h2>
+<ul class="hits-list" id="hitsList"></ul>
+</section>
+
+<!-- WIN5ガイド -->
+<section class="card info-section" aria-label="WIN5ガイド">
+<h2>WIN5ガイド — 買い方と仕組み</h2>
+<p class="hint">はじめてWIN5に触れる方へ。対象レース・投票方法・キャリーオーバーの基本をまとめました。</p>
+
+<h3>WIN5とは — 5レースすべての勝ち馬を当てる</h3>
+<p>WIN5は、JRAが指定する<strong>対象5レースすべての1着馬（勝ち馬）を当てる</strong>馬券です。5レースのうち1つでも外れれば不的中。すべて当てる難しさの代わりに、配当は数百万円〜数億円規模になることもあります。原則として土曜・日曜のメインレースを中心に、週末の後半レースから5レースが指定されます。</p>
+<p>購入金額は<strong>1口100円</strong>から。1レースにつき複数頭を選ぶこともでき、選んだ頭数の組み合わせ数 × 100円が購入金額になります。たとえば各レース2頭ずつ選べば 2×2×2×2×2＝32通りで3,200円です。組み合わせが増えるほど的中の可能性は上がりますが、購入金額もその分大きくなります。</p>
+
+<h3>買い方 — 3つの投票方法</h3>
+<div class="guide-steps">
+<div class="guide-step"><div class="gs-num">METHOD 01</div><div class="gs-title">ネット投票</div><p>JRAの即PAT・A-PATなどのネット投票サービスから購入。対象5レースの勝ち馬を選んで投票します。自宅や外出先から締切直前まで買えるのが利点です。</p></div>
+<div class="guide-step"><div class="gs-num">METHOD 02</div><div class="gs-title">競馬場で買う</div><p>開催中の競馬場の投票所で、WIN5専用のマークカード（または通常のマークカードのWIN5欄）に記入して購入します。現地の臨場感と一緒に楽しめます。</p></div>
+<div class="guide-step"><div class="gs-num">METHOD 03</div><div class="gs-title">ウインズで買う</div><p>全国の場外勝馬投票券発売所「ウインズ」でも購入できます。競馬場に行けない週でも、近くのウインズで同じように投票できます。</p></div>
+</div>
+<p>いずれの方法でも、投票の締切は<strong>対象第1レースの発走時刻</strong>までです。5レース分をまとめて予想する必要があるため、事前に出馬表を確認して組み立てておくのが一般的です。</p>
+
+<div class="carry-box">
+<div class="cb-title">キャリーオーバー — 的中ゼロの週にだけ生まれる上乗せ</div>
+<p>その週に<strong>的中者が1人も出なかった場合</strong>、配当原資は翌週へ持ち越されます。これがキャリーオーバーです。持ち越しが積み上がった週は配当が大きく膨らみますが、払戻金の<strong>上限は6億円</strong>（1口あたり）と定められています。的中ゼロ自体が珍しいため、キャリーオーバーが発生する週も限られます。詳しくは下の「データの読み方」もご覧ください。</p>
+</div>
+</section>
+
+<!-- 過去の配当データ -->
+<section class="card info-section" aria-label="過去の配当データ">
+<h2>過去の配当データ — 2016〜2025年・568回分</h2>
+<p class="hint">夢の大きさだけでなく、実際の配当がどのあたりに集まっているのかを、過去10年分の実績で見てみます。</p>
+<p>2016年から2025年までのWIN5、全<strong>568回</strong>の配当を集計すると、真ん中の値は<strong>約227万円</strong>でした。数億円のニュースが目立ちますが、実際は100万円台〜数百万円の配当が中心で、1億円を超えるのは全体の約5%にとどまります。</p>
+<div class="data-summary">
+<div class="ds highlight"><div class="k">配当中央値</div><div class="v mono">2,275,120円</div></div>
+<div class="ds"><div class="k">最高配当</div><div class="v mono">562,520,000円</div></div>
+<div class="ds"><div class="k">最低配当</div><div class="v mono">6,050円</div></div>
+<div class="ds"><div class="k">集計対象</div><div class="v mono">568回</div><div class="k">2016〜2025年</div></div>
+</div>
+<p style="margin-top:14px">配当帯ごとの分布は次のとおりです。最も多いのは<strong>100万〜1,000万円（42.6%）</strong>で、10万円未満で終わる回も8.5%あります。一方、1,000万円以上は合計22.0%、1億円以上は4.9%と、大きな配当ほど頻度は下がります。</p>
+<div class="data-table-wrap">
+<table class="data-table">
+<thead><tr><th>配当帯</th><th class="bar-th">割合のイメージ</th><th style="text-align:right">割合</th></tr></thead>
+<tbody>
+<tr><td>10万円未満</td><td class="bar-cell"><div class="dist-bar"><i style="width:17%"></i></div></td><td class="num mono">8.5%</td></tr>
+<tr><td>10万〜100万円</td><td class="bar-cell"><div class="dist-bar"><i style="width:54%"></i></div></td><td class="num mono">26.9%</td></tr>
+<tr><td>100万〜1,000万円</td><td class="bar-cell"><div class="dist-bar"><i style="width:86%"></i></div></td><td class="num mono">42.6%</td></tr>
+<tr><td>1,000万〜1億円</td><td class="bar-cell"><div class="dist-bar"><i style="width:34%"></i></div></td><td class="num mono">17.1%</td></tr>
+<tr><td>1億円以上</td><td class="bar-cell"><div class="dist-bar"><i style="width:10%"></i></div></td><td class="num mono">4.9%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">出典：netkeibaのWIN5配当データを基に、2016〜2025年開催分（568回）を集計。中央値は配当を小さい順に並べたときの中央の値です。最高配当562,520,000円は期間中の最大値、最低配当6,050円は期間中の最小値です。</p>
+</section>
+
+<!-- データの読み方 -->
+<section class="card info-section" aria-label="データの読み方">
+<h2>データの読み方 — シミュレーターの数字の背景</h2>
+<p class="hint">上のシミュレーターで出てくる配当や確率は、上の実績データを手がかりに組み立てています。その考え方を解説します。</p>
+
+<h3>確率モデルは実データで較正しています</h3>
+<p>このシミュレーターの配当生成は、2016〜2025年の実績分布に近づくよう調整（較正）しています。具体的には、配当の中央値が実績の<strong>2,275,120円</strong>付近に収まり、1億円以上の配当が<strong>約5%</strong>の頻度で現れるよう、ランダムな配当のばらつきを設計しています。そのため、何度も回すと「だいたい200万円前後、たまに跳ねる」という実際のWIN5に近い感触になります。ただし、これは過去の傾向を再現するモデルであり、将来の配当を予測するものではありません。</p>
+
+<h3>キャリーオーバーは「的中ゼロの週」にだけ起きます</h3>
+<p>ニュースで大きく報じられるキャリーオーバーですが、発生条件は<strong>その週の的中者がゼロだった場合のみ</strong>です。5レースすべてを当てる人が誰もいなかった週に限り、配当原資が翌週へ持ち越されます。568回の歴史の中でも的中ゼロは珍しい現象で、だからこそ持ち越しが発生した週は配当が跳ね上がりやすくなります。シミュレーターでも、的中しない週が続くほどプールが少しずつ積み上がる形でこの仕組みを表現し、上限は実際のルールと同じ<strong>6億円</strong>に設定しています。</p>
+
+<h3>中央値で見る理由 — 平均に惑わされないために</h3>
+<ul>
+<li><strong>平均値は一部の超高額配当に引っ張られます。</strong>5億円超えのような回が混ざると平均は大きく跳ね上がるため、「真ん中の回はいくらくらいか」を知るには中央値のほうが実感に合います。</li>
+<li><strong>配当帯の分布と合わせて読むのがコツです。</strong>中央値227万円前後でも、実際は10万円未満から5億円超まで幅広く散らばっています。上の分布表の形が、そのままWIN5のリスクと夢のバランスです。</li>
+<li><strong>シミュレーターの収支グラフも同じ考え方です。</strong>長く右肩下がりが続き、まれな的中で跳ね上がる——この形こそが、実データが示すWIN5の姿です。</li>
+</ul>
+<p>数字を正しく読むと、WIN5は「当たれば大きい」だけでなく「当たり方の頻度まで含めて楽しむ」馬券だと分かります。まずはシミュレーターで、その頻度感覚を体で確かめてみてください。</p>
+</section>
+
+<!-- 注記 -->
+<section class="card notes">
+<h2>このシミュレーションの前提（仮定）</h2>
+<ul>
+<li><strong>的中確率：</strong>1点あたり <span class="mono">1 / 100,000</span> と仮定しています（対象5レースの出走頭数などにより実際の確率は開催ごとに変わります）。毎週の的中確率は「1 −（1 − 1/100,000）<sup>点数</sup>」で計算しています。</li>
+<li><strong>配当：</strong>的中時の配当は中央値 約228万円・上限6億円のランダムな金額として仮定しています。実際のWIN5の配当は投票総額と的中票数で決まり、大きく変動します。配当分布は2016〜2025年の実績（中央値 約228万円、1億円以上は約5%）に近づくよう校正しています。</li>
+<li><strong>キャリーオーバー：</strong>的中者が出ない週が続くとプールが積み上がる仮想モデルです（1週あたり50〜150円を加算する仮定。実物のキャリーオーバーは的中ゼロの週にだけ発生する稀な仕組みで、その影響は過去の配当分布に既に含まれているため、加算は小さく設定しています）。次の的中では「通常配当＋プール分」が支払われ（合計の上限は6億円）、的中と同時にプールはリセットされます。配当が1億円以上になると「キャリーオーバー級」と表示されます。</li>
+<li><strong>買い方：</strong>毎週、重複のない組み合わせを買い続けるものとし、的中は1回につき1点のみとしています。金額設定は的中した後の週からでも変更できます。</li>
+<li>本サイトは非公式の仮想シミュレーションです。実際のWIN5の購入・結果とは関係ありません。馬券の購入は20歳以上、自己責任で。</li>
+</ul>
+</section>
+
+<div class="about-box" aria-label="このサイトについて">
+<h2>このサイトについて</h2>
+<p>このサイトは、運営ブランド <strong>確率の現実LABO🧪</strong> が運営しています。<strong>WIN5シミュレーター</strong>は、確率の現実LABOが競馬ファン向けにWIN5に関する情報提供と確率シミュレーションを行う非公式のファンサイトです。WIN5の買い方や仕組みの解説、過去の配当データの紹介に加え、「毎週買い続けたらどうなるか」を仮想的に体験できるシミュレーターを掲載しています。</p>
+<p>掲載している配当データは過去の実績に基づく集計であり、シミュレーター内の確率・配当はその傾向を参考に設計した仮想モデルです。実際の投票・払戻しとは関係ありません。馬券の購入は20歳以上、自己責任でお願いします。</p>
+</div>
+<div class="note-banner" aria-label="noteの記事">
+<p class="nb-lead">この実験の詳しい読み方は<strong>note</strong>で公開中です。確率の現実LABO🧪</p>
+<ul>
+<li><a href="https://note.com/kakugen_labo/n/n1472a9423426" target="_blank" rel="noopener"><span class="nb-tag">note</span><span>『5レース全部当てる』がどれだけ遠いか（競馬編 第1弾）</span><span class="nb-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="https://note.com/kakugen_labo/n/nc170132af8d2" target="_blank" rel="noopener"><span class="nb-tag">note</span><span>チャンピオンズカップ（12/6・中京）｜データの傾きと買い目</span><span class="nb-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
+<footer>確率の現実LABO🧪｜WIN5シミュレーター（非公式）｜確率・配当はすべて仮定の仮想データです<span class="amazon-disclosure">Amazonのアソシエイトとして、本サイトは適格販売により収入を得ています。</span></footer>
+</div>
+
+<div class="sticky-share hidden" id="stickyShare">
+<div class="ss-text">現在の結果をシェア<span class="mono" id="stickyText"></span></div>
+<a class="btn x" id="stickyShareX" href="#" target="_blank" rel="noopener">𝕏 で投稿</a>
+<button type="button" class="btn" id="stickyCopyBtn">コピー</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ===== 仮定パラメータ ===== */
+var P_TICKET = 1 / 100000; // 1点あたり的中確率（仮定）
+var PAYOUT_MEDIAN = 2275000; // 配当の中央値（仮定）
+var PAYOUT_SIGMA = 2.30;
+var PAYOUT_CAP = 600000000; // 配当上限6億円（仮定）
+var PAYOUT_FLOOR = 5000;
+var POOL_ADD_MIN = 50, POOL_ADD_MAX = 150; // キャリーオーバー加算／週（仮定）
+var CARRY_CLASS = 100000000; // 1億円以上で「キャリーオーバー級」
+var MIN_AMT = 20000, MAX_AMT = 5000000, DEFAULT_AMT = 20000;
+var CENTURY_WEEKS = 5200; // 1回のランは最大100年分
+
+/* ===== 状態 ===== */
+var amount = DEFAULT_AMT;
+var state = null;
+function freshState(){
+return { week:0, spent:0, won:0, hits:[], balances:[], running:false,
+finished:false, runStartWeek:0, lastHit:null, pool:0, missStreak:0};
+}
+state = freshState();
+var timer = null;
+
+/* ===== DOM ===== */
+function $(id){ return document.getElementById(id);}
+var amountInput=$("amountInput"), amountSlider=$("amountSlider"), pointsView=$("pointsView"),
+weeklyProbView=$("weeklyProbView"), expectView=$("expectView"), expectCostView=$("expectCostView"),
+statWeek=$("statWeek"), statYear=$("statYear"), statSpent=$("statSpent"), statWon=$("statWon"),
+statHits=$("statHits"), statBalance=$("statBalance"), statRate=$("statRate"),
+statPool=$("statPool"), statPoolWeeks=$("statPoolWeeks"), statPoolBox=$("statPoolBox"),
+hitCarryBadge=$("hitCarryBadge"),
+runBtn=$("runBtn"), pauseBtn=$("pauseBtn"), resetBtn=$("resetBtn"), statusLine=$("statusLine"),
+hitPanel=$("hitPanel"), hitPayout=$("hitPayout"), hitDetail=$("hitDetail"),
+finalPanel=$("finalPanel"), finalVerdict=$("finalVerdict"), finalDetail=$("finalDetail"),
+chartSvg=$("chartSvg"), chartEmpty=$("chartEmpty"),
+historyCard=$("historyCard"), hitsList=$("hitsList");
+
+/* ===== 書式 ===== */
+function fmtFull(v){ return (v<0?"−":"") + Math.abs(Math.round(v)).toLocaleString("ja-JP") + "円";}
+function fmtShort(v){
+var s = v<0? "−": "", a = Math.abs(v);
+if (a >= 1e8) return s + parseFloat((a/1e8).toFixed(2)).toLocaleString("ja-JP") + "億円";
+if (a >= 1e4) return s + Math.round(a/1e4).toLocaleString("ja-JP") + "万円";
+return s + a.toLocaleString("ja-JP") + "円";
+}
+function yearsOf(weeks){ return (weeks/52).toFixed(1);}
+function balance(){ return state.won - state.spent;}
+function points(){ return Math.round(amount/100);}
+function weeklyProb(){ return 1 - Math.pow(1 - P_TICKET, points());}
+
+/* ===== 金額設定 ===== */
+function sliderToAmount(t){ // 対数スケール 0..1000 → 2万..500万
+var v = Math.exp(Math.log(MIN_AMT) + (Math.log(MAX_AMT)-Math.log(MIN_AMT)) * (t/1000));
+return clampAmount(v);
+}
+function amountToSlider(a){
+return Math.round(1000 * (Math.log(a)-Math.log(MIN_AMT)) / (Math.log(MAX_AMT)-Math.log(MIN_AMT)));
+}
+function clampAmount(v){
+v = Math.round(v/100)*100;
+if (isNaN(v)) v = DEFAULT_AMT;
+return Math.min(MAX_AMT, Math.max(MIN_AMT, v));
+}
+function setAmount(v, fromSlider){
+amount = clampAmount(v);
+if (!fromSlider) amountSlider.value = amountToSlider(amount);
+if (document.activeElement!== amountInput) amountInput.value = amount;
+pointsView.textContent = points().toLocaleString("ja-JP");
+var p = weeklyProb(), expW = 1/p;
+weeklyProbView.textContent = "約" + (p*100 < 0.01? (p*100).toFixed(3): (p*100).toFixed(2)) + "%";
+expectView.textContent = "約" + Math.round(expW).toLocaleString("ja-JP") + "週（約" + yearsOf(expW) + "年）";
+expectCostView.textContent = "約" + fmtShort(Math.round(expW) * amount);
+var chips = document.querySelectorAll(".preset");
+for (var i=0;i<chips.length;i++){
+chips[i].classList.toggle("active", parseInt(chips[i].getAttribute("data-amt"),10) === amount);
+}
+}
+amountSlider.addEventListener("input", function(){ setAmount(sliderToAmount(parseInt(amountSlider.value,10)), true); amountInput.value = amount;});
+amountInput.addEventListener("change", function(){ setAmount(parseInt(amountInput.value,10), false); amountInput.value = amount;});
+amountInput.addEventListener("input", function(){
+var v = parseInt(amountInput.value,10);
+if (!isNaN(v) && v >= 100) { amount = Math.min(MAX_AMT, Math.max(100, Math.round(v/100)*100)); pointsView.textContent = points().toLocaleString("ja-JP");}
+});
+$("presets").addEventListener("click", function(e){
+var b = e.target.closest(".preset"); if (!b) return;
+setAmount(parseInt(b.getAttribute("data-amt"),10), false);
+});
+
+/* ===== 配当生成（仮定分布） ===== */
+function randn(){
+var u=0, v=0;
+while(!u) u = Math.random();
+while(!v) v = Math.random();
+return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+}
+function genPayout(){
+var p = PAYOUT_MEDIAN * Math.exp(PAYOUT_SIGMA * randn());
+p = Math.min(PAYOUT_CAP, Math.max(PAYOUT_FLOOR, p));
+return Math.round(p/100)*100;
+}
+function genPoolAdd(){ // 的中なしの週にプールへ積み上がる額（仮定）
+return Math.round((POOL_ADD_MIN + Math.random() * (POOL_ADD_MAX - POOL_ADD_MIN))/100)*100;
+}
+
+/* ===== 描画 ===== */
+function renderStats(){
+statWeek.textContent = state.week.toLocaleString("ja-JP") + "週";
+statYear.textContent = "（約" + yearsOf(state.week) + "年分）";
+statSpent.textContent = fmtFull(state.spent);
+statWon.textContent = fmtFull(state.won);
+statHits.textContent = state.hits.length + "回";
+var b = balance();
+statBalance.textContent = (b>0?"+":"") + fmtFull(b);
+statBalance.className = "v mono" + (b>0? " plus": b<0? " minus": "");
+statRate.textContent = state.spent > 0
+? "回収率 " + (state.won/state.spent*100).toFixed(1) + "%"
+: "回収率 ―";
+statPool.textContent = fmtFull(state.pool);
+statPoolWeeks.textContent = state.pool > 0
+? "的中なし " + state.missStreak.toLocaleString("ja-JP") + "週連続で積み上がり中"
+: "的中なし 0週連続";
+statPoolBox.classList.toggle("hot", state.pool >= CARRY_CLASS);
+}
+function renderChart(){
+var data = state.balances;
+if (!data.length){ chartSvg.classList.add("hidden"); chartEmpty.classList.remove("hidden"); return;}
+chartEmpty.classList.add("hidden"); chartSvg.classList.remove("hidden");
+var W=720, H=280, padL=8, padR=8, padT=18, padB=26, plotW=W-padL-padR, plotH=H-padT-padB;
+var maxBars = 140;
+var bucket = Math.max(1, Math.ceil(data.length / maxBars));
+var bars = [];
+for (var i=0;i<data.length;i+=bucket){
+var end = Math.min(data.length, i+bucket);
+var hit = false;
+for (var h=0;h<state.hits.length;h++){ if (state.hits[h].week > i && state.hits[h].week <= end) { hit = true; break;}}
+bars.push({ v: data[end-1], hit: hit, from: i+1, to: end});
+}
+var maxV = 0, minV = 0;
+bars.forEach(function(b){ if (b.v>maxV) maxV=b.v; if (b.v<minV) minV=b.v;});
+if (maxV === minV) { maxV += 1;}
+var range = maxV - minV;
+var y = function(v){ return padT + (maxV - v) / range * plotH;};
+var bw = plotW / bars.length;
+var zeroY = y(0);
+var out = "";
+out += '<text x="'+padL+'" y="12" font-size="11" fill="var(--ink2)" font-family="IBM Plex Mono,monospace">最高 '+fmtShort(maxV)+'</text>';
+out += '<text x="'+padL+'" y="'+(H-6)+'" font-size="11" fill="var(--ink2)" font-family="IBM Plex Mono,monospace">最低 '+fmtShort(minV)+'　／　'+state.week.toLocaleString("ja-JP")+'週時点（1本＝'+(bucket>1? bucket+"週分":"1週")+'）</text>';
+out += '<line x1="'+padL+'" y1="'+zeroY+'" x2="'+(W-padR)+'" y2="'+zeroY+'" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="4 3"/>';
+bars.forEach(function(b, idx){
+var top = y(Math.max(b.v, 0)), hgt = Math.max(1, Math.abs(y(b.v) - zeroY));
+var color = b.hit? "var(--gold-bright)": (b.v >= 0? "var(--turf)": "var(--red)");
+out += '<rect x="'+(padL + idx*bw + 0.5)+'" y="'+top+'" width="'+Math.max(1, bw-1)+'" height="'+hgt+'" rx="1" fill="'+color+'"><title>第'+b.from+"〜"+b.to+'週：収支 '+fmtFull(b.v)+(b.hit?"（的中あり）":"")+'</title></rect>';
+});
+chartSvg.innerHTML = out;
+}
+function renderHistory(){
+if (!state.hits.length){ historyCard.classList.add("hidden"); hitsList.innerHTML=""; return;}
+historyCard.classList.remove("hidden");
+hitsList.innerHTML = state.hits.map(function(h, i){
+return '<li><span>🎯 '+(i+1)+'回目：第'+h.week.toLocaleString("ja-JP")+'週（約'+yearsOf(h.week)+'年目）</span>' +
+(h.payout >= CARRY_CLASS? '<span class="carry-tag">キャリーオーバー級！</span>' : '') +
+'<span class="pay mono">配当 '+fmtFull(h.payout)+(h.pool > 0? '（うちキャリーオーバー分 '+fmtFull(h.pool)+'）' : '')+'</span>' +
+'<span class="mono">その時点の収支 '+(h.balance>0?"+":"")+fmtFull(h.balance)+'</span></li>';
+}).join("");
+}
+function renderAll(){ renderStats(); renderChart(); renderHistory(); refreshShareLinks();}
+
+/* ===== シェア ===== */
+var PAGE_URL = "https://kakugen-labo.github.io/win5/";
+function shareText(){
+var b = balance();
+var tags = "#WIN5 #競馬 #WIN5シミュレーター ※仮想シミュレーション";
+if (!state.week){
+return "【WIN5シミュレーター】毎週" + fmtShort(amount) + "ずつWIN5を買い続けたら、いつ当たって生涯収支はどうなる？\n的中確率もキャリーオーバーも再現して高速で回せるから、現実の厳しさがすぐ分かる。\nあなたなら当たった瞬間に辞められる？ " + tags;
+}
+if (!state.hits.length){
+var mid = "【WIN5シミュレーター】毎週" + fmtShort(amount) + "買い続けて現在" + state.week.toLocaleString("ja-JP") + "週目（約" + yearsOf(state.week) + "年）、まだ1回も当たっていない…\n生涯収支は " + fmtFull(b) + "（購入 " + fmtFull(state.spent) + "）";
+if (state.pool > 0) mid += "\nでもキャリーオーバーが " + fmtFull(state.pool) + " まで積み上がってる。次に当たればデカい。";
+return mid + "\nあなたは何年買い続けられますか？ " + tags;
+}
+var head = "毎週" + fmtShort(amount) + "WIN5を買い続けたら、" + state.week.toLocaleString("ja-JP") + "週（約" + yearsOf(state.week) + "年）で" + state.hits.length + "回的中！";
+var maxPayout = 0;
+state.hits.forEach(function(h){ if (h.payout > maxPayout) maxPayout = h.payout;});
+if (maxPayout >= CARRY_CLASS) head += " 最大配当は" + fmtFull(maxPayout) + "のキャリーオーバー級！";
+var rate = state.spent? (state.won/state.spent*100).toFixed(1): "0.0";
+return "【WIN5シミュレーター】" + head +
+"\n生涯収支は " + (b>0?"+":"") + fmtFull(b) + "（購入 " + fmtFull(state.spent) + " ／ 配当 " + fmtFull(state.won) + " ／ 回収率 " + rate + "%）" +
+(state.finished
+? "\n当たったところで「辞める」を選んで確定。あなたなら辞められる？それとも続けちゃう？"
+: "\nさて、ここで辞める？それとももう1回当てにいく？") +
+"\n" + tags;
+}
+function updateSticky(){
+var show = state.week > 0 && hitPanel.classList.contains("hidden") && finalPanel.classList.contains("hidden");
+$("stickyShare").classList.toggle("hidden", !show);
+document.body.classList.toggle("has-sticky", show);
+if (show){
+$("stickyText").textContent = "第" + state.week.toLocaleString("ja-JP") + "週／収支 " + fmtShort(balance()) +
+(state.pool > 0? "／キャリー " + fmtShort(state.pool): "");
+}
+}
+function refreshShareLinks(){
+var text = shareText() + "\n" + PAGE_URL;
+var xUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+var lineUrl = "https://line.me/R/msg/text/?" + encodeURIComponent(text);
+["hitShareX","finalShareX","inviteShareX","stickyShareX"].forEach(function(id){ $(id).href = xUrl;});
+["hitShareLine","finalShareLine","inviteShareLine"].forEach(function(id){ $(id).href = lineUrl;});
+var lead = $("shareLead");
+if (!state.week){
+lead.innerHTML = "まだ回していません。回した結果はそのまま投稿文になります。<strong>的中の瞬間がいちばんのシェアどき</strong>です。";
+} else if (state.hits.length){
+lead.innerHTML = "的中結果はそのまま投稿文になっています。<strong>当たった瞬間がいちばん盛り上がる</strong>ので、今のうちに流してしまいましょう。";
+} else {
+lead.innerHTML = "途中経過も立派なネタです。「<strong>" + yearsOf(state.week) + "年買っても当たらない</strong>」の現実を、そのまま投稿できます。";
+}
+updateSticky();
+}
+function copyShare(noteEl){
+var text = shareText() + "\n" + PAGE_URL;
+function done(){ noteEl.textContent = "シェア文をコピーしました。そのまま貼り付けて投稿できます。";}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, function(){ fallback();});
+} else { fallback();}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done();}
+catch(e){ noteEl.textContent = "コピーできませんでした。投稿ボタンからシェアしてください。";}
+document.body.removeChild(ta);
+}
+}
+$("hitCopyBtn").addEventListener("click", function(){ copyShare($("hitCopyNote"));});
+$("finalCopyBtn").addEventListener("click", function(){ copyShare($("finalCopyNote"));});
+$("inviteCopyBtn").addEventListener("click", function(){ copyShare($("inviteCopyNote"));});
+$("stickyCopyBtn").addEventListener("click", function(){
+copyShare($("inviteCopyNote"));
+var btn = $("stickyCopyBtn"), old = btn.textContent;
+btn.textContent = "コピー済み";
+setTimeout(function(){ btn.textContent = old;}, 1600);
+});
+if (navigator.share){
+var nativeBtn = $("nativeShareBtn");
+nativeBtn.classList.remove("hidden");
+nativeBtn.addEventListener("click", function(){
+navigator.share({ text: shareText(), url: PAGE_URL }).catch(function(){});
+});
+}
+
+/* ===== 的中演出（パチンコ風） ===== */
+var fxOn = true;
+var fxLayer = $("fxLayer"), fxToggle = $("fxToggle"), fxState = $("fxState");
+var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var countRaf = null, fxCleanupTimer = null;
+var RAINBOW = ["#ff2d78","#ff8a00","#ffd400","#37d67a","#00b7ff","#7b5cff","#ff4dd2"];
+fxToggle.addEventListener("click", function(){
+fxOn = !fxOn;
+fxToggle.setAttribute("aria-checked", fxOn? "true": "false");
+fxState.textContent = fxOn? "ON": "OFF";
+if (!fxOn) clearFx();
+});
+function clearFx(){
+fxLayer.innerHTML = "";
+hitPanel.classList.remove("fx-glow");
+hitPayout.classList.remove("fx-pop");
+if (countRaf){ cancelAnimationFrame(countRaf); countRaf = null;}
+if (fxCleanupTimer){ clearTimeout(fxCleanupTimer); fxCleanupTimer = null;}
+}
+function spawnParticles(nConfetti, nCoins){
+var i, el, size;
+for (i=0;i<nConfetti;i++){
+el = document.createElement("div");
+el.className = "fx-piece";
+size = 6 + Math.random()*7;
+el.style.left = (Math.random()*100) + "%";
+el.style.width = size + "px";
+el.style.height = (size*0.55) + "px";
+el.style.background = RAINBOW[i % RAINBOW.length];
+el.style.setProperty("--dx", Math.round(Math.random()*160-80) + "px");
+el.style.setProperty("--rot", Math.round(360 + Math.random()*540) + "deg");
+el.style.animationDuration = (1.6 + Math.random()*1.6) + "s";
+el.style.animationDelay = (Math.random()*0.5) + "s";
+fxLayer.appendChild(el);
+}
+for (i=0;i<nCoins;i++){
+el = document.createElement("div");
+el.className = "fx-coin";
+size = 22 + Math.random()*16;
+el.style.left = (Math.random()*100) + "%";
+el.style.width = size + "px";
+el.style.height = size + "px";
+el.style.fontSize = Math.round(size*0.55) + "px";
+el.textContent = "¥";
+el.style.setProperty("--dx", Math.round(Math.random()*120-60) + "px");
+el.style.setProperty("--spin", Math.round(540 + Math.random()*540) + "deg");
+el.style.setProperty("--rot", Math.round(Math.random()*80-40) + "deg");
+el.style.animationDuration = (1.8 + Math.random()*1.4) + "s";
+el.style.animationDelay = (Math.random()*0.7) + "s";
+fxLayer.appendChild(el);
+}
+}
+function countUpPayout(target, duration){
+if (countRaf){ cancelAnimationFrame(countRaf); countRaf = null;}
+if (duration <= 0){ hitPayout.textContent = fmtFull(target); return;}
+var start = null;
+function frame(ts){
+if (!start) start = ts;
+var t = Math.min(1, (ts - start)/duration);
+var eased = 1 - Math.pow(1-t, 3);
+hitPayout.textContent = fmtFull(Math.round(target * eased / 100) * 100);
+if (t < 1){ countRaf = requestAnimationFrame(frame);}
+else { hitPayout.textContent = fmtFull(target); countRaf = null;}
+}
+countRaf = requestAnimationFrame(frame);
+}
+/* 的中が確定した瞬間だけ呼ばれる。配当が高いほど豪華に（3段階）。 */
+function celebrate(payout){
+var tier = payout >= CARRY_CLASS? 3: (payout >= 10000000? 2: 1);
+if (!fxOn){ hitPayout.textContent = fmtFull(payout); return;}
+if (reducedMotion){ /* 控えめ：数字は即表示、柔らかい発光だけ */
+hitPayout.textContent = fmtFull(payout);
+hitPanel.classList.remove("fx-glow");
+void hitPanel.offsetWidth;
+hitPanel.classList.add("fx-glow");
+return;
+}
+clearFx();
+var flash = document.createElement("div");
+flash.className = "fx-flash" + (tier === 3? " go2": " go");
+fxLayer.appendChild(flash);
+if (tier === 3){
+var rays = document.createElement("div");
+rays.className = "fx-rays go";
+fxLayer.appendChild(rays);
+}
+spawnParticles(tier === 3? 150: tier === 2? 80: 40, tier === 3? 46: tier === 2? 24: 12);
+hitPanel.classList.remove("fx-glow");
+void hitPanel.offsetWidth;
+hitPanel.classList.add("fx-glow");
+hitPayout.classList.remove("fx-pop");
+void hitPayout.offsetWidth;
+hitPayout.classList.add("fx-pop");
+countUpPayout(payout, tier === 3? 2200: tier === 2? 1500: 1000);
+if (navigator.vibrate){
+try { navigator.vibrate(tier === 3? [180,70,180,70,420]: tier === 2? [120,60,220]: [90]); } catch(e){}
+}
+fxCleanupTimer = setTimeout(clearFx, 4600);
+}
+
+/* ===== 実行エンジン ===== */
+function setRunningUI(){
+runBtn.disabled = state.running || state.finished;
+pauseBtn.disabled =!state.running;
+amountInput.disabled = state.running;
+amountSlider.disabled = state.running;
+runBtn.textContent = state.week === 0? "▶ 次の的中まで回す": "▶ 再開する（次の的中まで）";
+}
+function stepWeek(){
+state.week++;
+state.spent += amount;
+var hit = Math.random() < weeklyProb();
+if (hit){
+var poolUsed = state.pool;
+var payout = Math.min(PAYOUT_CAP, genPayout() + poolUsed);
+state.won += payout;
+var rec = { week: state.week, payout: payout, pool: poolUsed, balance: balance()};
+state.hits.push(rec);
+state.lastHit = rec;
+state.pool = 0;
+state.missStreak = 0;
+state.balances.push(balance());
+return true;
+}
+state.missStreak++;
+state.pool = Math.min(PAYOUT_CAP, state.pool + genPoolAdd());
+state.balances.push(balance());
+return false;
+}
+function stopTimer(){ if (timer){ clearInterval(timer); timer = null;} state.running = false;}
+function tick(){
+var runWeeks = state.week - state.runStartWeek;
+var batch = runWeeks < 52? 1: runWeeks < 260? 4: runWeeks < 1040? 12: 30;
+for (var i=0;i<batch;i++){
+if (stepWeek()){
+stopTimer(); renderAll(); onHit(); return;
+}
+if (state.week - state.runStartWeek >= CENTURY_WEEKS){
+stopTimer(); renderAll(); setRunningUI();
+statusLine.innerHTML = "<strong>100年（5,200週）買っても当たりませんでした。</strong>累計 " + fmtFull(state.spent) + " が消えた計算です。「再開する」でもう100年回せます。";
+return;
+}
+}
+renderAll();
+statusLine.innerHTML = "購入中… 第<strong>" + state.week.toLocaleString("ja-JP") + "週</strong>（約" + yearsOf(state.week) + "年経過）、収支は <strong>" + fmtFull(balance()) + "</strong>" +
+(state.pool > 0? "、キャリーオーバー <strong>" + fmtFull(state.pool) + "</strong> 積み上がり中": "");
+}
+function startRun(){
+if (state.running || state.finished) return;
+clearFx();
+hitPanel.classList.add("hidden");
+finalPanel.classList.add("hidden");
+state.runStartWeek = state.week;
+state.running = true;
+setRunningUI();
+updateSticky();
+timer = setInterval(tick, 24);
+}
+function onHit(){
+setRunningUI();
+var h = state.lastHit;
+hitCarryBadge.classList.toggle("hidden", h.payout < CARRY_CLASS);
+hitDetail.textContent = "開始から第" + h.week.toLocaleString("ja-JP") + "週（約" + yearsOf(h.week) + "年目）で " +
+state.hits.length + "回目の的中。" +
+(h.pool > 0? "配当のうち " + fmtFull(h.pool) + " は積み上がったキャリーオーバー分です。" : "") +
+"ここまでの購入 " + fmtFull(state.spent) + " に対して生涯収支は " +
+(h.balance>0?"+":"") + fmtFull(h.balance) + " です。";
+statusLine.innerHTML = "<strong>的中で停止しました。</strong>「ここで辞める」か「続ける」か選んでください。この瞬間の結果は下のボタンからそのままシェアできます。";
+refreshShareLinks();
+hitPanel.classList.remove("hidden");
+celebrate(h.payout);
+updateSticky();
+hitPanel.scrollIntoView({ behavior:"smooth", block:"center"});
+}
+runBtn.addEventListener("click", startRun);
+pauseBtn.addEventListener("click", function(){
+stopTimer(); setRunningUI();
+statusLine.innerHTML = "一時停止中。第" + state.week.toLocaleString("ja-JP") + "週まで進みました。金額を変えて再開もできます。";
+});
+$("continueBtn").addEventListener("click", function(){
+$("hitCopyNote").textContent = "";
+startRun();
+});
+$("quitBtn").addEventListener("click", function(){
+hitPanel.classList.add("hidden");
+state.finished = true;
+setRunningUI();
+var b = balance();
+finalVerdict.textContent = b > 0
+? "勝ち逃げ成功。この判断、なかなかできません。"
+: state.hits.length
+? "当たったのに、生涯収支はマイナスでした。"
+: "1回も当たらずに終わりました。";
+finalDetail.textContent = "毎週" + fmtFull(amount) + "を " + state.week.toLocaleString("ja-JP") + "週（約" + yearsOf(state.week) + "年）買い続け、" +
+state.hits.length + "回的中。購入 " + fmtFull(state.spent) + " ／ 配当 " + fmtFull(state.won) +
+" ／ 生涯収支 " + (b>0?"+":"") + fmtFull(b) + "（回収率 " + (state.spent? (state.won/state.spent*100).toFixed(1): "0.0") + "%）。";
+statusLine.innerHTML = "<strong>結果が確定しました。</strong>もう一度やる場合はリセットしてください。";
+refreshShareLinks();
+finalPanel.classList.remove("hidden");
+updateSticky();
+finalPanel.scrollIntoView({ behavior:"smooth", block:"center"});
+});
+
+/* ===== リセット ===== */
+function doReset(){
+stopTimer();
+clearFx();
+state = freshState();
+setAmount(DEFAULT_AMT, false);
+amountInput.value = DEFAULT_AMT;
+hitPanel.classList.add("hidden");
+finalPanel.classList.add("hidden");
+$("hitCopyNote").textContent = "";
+$("finalCopyNote").textContent = "";
+statusLine.textContent = "リセットしました。金額を決めてスタートしてください。";
+renderAll();
+setRunningUI();
+window.scrollTo({ top:0, behavior:"smooth"});
+}
+resetBtn.addEventListener("click", doReset);
+$("finalResetBtn").addEventListener("click", doReset);
+
+/* ===== 初期化 ===== */
+setAmount(DEFAULT_AMT, false);
+renderAll();
+setRunningUI();
+})();
+</script>
+</body>
+</html>
