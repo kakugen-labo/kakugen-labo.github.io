@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kakugen-labo.github.io/sitemap.xml
