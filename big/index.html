@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>BIGシミュレーター｜1等が当たるまで何回かかる？無料で確率を体験</title>
+<meta name="description" content="スポーツくじBIGで1等が当たるまで何回・いくらかかる？当選確率を無料シミュレーションで確かめられます。">
+<meta property="og:title" content="BIGシミュレーター｜1等が当たるまで何回かかる？無料で確率を体験">
+<meta property="og:description" content="スポーツくじBIGで1等が当たるまで何回・いくらかかる？当選確率を無料シミュレーションで確かめられます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kakugen-labo.github.io/big/">
+<link rel="canonical" href="https://kakugen-labo.github.io/big/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+--bg:#0a2e1a; --surface:#ffffff; --surface2:#eef6ee; --ink:#102117; --ink2:#4d6353;
+--line:#cfe3cf; --pitch:#0e7a3d; --pitch-dark:#075c2a; --pitch-bright:#16a34a; --navy:#0f2f52;
+--gold:#b8860b; --gold-bright:#f5c542;
+--red:#b3402a; --red-soft:#f7e3de; --green-soft:#dcf2de;
+--shadow:0 12px 32px rgba(0,0,0,.28);
+--hero-bg:linear-gradient(180deg,#071a2e 0%,#0a3520 42%,#0e7a3d 78%,#0a5c2e 100%);
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#04150c; --surface:#102018; --surface2:#162a1c; --ink:#edf7ee; --ink2:#a8c2ad;
+--line:#274a30; --pitch:#4ade80; --pitch-dark:#22c55e; --pitch-bright:#4ade80; --navy:#93c5fd;
+--gold:#eab308; --gold-bright:#facc15;
+--red:#f87171; --red-soft:#33201b; --green-soft:#14301d;
+--shadow:0 12px 32px rgba(0,0,0,.55);
+--hero-bg:linear-gradient(180deg,#020d1a 0%,#062716 42%,#0a4d26 78%,#073d1e 100%);
+}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);
+font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;
+line-height:1.65;
+background:
+radial-gradient(900px 340px at 15% -40px,rgba(255,246,170,.28),transparent 60%),
+radial-gradient(900px 340px at 85% -40px,rgba(255,246,170,.24),transparent 60%),
+repeating-linear-gradient(90deg,#0a5c2e 0 72px,#0d6b34 72px 144px);
+background-color:#0a5c2e;background-attachment:fixed}
+@media (prefers-color-scheme: dark){body{background:radial-gradient(900px 340px at 15% -40px,rgba(255,246,170,.14),transparent 60%),radial-gradient(900px 340px at 85% -40px,rgba(255,246,170,.12),transparent 60%),repeating-linear-gradient(90deg,#052b16 0 72px,#073a1e 72px 144px);background-color:#052b16}}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- header : night stadium ---------- */
+header{position:relative;overflow:hidden;padding:26px 22px 24px;border-radius:20px;
+background:var(--hero-bg);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22)}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;
+background:
+radial-gradient(220px 90px at 12% 0%,rgba(255,250,180,.95),rgba(255,250,180,.18) 55%,transparent 72%),
+radial-gradient(220px 90px at 88% 0%,rgba(255,250,180,.95),rgba(255,250,180,.18) 55%,transparent 72%),
+linear-gradient(180deg,transparent 62%,rgba(255,255,255,.14) 62.3%,transparent 63%),
+radial-gradient(340px 150px at 50% 118%,transparent 58%,rgba(255,255,255,.55) 59%,transparent 61%)}
+header::after{content:"";position:absolute;left:50%;bottom:-92px;transform:translateX(-50%);width:260px;height:150px;border:2px solid rgba(255,255,255,.45);border-radius:50%;pointer-events:none}
+header>*{position:relative;z-index:1}
+.floodlights{display:flex;justify-content:space-between;margin:-10px -6px 12px;opacity:.95}
+.floodlights span{display:flex;gap:5px}
+.floodlights i{width:11px;height:11px;border-radius:50%;background:#fff9b0;box-shadow:0 0 14px 6px rgba(255,244,150,.75);display:block}
+.ball-wrap{position:absolute;right:18px;top:52px;width:92px;height:92px;z-index:1;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+@media(max-width:560px){.ball-wrap{width:64px;height:64px;top:64px;right:12px}header{padding:22px 16px 22px}}
+.brand-line{display:inline-flex;align-items:center;gap:7px;font-weight:900;letter-spacing:.1em;font-size:.92rem;color:#fff;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.45);padding:5px 14px 5px 10px;border-radius:999px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand-line .flask{font-size:1.1rem;line-height:1}
+.brand-line small{font-size:.68rem;font-weight:700;letter-spacing:.06em;color:#bbf7d0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;max-width:82%}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.28);color:#e7f5e9;backdrop-filter:blur(4px)}
+.badge.unofficial{border-color:var(--gold-bright);color:#ffe98a;background:rgba(0,0,0,.35)}
+.score-kicker{font-size:.78rem;font-weight:900;letter-spacing:.14em;color:#bbf7d0;margin:0 0 6px}
+.score-kicker b{color:#fff;background:#dc2626;padding:2px 8px;border-radius:4px;letter-spacing:.08em;margin-right:8px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+h1{font-size:clamp(2.4rem,8vw,4rem);font-weight:900;line-height:1.05;margin:0 0 10px;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+h1 .gold{color:var(--gold-bright);text-shadow:0 0 18px rgba(250,204,21,.55)}
+.lead{color:#d9f2dc;font-size:.98rem;margin:0;max-width:38em}
+.lead strong{color:#fff;border-bottom:2px solid rgba(250,204,21,.7)}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--pitch-bright);border-radius:16px;
+box-shadow:var(--shadow);padding:20px;margin-top:18px;position:relative}
+.card h2{font-size:1.08rem;font-weight:900;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+.card h2 .step{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;border:2px solid #111;
+display:inline-flex;align-items:center;justify-content:center;font-size:.88rem;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+@media (prefers-color-scheme: dark){.card h2 .step{background:#fff;color:#111;border-color:#fff}}
+.hint{color:var(--ink2);font-size:.85rem;margin:0 0 14px}
+
+/* ---------- settings ---------- */
+.amount-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.amount-input-box{flex:1 1 220px}
+.amount-input-box label,.slider-box label{display:block;font-size:.8rem;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.yen-input{display:flex;align-items:center;gap:6px}
+.yen-input input{flex:1;min-width:0;font-size:1.35rem;font-weight:700;padding:8px 12px;
+border:2px solid var(--pitch);border-radius:10px;background:var(--surface);color:var(--ink)}
+.yen-input .unit{font-weight:700;color:var(--ink2)}
+.points-box{flex:0 1 auto;background:var(--surface2);border:1px solid var(--line);border-radius:10px;
+padding:10px 16px;text-align:center}
+.points-box .num{font-size:1.5rem;font-weight:700;line-height:1.1}
+.points-box .lbl{font-size:.72rem;color:var(--ink2);font-weight:700}
+.slider-box{margin-top:16px}
+input[type="range"]{width:100%;accent-color:var(--pitch);min-height:2.75rem;padding:0}
+.slider-scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink2);margin-top:-6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.preset{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;
+padding:6px 14px;font-size:.85rem;font-weight:700;min-height:2.75rem}
+.preset.active{border-color:var(--pitch);background:var(--green-soft);color:var(--pitch-dark)}
+@media (prefers-color-scheme: dark){.preset.active{color:var(--pitch)}}
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.prob-cell{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.prob-cell .v{font-size:1.02rem;font-weight:700;overflow-wrap:anywhere}
+.prob-cell .k{font-size:.72rem;color:var(--ink2);font-weight:700}
+@media (max-width:560px){.prob-grid{grid-template-columns:1fr 1fr}.prob-cell:last-child{grid-column:1/-1}.prob-cell .v{font-size:.9rem}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:680px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat .k{font-size:.72rem;font-weight:700;color:var(--ink2)}
+.stat .v{font-size:1.25rem;font-weight:700;line-height:1.25;word-break:break-all}
+.stat.balance{grid-column:span 2;background:#0f2f1d;border:2px solid #facc15;color:#fff}
+.stat.balance .k{color:#bbf7d0}.stat.balance .v{color:#fff}.stat.balance .v.plus{color:#86efac}.stat.balance .v.minus{color:#fca5a5}
+@media (max-width:680px){.stat.balance{grid-column:1/-1}}
+.stat.balance .v{font-size:1.9rem}
+.stat .v.plus{color:var(--pitch)}.stat .v.minus{color:var(--red)}
+.stat.pool{grid-column:span 2}
+@media (max-width:680px){.stat.pool{grid-column:1/-1}}
+.stat.pool.hot{border-color:var(--gold);border-width:2px}
+.stat.pool.hot .v{color:var(--gold)}
+.grade-line{margin-top:10px;font-size:.85rem;color:var(--ink2)}
+.grade-line strong{color:var(--ink)}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+font-size:1rem;font-weight:900;padding:10px 22px;min-height:3.25rem}
+.btn.primary{background:linear-gradient(180deg,#16a34a,#0a5c2e);border-color:#052e16;color:#fff;flex:1 1 220px;font-size:1.12rem;box-shadow:0 8px 20px rgba(10,92,46,.35),inset 0 1px 0 rgba(255,255,255,.35);letter-spacing:.03em}
+.btn.primary:hover{filter:brightness(1.08)}
+@media (prefers-color-scheme: dark){.btn.primary{background:linear-gradient(180deg,#22c55e,#15803d);border-color:#bbf7d0;color:#04150c}}
+.btn.gold{background:var(--gold-bright);border-color:var(--gold-bright);color:#231a00}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.status-line{margin-top:12px;font-size:.92rem;color:var(--ink2);min-height:1.6em}
+.status-line strong{color:var(--ink)}
+
+/* ---------- match grid : 14 fixtures on the pitch ---------- */
+.match-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:12px 0 6px;padding:12px;border-radius:14px;
+background:repeating-linear-gradient(90deg,#0e7a3d 0 44px,#0d6e36 44px 88px);border:2px solid rgba(255,255,255,.7);box-shadow:inset 0 0 0 2px #0a5c2e}
+@media (prefers-color-scheme: dark){.match-grid{background:repeating-linear-gradient(90deg,#14532d 0 44px,#123f24 44px 88px);border-color:#4ade80;box-shadow:inset 0 0 0 2px #052e16}}
+@media (max-width:560px){.match-grid{grid-template-columns:repeat(4,1fr)}}
+.match{border:1px solid rgba(255,255,255,.55);border-radius:10px;background:rgba(0,0,0,.22);
+padding:6px 4px;text-align:center;color:#fff}
+.match .no{font-size:.62rem;font-weight:900;color:#d9f99d;letter-spacing:.04em}
+.match .digits{display:flex;justify-content:center;gap:4px;align-items:center;margin-top:3px}
+.match .d{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;
+border-radius:50%;font-weight:900;font-size:.95rem;background:#fff;color:#111;border:2px solid #111;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.match .d.pick{border-color:#facc15;color:#713f12;background:#fef9c3}
+.match .mark{font-size:.85rem;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.match.hit{border-color:#facc15;background:rgba(250,204,21,.28);box-shadow:0 0 0 1px #facc15,0 0 14px rgba(250,204,21,.45)}
+.match.hit .mark{color:#fef08a}
+.match.miss .mark{color:#fecaca}
+.match .vs{font-size:.6rem;color:#e0f2e2}
+.grid-legend{font-size:.75rem;color:var(--ink2);margin:4px 0 0}
+.draw-summary{list-style:none;margin:10px 0 0;padding:0}
+.draw-summary li{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;
+padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--surface2);font-size:.9rem}
+.draw-summary .pay{color:var(--gold);font-weight:700}
+
+/* ---------- chart ---------- */
+.chart-wrap{margin-top:6px}
+svg.chart{width:100%;height:auto;display:block}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--ink2);margin-top:8px}
+.chart-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart-empty{color:var(--ink2);font-size:.9rem;text-align:center;padding:28px 0}
+
+/* ---------- hit / final panels ---------- */
+.hit-panel{border:3px solid var(--gold-bright);background:radial-gradient(500px 180px at 50% -40px,rgba(250,204,21,.35),transparent 65%),linear-gradient(180deg,var(--surface),var(--surface2));box-shadow:0 0 32px rgba(250,204,21,.35),var(--shadow)}
+.hit-panel .payout{font-size:clamp(2rem,7vw,3rem);font-weight:700;line-height:1.15;color:var(--gold)}
+.hit-panel h2{color:var(--gold)}
+.draw-panel.win2{border:2px solid var(--gold)}
+.carry-badge{display:inline-block;margin:2px 0 8px;padding:6px 16px;border-radius:999px;
+background:var(--gold-bright);color:#231a00;font-weight:900;font-size:1.05rem;letter-spacing:.04em;
+box-shadow:0 4px 14px rgba(184,134,11,.35)}
+.carry-tag{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--gold-bright);
+color:#231a00;font-weight:900;font-size:.75rem;letter-spacing:.03em}
+.verdict{font-size:1.25rem;font-weight:900;margin:0 0 6px}
+.share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.x{background:#000;border-color:#000;color:#fff;text-decoration:none;display:inline-flex;align-items:center;
+justify-content:center;border-radius:12px;font-weight:900;padding:10px 20px;min-height:3.25rem;font-size:1rem}
+@media (prefers-color-scheme: dark){.btn.x{background:#fff;border-color:#fff;color:#000}}
+.copy-note{font-size:.8rem;color:var(--pitch);min-height:1.4em;margin-top:6px;font-weight:700}
+.btn.line{background:#06c755;border-color:#06c755;color:#fff;text-decoration:none;display:inline-flex;align-items:center;
+justify-content:center;border-radius:12px;font-weight:900;padding:10px 20px;min-height:3.25rem;font-size:1rem}
+.share-lead{font-size:.95rem;margin:0}
+.share-lead strong{color:var(--gold)}
+.share-row .btn.x,.share-row .btn.line{flex:1 1 190px}
+.share-row .btn{flex:0 1 auto}
+.sticky-share{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);
+border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.14);
+padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.sticky-share .ss-text{flex:1 1 auto;font-size:.78rem;font-weight:700;line-height:1.35;min-width:0;color:var(--ink2)}
+.sticky-share .ss-text .mono{display:block;font-size:.95rem;color:var(--ink)}
+.sticky-share .btn,.sticky-share a.btn{min-height:2.75rem;padding:8px 16px;font-size:.92rem;flex:none}
+body.has-sticky .wrap{padding-bottom:110px}
+@media (max-width:480px){.sticky-share .ss-text{display:none}.sticky-share .btn,.sticky-share a.btn{flex:1 1 0;justify-content:center}}
+
+/* ---------- history ---------- */
+.hits-list{list-style:none;margin:10px 0 0;padding:0}
+.hits-list li{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;
+padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--surface2);font-size:.9rem}
+.hits-list .pay{color:var(--gold);font-weight:700}
+
+/* ---------- ad slot ---------- */
+.ad-slot{margin-top:18px;border:1.5px dashed var(--line);border-radius:12px;background:var(--surface2);
+color:var(--ink2);text-align:center;padding:22px 12px;font-size:.8rem;letter-spacing:.08em}
+.ad-slot .ad-tag{font-size:.65rem;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-right:8px}
+.ad-slot.real{border-style:solid;padding:14px 12px 18px;letter-spacing:0}
+.ad-slot .pr-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--ink2);margin-bottom:8px}
+.ad-slot.real a{display:inline-block;cursor:pointer}
+.ad-slot.real img{max-width:100%;height:auto;display:block}
+
+/* ---------- notes ---------- */
+.notes{font-size:.82rem;color:var(--ink2)}
+.notes h2{font-size:.95rem;color:var(--ink)}
+.notes ul{margin:6px 0 0;padding-left:1.2em}
+.notes li{margin-bottom:4px}
+.notes a{color:var(--pitch)}
+.stat.balance .v.plus{color:#86efac}.stat.balance .v.minus{color:#fca5a5}
+.note-banner{margin-top:18px}
+.note-banner h2{font-size:1rem;font-weight:900;margin:0 0 6px}
+.note-banner p{margin:0 0 8px;font-size:.9rem;color:var(--ink)}
+.note-banner p.sub{color:var(--ink2);font-size:.85rem;margin-bottom:14px}
+.note-banner a.note-link{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:10px 20px;border-radius:10px;background:var(--pitch-dark);color:#fff;font-weight:900;font-size:.95rem;text-decoration:none;border:1px solid var(--pitch-dark)}
+.note-banner a.note-link:hover{filter:brightness(1.1)}
+@media (prefers-color-scheme: dark){.note-banner a.note-link{background:#14532d;border-color:#4ade80;color:#edf7ee}}
+footer{margin-top:26px;font-size:.78rem;color:#e7f5e9;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ad-slot{background:rgba(255,255,255,.92)}
+@media (prefers-color-scheme: dark){.ad-slot{background:var(--surface2)}}
+.hidden{display:none!important}
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
+
+/* ---------- 当選演出（パチンコ風ジャックポット） ---------- */
+#fxFlash{position:fixed;inset:0;pointer-events:none;z-index:98;opacity:0;
+background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.96),rgba(255,224,102,.55) 42%,rgba(255,120,60,.28) 68%,transparent 88%)}
+#fxFlash.go{animation:fxFlashAnim .85s ease-out}
+#fxFlash.go-rainbow{background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.97),rgba(255,90,200,.5) 38%,rgba(80,200,255,.45) 62%,rgba(120,255,140,.35) 80%,transparent 92%)}
+#fxFlash.go-rainbow{animation:fxRainbowAnim 1.4s ease-out}
+@keyframes fxFlashAnim{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+@keyframes fxRainbowAnim{0%{opacity:0;filter:hue-rotate(0deg)}12%{opacity:1}70%{opacity:.85}100%{opacity:0;filter:hue-rotate(300deg)}}
+.hit-panel.fx-glow{box-shadow:0 0 42px rgba(250,204,21,.65),var(--shadow);animation:fxGlow 1.5s ease-in-out infinite}
+@keyframes fxGlow{
+0%,100%{box-shadow:0 0 34px rgba(250,204,21,.55),0 0 0 3px rgba(250,204,21,.75),var(--shadow)}
+25%{box-shadow:0 0 48px rgba(255,90,200,.6),0 0 0 3px rgba(255,90,200,.7),var(--shadow)}
+50%{box-shadow:0 0 48px rgba(80,200,255,.6),0 0 0 3px rgba(80,200,255,.7),var(--shadow)}
+75%{box-shadow:0 0 48px rgba(120,255,140,.55),0 0 0 3px rgba(120,255,140,.65),var(--shadow)}}
+.fx-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.fx-toggle{border:1px solid var(--gold);background:var(--surface2);color:var(--ink);border-radius:999px;
+padding:6px 16px;font-size:.85rem;font-weight:900;min-height:2.75rem}
+.fx-toggle.off{border-color:var(--line);color:var(--ink2);opacity:.75}
+.fx-note{font-size:.78rem;color:var(--ink2)}
+@media (prefers-reduced-motion: reduce){
+#fxFlash.go,#fxFlash.go-rainbow{animation:none}
+.hit-panel.fx-glow{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="floodlights" aria-hidden="true"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></div>
+<p class="brand-line"><span class="flask" aria-hidden="true">🧪</span>確率の現実LABO<small>運営</small></p>
+<div class="ball-wrap" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label=""><circle cx="50" cy="50" r="48" fill="#fff" stroke="#111" stroke-width="2"/><polygon points="50,32 67,44 61,63 39,63 33,44" fill="#111"/><path d="M50 32 L50 12 M67 44 L86 36 M61 63 L72 82 M39 63 L28 82 M33 44 L14 36" stroke="#111" stroke-width="2.5"/><path d="M50 12 L64 6 L70 18 L58 26 M86 36 L94 48 L82 56 L70 48 M72 82 L58 90 L48 78 L56 68 M28 82 L20 68 L32 60 L42 70 M14 36 L24 26 L36 32 L34 44" fill="#111" opacity=".9"/></svg></div>
+<div class="badges">
+<span class="badge unofficial">非公式・仮想シミュレーション</span>
+<span class="badge">実際には購入できません</span>
+</div>
+<p class="score-kicker"><b>LIVE</b>14 MATCHES ・ ROAD TO 1等</p>
+<h1>BIG<span class="gold">シミュレーター</span></h1>
+<p class="lead">予想いらず、コンピュータ任せのスポーツくじ<strong>BIG</strong>。1口300円を買い続けたら、
+<strong>1等（約478万分の1）まで何回かかるのか</strong>。14試合のランダム予想も、
+キャリーオーバーで<strong>最高6億円</strong>まで膨らむ仕組みも再現して、高速で回します。</p>
+</header>
+
+<!-- 設定 -->
+<section class="card" aria-label="購入口数の設定">
+<h2><span class="step">1</span>1回あたりの購入口数を決める</h2>
+<p class="hint">BIGは1口300円。指定14試合の結果（ホーム勝ち＝「1」、引き分け等＝「0」、ホーム負け＝「2」）をコンピュータがランダムに選びます。口数が多いほど1回で1等が出る確率は上がりますが、ハズレ続けたときの減り方も速くなります。</p>
+<div class="amount-row">
+<div class="amount-input-box">
+<label for="ticketInput">1回あたりの購入口数（1〜1,000口）</label>
+<div class="yen-input">
+<input id="ticketInput" class="mono" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10" />
+<span class="unit">口</span>
+</div>
+</div>
+<div class="points-box">
+<div class="num mono" id="costView">3,000</div>
+<div class="lbl">円 ／ 回（1口300円）</div>
+</div>
+</div>
+<div class="slider-box">
+<label for="ticketSlider">スライダーで調整（対数スケール）</label>
+<input id="ticketSlider" type="range" min="0" max="1000" value="333" aria-label="購入口数スライダー" />
+<div class="slider-scale mono"><span>1口</span><span>10口</span><span>100口</span><span>1,000口</span></div>
+</div>
+<div class="presets" id="presets" role="group" aria-label="口数プリセット">
+<button type="button" class="preset mono" data-amt="1">1口（300円）</button>
+<button type="button" class="preset mono" data-amt="5">5口</button>
+<button type="button" class="preset mono" data-amt="10">10口</button>
+<button type="button" class="preset mono" data-amt="50">50口</button>
+<button type="button" class="preset mono" data-amt="100">100口</button>
+<button type="button" class="preset mono" data-amt="500">500口</button>
+</div>
+<div class="prob-grid">
+<div class="prob-cell"><div class="k">1回で1等が出る確率（この口数）</div><div class="v mono" id="firstProbView">―</div></div>
+<div class="prob-cell"><div class="k">1等までの期待回数</div><div class="v mono" id="expectView">―</div></div>
+<div class="prob-cell"><div class="k">1等までに使う見込み額</div><div class="v mono" id="expectCostView">―</div></div>
+</div>
+</section>
+
+<!-- 広告枠1：ページ中段（ハピタス／A8.net） -->
+<div class="ad-slot real" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIGB4+8YP2II+1LP8+CALN5" target="_blank" rel="nofollow noopener">
+<img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261201424542&wid=006&eno=01&mid=s00000007478002065000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIGB4+8YP2II+1LP8+CALN5" alt="">
+</div>
+
+<!-- 実行 -->
+<section class="card" aria-label="シミュレーション実行">
+<h2><span class="step">2</span>回して、収支を見届ける</h2>
+<p class="hint">「1回だけ買う」は1開催分をじっくり表示、「1等当たるまで回す」は1等が出るまで高速で開催を進めます。1等が出ない回が続くほどキャリーオーバーが積み上がり、次の1等賞金が膨らみます（上限6億円）。</p>
+<div class="stats">
+<div class="stat"><div class="k">経過</div><div class="v mono" id="statDraw">0回</div><div class="k mono" id="statYear">（0.0年分）</div></div>
+<div class="stat"><div class="k">累計購入金額</div><div class="v mono" id="statSpent">0円</div></div>
+<div class="stat"><div class="k">累計当せん金</div><div class="v mono" id="statWon">0円</div></div>
+<div class="stat"><div class="k">1等回数</div><div class="v mono" id="statFirst">0回</div></div>
+<div class="stat pool" id="statPoolBox"><div class="k">キャリーオーバー（積み上がり中）</div><div class="v mono" id="statPool">0円</div><div class="k mono" id="statPoolDraws">1等なし 0回連続</div></div>
+<div class="stat balance"><div class="k">生涯収支</div><div class="v mono" id="statBalance">0円</div><div class="k mono" id="statRate">回収率 ―</div></div>
+</div>
+<p class="grade-line" id="gradeLine">当せん内訳：まだ当せんはありません</p>
+<div class="controls">
+<button type="button" class="btn primary" id="runBtn">▶ 1等当たるまで回す</button>
+<button type="button" class="btn" id="singleBtn">1回だけ買う</button>
+<button type="button" class="btn" id="pauseBtn" disabled>一時停止</button>
+<button type="button" class="btn danger" id="resetBtn">↺ リセット</button>
+</div>
+<div class="fx-row">
+<button type="button" class="fx-toggle" id="fxToggle" aria-pressed="true">🎉 当選演出：ON</button>
+<span class="fx-note">当選した瞬間のフラッシュ・紙吹雪・金貨・振動を切り替えます（「当たるまで」の高速試行中には出ません）</span>
+</div>
+<p class="status-line" id="statusLine">まだ回していません。口数を決めてスタートしてください。</p>
+</section>
+
+<!-- シェア -->
+<section class="card" aria-label="結果をシェア">
+<h2>📣 結果をシェアして、周りにも回してもらおう</h2>
+<p class="share-lead" id="shareLead">まだ回していません。回した結果はそのまま投稿文になります。<strong>1等の瞬間がいちばんのシェアどき</strong>です。</p>
+<div class="share-row">
+<a class="btn x" id="inviteShareX" href="#" target="_blank" rel="noopener">𝕏 で投稿する</a>
+<a class="btn line" id="inviteShareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="btn" id="inviteCopyBtn">シェア文をコピー</button>
+<button type="button" class="btn" id="nativeShareBtn">その他のアプリでシェア</button>
+</div>
+<p class="copy-note" id="inviteCopyNote"></p>
+</section>
+
+<!-- 1回分の結果 -->
+<section class="card draw-panel hidden" id="drawPanel" aria-live="polite">
+<h2 id="drawTitle">🎫 1回分の結果</h2>
+<p class="hint" id="drawDetail" style="margin-bottom:0"></p>
+<div class="match-grid" id="drawGrid" role="img" aria-label="代表1口の14試合の予想と結果"></div>
+<p class="grid-legend">各マス：上＝実際の結果／下＝コンピュータの予想（1＝ホーム勝ち、0＝引き分け等、2＝ホーム負け）。緑は的中した試合です。これは代表1口の表示で、全口数の集計は下の内訳どおりです。</p>
+<ul class="draw-summary" id="drawSummary"></ul>
+<div class="controls">
+<button type="button" class="btn primary" id="drawAgainBtn" style="flex:0 1 auto">もう1回買う</button>
+<button type="button" class="btn" id="drawRunBtn">1等当たるまで回す</button>
+</div>
+<div class="share-row">
+<a class="btn x" id="drawShareX" href="#" target="_blank" rel="noopener">𝕏 で結果を投稿する</a>
+<a class="btn line" id="drawShareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="btn" id="drawCopyBtn">シェア文をコピー</button>
+</div>
+<p class="copy-note" id="drawCopyNote"></p>
+<!-- 広告枠2：結果画面（ココナラ電話占い／A8.net） -->
+<div class="ad-slot real" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIGB4+8J7SSA+2PEO+C4LLD" target="_blank" rel="nofollow noopener">
+<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261201424516&wid=006&eno=01&mid=s00000012624002037000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIGB4+8J7SSA+2PEO+C4LLD" alt="">
+</div>
+</section>
+
+<!-- 1等パネル -->
+<section class="card hit-panel hidden" id="hitPanel" aria-live="polite">
+<h2>🎯 1等 的中！</h2>
+<div><span class="carry-badge hidden" id="hitCarryBadge">キャリーオーバー級！</span></div>
+<div class="payout mono" id="hitPayout">0円</div>
+<p class="hint" id="hitDetail" style="margin-top:6px"></p>
+<div class="match-grid" id="hitGrid" role="img" aria-label="1等当せん口の14試合"></div>
+<p class="grid-legend">1等当せん口：14試合すべて的中（上＝実際の結果／下＝コンピュータの予想）。</p>
+<p style="margin:12px 0 0">さあ、どうしますか。<strong>ここで辞めればこの収支で確定</strong>。続けてもう一回当てにいけば、また長いハズレ街道が始まるかもしれません。</p>
+<div class="controls">
+<button type="button" class="btn gold" id="quitBtn">ここで辞める（結果を確定）</button>
+<button type="button" class="btn primary" id="continueBtn" style="flex:0 1 auto">続ける（次の1等へ）</button>
+</div>
+<div class="share-row">
+<a class="btn x" id="hitShareX" href="#" target="_blank" rel="noopener">𝕏 で結果を投稿する</a>
+<a class="btn line" id="hitShareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="btn" id="hitCopyBtn">シェア文をコピー</button>
+</div>
+<p class="copy-note" id="hitCopyNote"></p>
+</section>
+
+<!-- 最終結果 -->
+<section class="card hidden" id="finalPanel" aria-live="polite">
+<h2>🏁 最終結果</h2>
+<p class="verdict" id="finalVerdict"></p>
+<p class="hint" id="finalDetail" style="margin-bottom:0"></p>
+<div class="share-row">
+<a class="btn x" id="finalShareX" href="#" target="_blank" rel="noopener">𝕏 で結果を投稿する</a>
+<a class="btn line" id="finalShareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="btn" id="finalCopyBtn">シェア文をコピー</button>
+<button type="button" class="btn danger" id="finalResetBtn">↺ リセットして最初から</button>
+</div>
+<p class="copy-note" id="finalCopyNote"></p>
+<!-- 広告枠2：結果画面（ココナラ電話占い／A8.net） -->
+<div class="ad-slot real" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIGB4+8J7SSA+2PEO+C4LLD" target="_blank" rel="nofollow noopener">
+<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261201424516&wid=006&eno=01&mid=s00000012624002037000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIGB4+8J7SSA+2PEO+C4LLD" alt="">
+</div>
+</section>
+
+<!-- グラフ -->
+<section class="card" aria-label="生涯収支グラフ">
+<h2><span class="step">3</span>生涯収支の推移（回ごとの累積）</h2>
+<p class="hint">1本＝1回（回数が多い場合は数回分をまとめて表示）。当せんした区間は金色になります。右肩下がりの直線に、たまに大きな跳ね上がり——それがBIGの収支の形です。</p>
+<div class="chart-wrap">
+<p class="chart-empty" id="chartEmpty">まだデータがありません。回すとここに収支の棒グラフが出ます。</p>
+<svg class="chart hidden" id="chartSvg" viewBox="0 0 720 280" role="img" aria-label="回ごとの累積収支棒グラフ"></svg>
+</div>
+<div class="chart-legend">
+<span><span class="sw" style="background:var(--gold-bright)"></span>当せんした区間</span>
+<span><span class="sw" style="background:var(--pitch)"></span>プラス圏の回</span>
+<span><span class="sw" style="background:var(--red)"></span>マイナス圏の回</span>
+</div>
+</section>
+
+<!-- 当せん履歴 -->
+<section class="card hidden" id="historyCard" aria-label="当せん履歴">
+<h2>高額当せん履歴（2等以上）</h2>
+<ul class="hits-list" id="hitsList"></ul>
+</section>
+
+<!-- 注記 -->
+<section class="card notes">
+<h2>このシミュレーションの前提</h2>
+<ul>
+<li><strong>BIGの実仕様：</strong>1口300円。指定されたサッカー14試合について、ホームチームの90分での勝ち＝「1」、その他（引き分け・延長）＝「0」、負け＝「2」をコンピュータがランダムに選択します（予想は不要）。1等＝14試合すべて的中、2等＝1試合はずれ、3等＝2試合はずれ、4等＝3試合はずれ、5等＝4試合はずれ、6等＝5試合はずれ。</li>
+<li><strong>当せん確率（理論値）：</strong>1等 <span class="mono">1 / 4,782,969</span>、2等 約<span class="mono">1 / 170,820</span>、3等 約<span class="mono">1 / 13,140</span>、4等 約<span class="mono">1 / 1,643</span>、5等 約<span class="mono">1 / 299</span>、6等 約<span class="mono">1 / 75</span>（1口あたり）。出典：<a href="https://www.jpnsport.go.jp/sportspromotion/category/big.html" target="_blank" rel="noopener">日本スポーツ振興センター「BIG」</a></li>
+<li><strong>1等賞金：</strong>通常は最高3億円、キャリーオーバー発生時は最高6億円。実際の当せん金は売上金額と当せん口数によって変動します。</li>
+<li><strong>賞金額のモデル（仮定）：</strong>2等〜6等の当せん金は回ごとに大きく変動するため、本シミュレーションでは等級ごとの中央値（2等 約120万円、3等 約4万円、4等 約4,500円、5等 約950円、6等 約320円）を中心とするランダムな金額で近似しています。1等は中央値 約5,000万円のランダム金額にキャリーオーバー分を加算し、上限（通常3億円／キャリーオーバー時6億円）で頭打ちにしています。</li>
+<li><strong>キャリーオーバーのモデル（仮定）：</strong>1等当せん者が出ない回が続くと積み上がる簡略モデルです（1回あたり150万〜600万円を加算する仮定、上限5.5億円）。本シミュレーションでは、あなたが1等を当てるまで積み上がり続け、当せんと同時にリセットされます。</li>
+<li><strong>年数の換算：</strong>開催ペースを年50回として「約○年分」と表示しています。実際の開催回数は時期により異なります。</li>
+<li>本サイトは非公式の仮想シミュレーションです。実際のBIGの購入・結果とは関係ありません。スポーツくじの購入には年齢制限があります。購入は自己責任で。</li>
+</ul>
+</section>
+
+<!-- 広告枠3：ページ下部（楽天／A8.net） -->
+<div class="ad-slot real" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a href="https://rpx.a8.net/svt/ejp?a8mat=4BIGB0+555XRU+2HOM+656YP&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26120190891_4BIGB0_555XRU_2HOM_656YP%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F" target="_blank" rel="nofollow noopener">
+<img src="http://hbb.afl.rakuten.co.jp/hsb/0ec09ba3.bc2429d5.0eb4bbaa.95151395/" border="0" style="max-width:100%;height:auto"></a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGB0+555XRU+2HOM+656YP" alt="">
+</div>
+
+<!-- 広告枠4：ページ下部（Amazonアソシエイト） -->
+<div class="ad-slot real" aria-label="広告">
+<div class="pr-label">PR（広告）</div>
+<a href="https://www.amazon.co.jp/s?k=%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%20%E6%88%A6%E8%A1%93%20%E6%9C%AC&tag=museafi-22" target="_blank" rel="nofollow noopener sponsored" style="display:inline-block;background:#ff9900;color:#111827;font-weight:900;font-size:1rem;line-height:1.4;padding:13px 28px;border-radius:10px;text-decoration:none;border:1px solid #e47911;box-shadow:0 6px 16px rgba(0,0,0,.18)">サッカーの本をAmazonで見る</a>
+<p style="margin:10px 0 0;font-size:.8rem;color:var(--ink2);line-height:1.5">戦術・フォーメーション・観戦ガイドなど、サッカーをもっと楽しむための書籍をAmazonでチェックできます。</p>
+</div>
+
+<!-- note導線 -->
+<section class="card note-banner" aria-label="noteへのご案内">
+<h2>📖 noteで公開中</h2>
+<p>確率の読み方を、もっと詳しく。運営ブランド『確率の現実LABO🧪』は、noteで実験の読み方を公開しています。</p>
+<p class="sub">教育編『当たる』のに、なぜ負けるのか／競馬編『5レース全部当てる』がどれだけ遠いか、などを公開中です。</p>
+<a class="note-link" href="https://note.com/kakugen_labo" target="_blank" rel="noopener">確率の現実LABO🧪のnoteを見る</a>
+</section>
+
+<footer><span style="font-size:.88rem;font-weight:900;letter-spacing:.08em">🧪 確率の現実LABO</span><br>運営ブランド：確率の現実LABO🧪｜BIGシミュレーター（非公式）｜確率は公式の理論値、賞金額は仮定のモデルです<br><span style="font-size:.72rem;opacity:.9">Amazonのアソシエイトとして、本サイトは適格販売により収入を得ています。</span></footer>
+</div>
+
+<div class="sticky-share hidden" id="stickyShare">
+<div class="ss-text">現在の結果をシェア<span class="mono" id="stickyText"></span></div>
+<a class="btn x" id="stickyShareX" href="#" target="_blank" rel="noopener">𝕏 で投稿</a>
+<button type="button" class="btn" id="stickyCopyBtn">コピー</button>
+</div>
+
+<div id="fxFlash" aria-hidden="true"></div>
+<canvas id="confettiCanvas" class="hidden"></canvas>
+
+<script>
+(function(){
+"use strict";
+/* ===== BIG実仕様 ===== */
+var DEN = 4782969;              // 3^14：全組み合わせ数
+var PRICE = 300;                // 1口300円
+var DRAWS_PER_YEAR = 50;        // 年数換算の仮定（年50回開催）
+var FIRST_CAP_NORMAL = 300000000;   // 1等上限：通常3億円
+var FIRST_CAP_CARRY  = 600000000;   // 1等上限：キャリーオーバー時6億円
+var POOL_CAP = 550000000;           // キャリーオーバーの積み上がり上限（仮定）
+var POOL_ADD_MIN = 1500000, POOL_ADD_MAX = 6000000; // 1回あたりの加算（仮定）
+var CARRY_CLASS = 300000000;        // 3億円以上で「キャリーオーバー級」
+var MIN_T = 1, MAX_T = 1000, DEFAULT_T = 10;
+var MAX_RUN_DRAWS = 20000000;       // 1回のランは最大2,000万回
+
+/* 等級テーブル：ways=当せん組み合わせ数（理論値）、賞金は中央値ベースの仮定モデル */
+var GRADES = [
+ { g:1, ways:1,     label:"1等" },
+ { g:2, ways:28,    label:"2等", median:1200000, sigma:0.90, floor:50000, cap:30000000 },
+ { g:3, ways:364,   label:"3等", median:40000,   sigma:0.80, floor:5000,  cap:1000000 },
+ { g:4, ways:2912,  label:"4等", median:4500,    sigma:0.60, floor:1000,  cap:30000 },
+ { g:5, ways:16016, label:"5等", median:950,     sigma:0.35, floor:500,   cap:2000 },
+ { g:6, ways:64064, label:"6等", median:320,     sigma:0.20, floor:300,   cap:500 }
+];
+var FIRST_MEDIAN = 50000000, FIRST_SIGMA = 1.0, FIRST_FLOOR = 5000000;
+
+/* ===== 状態 ===== */
+var tickets = DEFAULT_T;
+var state = null;
+function freshState(){
+return { draws:0, spent:0, won:0, counts:{1:0,2:0,3:0,4:0,5:0,6:0},
+balances:[], winMarks:[], hits:[], running:false, finished:false,
+pool:0, missStreak:0, lastFirst:null, pendingHitDraw:-1, targetDirty:true };
+}
+state = freshState();
+var timer = null;
+
+/* ===== DOM ===== */
+function $(id){ return document.getElementById(id); }
+var ticketInput=$("ticketInput"), ticketSlider=$("ticketSlider"), costView=$("costView"),
+firstProbView=$("firstProbView"), expectView=$("expectView"), expectCostView=$("expectCostView"),
+statDraw=$("statDraw"), statYear=$("statYear"), statSpent=$("statSpent"), statWon=$("statWon"),
+statFirst=$("statFirst"), statBalance=$("statBalance"), statRate=$("statRate"),
+statPool=$("statPool"), statPoolDraws=$("statPoolDraws"), statPoolBox=$("statPoolBox"),
+gradeLine=$("gradeLine"),
+runBtn=$("runBtn"), singleBtn=$("singleBtn"), pauseBtn=$("pauseBtn"), resetBtn=$("resetBtn"),
+statusLine=$("statusLine"),
+drawPanel=$("drawPanel"), drawTitle=$("drawTitle"), drawDetail=$("drawDetail"),
+drawGrid=$("drawGrid"), drawSummary=$("drawSummary"),
+hitPanel=$("hitPanel"), hitPayout=$("hitPayout"), hitDetail=$("hitDetail"), hitGrid=$("hitGrid"),
+hitCarryBadge=$("hitCarryBadge"),
+finalPanel=$("finalPanel"), finalVerdict=$("finalVerdict"), finalDetail=$("finalDetail"),
+chartSvg=$("chartSvg"), chartEmpty=$("chartEmpty"),
+historyCard=$("historyCard"), hitsList=$("hitsList");
+
+/* ===== 書式 ===== */
+function fmtFull(v){ return (v<0?"−":"") + Math.abs(Math.round(v)).toLocaleString("ja-JP") + "円"; }
+function fmtShort(v){
+var s = v<0? "−": "", a = Math.abs(v);
+if (a >= 1e8) return s + parseFloat((a/1e8).toFixed(2)).toLocaleString("ja-JP") + "億円";
+if (a >= 1e4) return s + Math.round(a/1e4).toLocaleString("ja-JP") + "万円";
+return s + a.toLocaleString("ja-JP") + "円";
+}
+function yearsOf(draws){ return (draws/DRAWS_PER_YEAR).toFixed(1); }
+function balance(){ return state.won - state.spent; }
+function firstProb(n){ return 1 - Math.pow(1 - 1/DEN, n); } // その口数で1回に1等が出る確率
+
+/* ===== 乱数ユーティリティ ===== */
+function randn(){
+var u=0, v=0;
+while(!u) u = Math.random();
+while(!v) v = Math.random();
+return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+}
+function lognormal(median, sigma, floor, cap){
+var p = median * Math.exp(sigma * randn());
+p = Math.min(cap, Math.max(floor, p));
+return Math.round(p/10)*10;
+}
+function gradePayout(gr){ return lognormal(gr.median, gr.sigma, gr.floor, gr.cap); }
+function gradeMean(gr){ // 対数正規の平均（大量集計用、上下限の効果は無視する近似）
+return Math.round(gr.median * Math.exp(gr.sigma*gr.sigma/2) / 10) * 10;
+}
+function sampleCount(lambda){ // ポアソン近似のカウント抽選
+if (lambda <= 0) return 0;
+if (lambda < 25){
+var L = Math.exp(-lambda), k = 0, p = 1;
+do { k++; p *= Math.random(); } while (p > L);
+return k - 1;
+}
+return Math.max(0, Math.round(lambda + Math.sqrt(lambda) * randn()));
+}
+function poolAddOne(){
+return Math.round((POOL_ADD_MIN + Math.random() * (POOL_ADD_MAX - POOL_ADD_MIN)) / 10000) * 10000;
+}
+
+/* ===== 口数設定 ===== */
+function sliderToTickets(t){
+var v = Math.exp(Math.log(MIN_T) + (Math.log(MAX_T)-Math.log(MIN_T)) * (t/1000));
+return clampTickets(v);
+}
+function ticketsToSlider(a){
+return Math.round(1000 * (Math.log(a)-Math.log(MIN_T)) / (Math.log(MAX_T)-Math.log(MIN_T)));
+}
+function clampTickets(v){
+v = Math.round(v);
+if (isNaN(v)) v = DEFAULT_T;
+return Math.min(MAX_T, Math.max(MIN_T, v));
+}
+function setTickets(v, fromSlider){
+var changed = clampTickets(v) !== tickets;
+tickets = clampTickets(v);
+if (changed) state.targetDirty = true;
+if (!fromSlider) ticketSlider.value = ticketsToSlider(tickets);
+if (document.activeElement !== ticketInput) ticketInput.value = tickets;
+costView.textContent = (tickets * PRICE).toLocaleString("ja-JP");
+var p = firstProb(tickets), expD = 1/p;
+firstProbView.textContent = "約" + (p*100 < 0.001 ? (p*100).toFixed(5) : (p*100).toFixed(4)) + "%（約" +
+Math.round(1/p).toLocaleString("ja-JP") + "回に1回）";
+expectView.textContent = "約" + Math.round(expD).toLocaleString("ja-JP") + "回（約" +
+(parseFloat(yearsOf(expD)) >= 1000 ? Math.round(expD/DRAWS_PER_YEAR).toLocaleString("ja-JP") : yearsOf(expD)) + "年）";
+expectCostView.textContent = "約" + fmtShort(Math.round(expD) * tickets * PRICE);
+var chips = document.querySelectorAll(".preset");
+for (var i=0;i<chips.length;i++){
+chips[i].classList.toggle("active", parseInt(chips[i].getAttribute("data-amt"),10) === tickets);
+}
+}
+ticketSlider.addEventListener("input", function(){ setTickets(sliderToTickets(parseInt(ticketSlider.value,10)), true); ticketInput.value = tickets; });
+ticketInput.addEventListener("change", function(){ setTickets(parseInt(ticketInput.value,10), false); ticketInput.value = tickets; });
+ticketInput.addEventListener("input", function(){
+var v = parseInt(ticketInput.value,10);
+if (!isNaN(v) && v >= 1) { tickets = clampTickets(v); state.targetDirty = true; costView.textContent = (tickets * PRICE).toLocaleString("ja-JP"); }
+});
+$("presets").addEventListener("click", function(e){
+var b = e.target.closest(".preset"); if (!b) return;
+setTickets(parseInt(b.getAttribute("data-amt"),10), false);
+});
+
+/* ===== 14試合グリッド ===== */
+var DIGITS = [1, 0, 2];
+function randomTicket(){
+var picks = [], results = [];
+for (var i=0;i<14;i++){
+picks.push(DIGITS[Math.floor(Math.random()*3)]);
+results.push(DIGITS[Math.floor(Math.random()*3)]);
+}
+return { picks:picks, results:results };
+}
+function countMatches(t){
+var m = 0;
+for (var i=0;i<14;i++) if (t.picks[i] === t.results[i]) m++;
+return m;
+}
+function gradeOfMatches(m){ return m >= 9 ? 14 - m + 1 : 0; }
+function gridHTML(t){
+var out = "";
+for (var i=0;i<14;i++){
+var hit = t.picks[i] === t.results[i];
+out += '<div class="match ' + (hit ? "hit" : "miss") + '">' +
+'<div class="no">第' + (i+1) + '試合</div>' +
+'<div class="digits"><span class="d">' + t.results[i] + '</span>' +
+'<span class="mark">' + (hit ? "○" : "×") + '</span>' +
+'<span class="d pick">' + t.picks[i] + '</span></div></div>';
+}
+return out;
+}
+
+/* ===== 1回の抽選（詳細） =====
+   代表1口は実際に14試合を振り、残り口数は等級確率から集計する */
+function processDraw(forceFirst){
+var n = tickets;
+var t = randomTicket();
+if (forceFirst) t.picks = t.results.slice();
+var matches = countMatches(t);
+var gridGrade = gradeOfMatches(matches);
+var counts = {1:0,2:0,3:0,4:0,5:0,6:0};
+var payouts = {1:0,2:0,3:0,4:0,5:0,6:0};
+var poolUsed = state.pool;
+var i, gr, cnt;
+if (gridGrade >= 1){
+counts[gridGrade] = 1;
+if (gridGrade === 1){
+var base = lognormal(FIRST_MEDIAN, FIRST_SIGMA, FIRST_FLOOR, FIRST_CAP_CARRY);
+payouts[1] = Math.min(poolUsed > 0 ? FIRST_CAP_CARRY : FIRST_CAP_NORMAL, base + poolUsed);
+} else {
+payouts[gridGrade] = gradePayout(GRADES[gridGrade-1]);
+}
+}
+var rest = n - 1;
+if (rest > 0){
+for (i=1;i<GRADES.length;i++){
+gr = GRADES[i];
+cnt = sampleCount(rest * gr.ways / DEN);
+if (cnt > 0){
+counts[gr.g] += cnt;
+payouts[gr.g] += (cnt <= 40)
+? (function(){ var s=0; for (var j=0;j<cnt;j++) s += gradePayout(gr); return s; })()
+: cnt * gradeMean(gr);
+}
+}
+cnt = sampleCount(rest / DEN); // 残り口数から追加の1等が出る場合（極めて稀）
+if (cnt > 0){
+counts[1] += cnt;
+for (i=0;i<cnt;i++){
+payouts[1] += Math.min(FIRST_CAP_NORMAL, lognormal(FIRST_MEDIAN, FIRST_SIGMA, FIRST_FLOOR, FIRST_CAP_CARRY));
+}
+}
+}
+var total = 0;
+for (i=1;i<=6;i++) total += payouts[i];
+return { ticket:t, matches:matches, gridGrade:gridGrade, counts:counts, payouts:payouts,
+total:total, poolUsed:poolUsed, firstPayout:payouts[1] };
+}
+function applyDraw(res, recordBalance){
+state.draws++;
+state.spent += tickets * PRICE;
+state.won += res.total;
+for (var g=1; g<=6; g++) state.counts[g] += res.counts[g];
+if (res.counts[1] > 0){
+state.lastFirst = { draw: state.draws, payout: res.firstPayout, pool: res.poolUsed, balance: balance() };
+state.pool = 0;
+state.missStreak = 0;
+state.pendingHitDraw = -1;
+} else {
+state.missStreak++;
+state.pool = Math.min(POOL_CAP, state.pool + poolAddOne());
+}
+for (var g2=2; g2<=3; g2++){
+if (res.counts[g2] > 0 && res.payouts[g2] > 0){
+state.hits.push({ draw: state.draws, grade: g2, count: res.counts[g2],
+payout: res.payouts[g2], balance: balance() });
+}
+}
+if (recordBalance){ state.balances.push(balance()); state.winMarks.push(res.total > 0); }
+}
+
+/* ===== 複数回の集計（1等なしの区間） ===== */
+function aggregateDraws(c){
+state.draws += c;
+state.spent += c * tickets * PRICE;
+var wonBefore = state.won;
+for (var i=1;i<GRADES.length;i++){
+var gr = GRADES[i];
+var cnt = sampleCount(c * tickets * gr.ways / DEN);
+if (cnt > 0){
+state.counts[gr.g] += cnt;
+state.won += (cnt <= 40)
+? (function(){ var s=0; for (var j=0;j<cnt;j++) s += gradePayout(gr); return s; })()
+: cnt * gradeMean(gr);
+}
+}
+var addMean = (POOL_ADD_MIN + POOL_ADD_MAX) / 2;
+var addSd = (POOL_ADD_MAX - POOL_ADD_MIN) / Math.sqrt(12);
+state.pool = Math.min(POOL_CAP, Math.max(0, state.pool + Math.round(c * addMean + Math.sqrt(c) * addSd * randn())));
+state.missStreak += c;
+state.balances.push(balance());
+state.winMarks.push(state.won > wonBefore);
+}
+
+/* ===== 描画 ===== */
+function renderStats(){
+statDraw.textContent = state.draws.toLocaleString("ja-JP") + "回";
+statYear.textContent = "（約" + yearsOf(state.draws) + "年分）";
+statSpent.textContent = fmtFull(state.spent);
+statWon.textContent = fmtFull(state.won);
+statFirst.textContent = state.counts[1] + "回";
+var b = balance();
+statBalance.textContent = (b>0?"+":"") + fmtFull(b);
+statBalance.className = "v mono" + (b>0? " plus": b<0? " minus": "");
+statRate.textContent = state.spent > 0
+? "回収率 " + (state.won/state.spent*100).toFixed(1) + "%"
+: "回収率 ―";
+statPool.textContent = fmtFull(state.pool);
+statPoolDraws.textContent = state.pool > 0
+? "1等なし " + state.missStreak.toLocaleString("ja-JP") + "回連続で積み上がり中"
+: "1等なし 0回連続";
+statPoolBox.classList.toggle("hot", state.pool >= 100000000);
+var parts = [];
+for (var g=1; g<=6; g++) if (state.counts[g] > 0) parts.push(g + "等 × " + state.counts[g].toLocaleString("ja-JP"));
+gradeLine.innerHTML = parts.length
+? "当せん内訳：<strong>" + parts.join("／") + "</strong>"
+: "当せん内訳：まだ当せんはありません";
+}
+function renderChart(){
+var data = state.balances;
+if (!data.length){ chartSvg.classList.add("hidden"); chartEmpty.classList.remove("hidden"); return;}
+chartEmpty.classList.add("hidden"); chartSvg.classList.remove("hidden");
+var W=720, H=280, padL=8, padR=8, padT=18, padB=26, plotW=W-padL-padR, plotH=H-padT-padB;
+var maxBars = 140;
+var bucket = Math.max(1, Math.ceil(data.length / maxBars));
+var bars = [];
+for (var i=0;i<data.length;i+=bucket){
+var end = Math.min(data.length, i+bucket);
+var hit = false;
+for (var m=i;m<end;m++){ if (state.winMarks[m]) { hit = true; break; } }
+bars.push({ v: data[end-1], hit: hit, from: i+1, to: end});
+}
+var maxV = 0, minV = 0;
+bars.forEach(function(b2){ if (b2.v>maxV) maxV=b2.v; if (b2.v<minV) minV=b2.v;});
+if (maxV === minV) { maxV += 1;}
+var range = maxV - minV;
+var y = function(v){ return padT + (maxV - v) / range * plotH;};
+var bw = plotW / bars.length;
+var zeroY = y(0);
+var out = "";
+out += '<text x="'+padL+'" y="12" font-size="11" fill="var(--ink2)" font-family="IBM Plex Mono,monospace">最高 '+fmtShort(maxV)+'</text>';
+out += '<text x="'+padL+'" y="'+(H-6)+'" font-size="11" fill="var(--ink2)" font-family="IBM Plex Mono,monospace">最低 '+fmtShort(minV)+'　／　'+state.draws.toLocaleString("ja-JP")+'回時点（1本＝'+(bucket>1? bucket+"回分":"1回")+'）</text>';
+out += '<line x1="'+padL+'" y1="'+zeroY+'" x2="'+(W-padR)+'" y2="'+zeroY+'" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="4 3"/>';
+bars.forEach(function(b2, idx){
+var top = y(Math.max(b2.v, 0)), hgt = Math.max(1, Math.abs(y(b2.v) - zeroY));
+var color = b2.hit? "var(--gold-bright)": (b2.v >= 0? "var(--pitch)": "var(--red)");
+out += '<rect x="'+(padL + idx*bw + 0.5)+'" y="'+top+'" width="'+Math.max(1, bw-1)+'" height="'+hgt+'" rx="1" fill="'+color+'"><title>第'+b2.from+"〜"+b2.to+'回：収支 '+fmtFull(b2.v)+(b2.hit?"（当せんあり）":"")+'</title></rect>';
+});
+chartSvg.innerHTML = out;
+}
+function renderHistory(){
+if (!state.hits.length &&!state.counts[1]){ historyCard.classList.add("hidden"); hitsList.innerHTML=""; return;}
+historyCard.classList.remove("hidden");
+var items = state.hits.map(function(h){
+return '<li><span>' + (h.grade === 2? "🥈": "🥉") + ' ' + h.grade + '等 × ' + h.count +
+'：第' + h.draw.toLocaleString("ja-JP") + '回（約' + yearsOf(h.draw) + '年目）</span>' +
+'<span class="pay mono">当せん金 ' + fmtFull(h.payout) + '</span>' +
+'<span class="mono">その時点の収支 ' + (h.balance>0?"+":"") + fmtFull(h.balance) + '</span></li>';
+}).join("");
+hitsList.innerHTML = items;
+}
+function renderAll(){ renderStats(); renderChart(); renderHistory(); refreshShareLinks();}
+
+/* ===== 演出（紙吹雪） ===== */
+var confettiCtx = null, confettiParts = [], confettiRAF = null;
+function launchConfetti(big, coins){
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var cv = $("confettiCanvas");
+cv.classList.remove("hidden");
+cv.width = window.innerWidth; cv.height = window.innerHeight;
+confettiCtx = cv.getContext("2d");
+var colors = big
+? ["#e9b949","#f0c94f","#ff5da2","#4dc3ff","#7dff8a","#ffffff","#b3402a"]
+: ["#e9b949","#0e7a3d","#14406b","#f0c94f","#ffffff","#b3402a"];
+var n = big? 170: 60;
+for (var i=0;i<n;i++){
+confettiParts.push({
+coin:false,
+x: Math.random()*cv.width, y: -20 - Math.random()*cv.height*0.4,
+w: 6 + Math.random()*6, h: 8 + Math.random()*8,
+vy: 2 + Math.random()*3.5, vx: -1.2 + Math.random()*2.4,
+rot: Math.random()*Math.PI, vr: -0.12 + Math.random()*0.24,
+color: colors[Math.floor(Math.random()*colors.length)]
+});
+}
+var nc = coins || 0;
+for (var c=0;c<nc;c++){
+confettiParts.push({
+coin:true,
+x: Math.random()*cv.width, y: -30 - Math.random()*cv.height*0.5,
+r: 7 + Math.random()*5,
+vy: 2.4 + Math.random()*3.2, vx: -1 + Math.random()*2,
+rot: Math.random()*Math.PI, vr: -0.15 + Math.random()*0.3
+});
+}
+if (!confettiRAF) confettiStep();
+setTimeout(stopConfetti, big? 3400: 2000);
+}
+function confettiStep(){
+var cv = $("confettiCanvas");
+confettiCtx.clearRect(0, 0, cv.width, cv.height);
+confettiParts.forEach(function(p){
+p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+confettiCtx.save();
+confettiCtx.translate(p.x, p.y);
+if (p.coin){
+confettiCtx.scale(Math.max(0.15, Math.abs(Math.cos(p.rot))), 1);
+confettiCtx.beginPath();
+confettiCtx.arc(0, 0, p.r, 0, Math.PI*2);
+confettiCtx.fillStyle = "#f5c542";
+confettiCtx.fill();
+confettiCtx.lineWidth = 2;
+confettiCtx.strokeStyle = "#b8860b";
+confettiCtx.stroke();
+confettiCtx.fillStyle = "#8a6108";
+confettiCtx.font = "700 " + Math.round(p.r*1.15) + "px 'IBM Plex Mono',monospace";
+confettiCtx.textAlign = "center"; confettiCtx.textBaseline = "middle";
+confettiCtx.fillText("¥", 0, 1);
+} else {
+confettiCtx.rotate(p.rot);
+confettiCtx.fillStyle = p.color;
+confettiCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+}
+confettiCtx.restore();
+});
+confettiParts = confettiParts.filter(function(p){ return p.y < cv.height + 40;});
+if (confettiParts.length){ confettiRAF = requestAnimationFrame(confettiStep);}
+else { confettiRAF = null; $("confettiCanvas").classList.add("hidden");}
+}
+function stopConfetti(){ confettiParts = [];}
+
+/* ===== 当選演出（フラッシュ／カウントアップ／振動） =====
+   高速試行中（tick）からは呼ばない。結果が確定した瞬間だけ celebrateFx を呼ぶ */
+var fxOn = true;
+var countRAF = null, payoutTarget = 0;
+function fxReduced(){
+return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function flashScreen(rainbow){
+if (!fxOn || fxReduced()) return;
+var f = $("fxFlash");
+f.classList.remove("go","go-rainbow");
+void f.offsetWidth;
+f.classList.add(rainbow? "go-rainbow": "go");
+setTimeout(function(){ f.classList.remove("go","go-rainbow"); }, rainbow? 1500: 950);
+}
+function buzzFx(pattern){
+if (!fxOn || fxReduced()) return;
+if (navigator.vibrate){ try { navigator.vibrate(pattern); } catch(e){} }
+}
+function countUpPayout(target, duration){
+payoutTarget = target;
+if (countRAF){ cancelAnimationFrame(countRAF); countRAF = null; }
+if (!fxOn || fxReduced() || !duration){
+hitPayout.textContent = fmtFull(target);
+return;
+}
+var start = null;
+function step(ts){
+if (!start) start = ts;
+var t = Math.min(1, (ts - start) / duration);
+var eased = 1 - Math.pow(1 - t, 3);
+hitPayout.textContent = fmtFull(Math.round(target * eased));
+if (t < 1){ countRAF = requestAnimationFrame(step); }
+else { hitPayout.textContent = fmtFull(target); countRAF = null; }
+}
+countRAF = requestAnimationFrame(step);
+}
+/* tier: 3=1等キャリーオーバー級（最も豪華） / 2=1等 / 1=2等 */
+function celebrateFx(tier){
+if (!fxOn) return;
+if (tier >= 3){
+flashScreen(true);
+launchConfetti(true, 90);
+buzzFx([120, 60, 120, 60, 320]);
+hitPanel.classList.add("fx-glow");
+setTimeout(function(){ hitPanel.classList.remove("fx-glow"); }, 6500);
+} else if (tier === 2){
+flashScreen(false);
+launchConfetti(true, 45);
+buzzFx([100, 50, 220]);
+hitPanel.classList.add("fx-glow");
+setTimeout(function(){ hitPanel.classList.remove("fx-glow"); }, 5000);
+} else if (tier === 1){
+launchConfetti(false, 16);
+buzzFx(80);
+}
+}
+$("fxToggle").addEventListener("click", function(){
+fxOn = !fxOn;
+this.setAttribute("aria-pressed", fxOn? "true": "false");
+this.textContent = fxOn? "🎉 当選演出：ON": "🔕 当選演出：OFF";
+this.classList.toggle("off", !fxOn);
+if (!fxOn){
+stopConfetti();
+hitPanel.classList.remove("fx-glow");
+if (countRAF){ cancelAnimationFrame(countRAF); countRAF = null; hitPayout.textContent = fmtFull(payoutTarget); }
+if (navigator.vibrate){ try { navigator.vibrate(0); } catch(e){} }
+}
+});
+
+/* ===== シェア ===== */
+/* 公開URLはこの1か所の定数に差し込む（共有リンク発行後に設定する） */
+var SITE_URL = "https://kakugen-labo.github.io/big/";
+function shareText(){
+var b = balance();
+var tags = "#BIG #スポーツくじ #BIGシミュレーター ※仮想シミュレーション";
+var cost = fmtShort(tickets * PRICE);
+if (!state.draws){
+return "予想いらず、コンピュータ任せのBIG。1口300円を買い続けたら、1等（約478万分の1）まで何回かかる？\nキャリーオーバーで最高6億円まで再現して高速で回せる。\nあなたは何回かかる？ " + tags;
+}
+if (!state.counts[1]){
+var mid = "BIGを毎回" + cost + "（" + tickets + "口）買い続けて現在" +
+state.draws.toLocaleString("ja-JP") + "回目（約" + yearsOf(state.draws) + "年）、1等はまだ出ていない…\n生涯収支は " +
+fmtFull(b) + "（購入 " + fmtFull(state.spent) + "／当せん " + fmtFull(state.won) + "）";
+if (state.pool > 0) mid += "\nでもキャリーオーバーが " + fmtFull(state.pool) + " まで積み上がってる。次に当たればデカい。";
+return mid + "\nあなたは何回かかる？ " + tags;
+}
+var lf = state.lastFirst;
+var head = "BIGを買い続けて" + lf.draw.toLocaleString("ja-JP") + "回（約" + yearsOf(lf.draw) + "年）でついに1等的中！賞金" + fmtFull(lf.payout) + "！";
+if (lf.payout >= CARRY_CLASS) head += " キャリーオーバー級の大当たり！";
+var rate = state.spent? (state.won/state.spent*100).toFixed(1): "0.0";
+return "" + head +
+"\n生涯収支は " + (b>0?"+":"") + fmtFull(b) + "（購入 " + fmtFull(state.spent) + " ／ 当せん " + fmtFull(state.won) + " ／ 回収率 " + rate + "%）" +
+(state.finished
+? "\n当たったところで「辞める」を選んで確定。あなたなら辞められる？それとも続けちゃう？"
+: "\nさて、ここで辞める？それとももう1回当てにいく？") +
+"\nあなたは何回かかる？ " + tags;
+}
+function fullShareText(){
+var t = shareText();
+return SITE_URL? t + "\n" + SITE_URL: t;
+}
+function updateSticky(){
+var show = state.draws > 0 && hitPanel.classList.contains("hidden") && finalPanel.classList.contains("hidden");
+$("stickyShare").classList.toggle("hidden",!show);
+document.body.classList.toggle("has-sticky", show);
+if (show){
+$("stickyText").textContent = "第" + state.draws.toLocaleString("ja-JP") + "回／収支 " + fmtShort(balance()) +
+(state.pool > 0? "／キャリー " + fmtShort(state.pool): "");
+}
+}
+function refreshShareLinks(){
+var text = fullShareText();
+var xUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+var lineUrl = "https://line.me/R/msg/text/?" + encodeURIComponent(text);
+["hitShareX","finalShareX","inviteShareX","stickyShareX","drawShareX"].forEach(function(id){ $(id).href = xUrl;});
+["hitShareLine","finalShareLine","inviteShareLine","drawShareLine"].forEach(function(id){ $(id).href = lineUrl;});
+var lead = $("shareLead");
+if (!state.draws){
+lead.innerHTML = "まだ回していません。回した結果はそのまま投稿文になります。<strong>1等の瞬間がいちばんのシェアどき</strong>です。";
+} else if (state.counts[1]){
+lead.innerHTML = "1等の結果はそのまま投稿文になっています。<strong>当たった瞬間がいちばん盛り上がる</strong>ので、今のうちに流してしまいましょう。";
+} else {
+lead.innerHTML = "途中経過も立派なネタです。「<strong>" + yearsOf(state.draws) + "年買っても1等が出ない</strong>」の現実を、そのまま投稿できます。";
+}
+updateSticky();
+}
+function copyShare(noteEl){
+var text = fullShareText();
+function done(){ noteEl.textContent = "シェア文をコピーしました。そのまま貼り付けて投稿できます。";}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, function(){ fallback();});
+} else { fallback();}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done();}
+catch(e){ noteEl.textContent = "コピーできませんでした。投稿ボタンからシェアしてください。";}
+document.body.removeChild(ta);
+}
+}
+$("hitCopyBtn").addEventListener("click", function(){ copyShare($("hitCopyNote"));});
+$("finalCopyBtn").addEventListener("click", function(){ copyShare($("finalCopyNote"));});
+$("inviteCopyBtn").addEventListener("click", function(){ copyShare($("inviteCopyNote"));});
+$("drawCopyBtn").addEventListener("click", function(){ copyShare($("drawCopyNote"));});
+$("stickyCopyBtn").addEventListener("click", function(){
+copyShare($("inviteCopyNote"));
+var btn = $("stickyCopyBtn"), old = btn.textContent;
+btn.textContent = "コピー済み";
+setTimeout(function(){ btn.textContent = old;}, 1600);
+});
+$("nativeShareBtn").addEventListener("click", function(){
+if (navigator.share){
+var payload = { text: shareText() };
+if (SITE_URL) payload.url = SITE_URL;
+navigator.share(payload).catch(function(){});
+} else {
+copyShare($("inviteCopyNote"));
+}
+});
+
+/* ===== 実行エンジン ===== */
+function setRunningUI(){
+runBtn.disabled = state.running || state.finished;
+singleBtn.disabled = state.running || state.finished;
+pauseBtn.disabled =!state.running;
+ticketInput.disabled = state.running;
+ticketSlider.disabled = state.running;
+runBtn.textContent = state.draws === 0? "▶ 1等当たるまで回す": "▶ 再開する（1等当たるまで）";
+}
+function stopTimer(){ if (timer){ clearInterval(timer); timer = null;} state.running = false;}
+function planHitDraw(){
+var pF = firstProb(tickets);
+var k = Math.floor(Math.log(1 - Math.random()) / Math.log(1 - pF)) + 1;
+if (k > MAX_RUN_DRAWS) k = MAX_RUN_DRAWS; // 上限を超える分は次ランへ
+state.pendingHitDraw = state.draws + k;
+state.targetDirty = false;
+}
+function tick(){
+var remaining = state.pendingHitDraw - state.draws;
+var runDraws = state.draws; // バッチサイズの目安
+var chunk = runDraws < 50? 1: runDraws < 500? 5: runDraws < 5000? 25:
+runDraws < 50000? 150: runDraws < 500000? 1000: 8000;
+if (remaining <= 0){
+var res = processDraw(true);
+applyDraw(res, true);
+stopTimer(); renderAll(); onFirstHit(res);
+return;
+}
+if (chunk >= remaining){
+/* このチャンク内に1等回が含まれる：直前まで集計→1等回を詳細処理 */
+if (remaining > 1) aggregateDraws(remaining - 1);
+var res2 = processDraw(true);
+applyDraw(res2, true);
+stopTimer(); renderAll(); onFirstHit(res2);
+return;
+}
+aggregateDraws(chunk);
+renderAll();
+statusLine.innerHTML = "購入中… 第<strong>" + state.draws.toLocaleString("ja-JP") + "回</strong>（約" +
+yearsOf(state.draws) + "年経過）、収支は <strong>" + fmtFull(balance()) + "</strong>" +
+(state.pool > 0? "、キャリーオーバー <strong>" + fmtFull(state.pool) + "</strong> 積み上がり中": "");
+}
+function startRun(){
+if (state.running || state.finished) return;
+hitPanel.classList.add("hidden");
+finalPanel.classList.add("hidden");
+if (state.pendingHitDraw < 0 || state.targetDirty || state.pendingHitDraw <= state.draws) planHitDraw();
+state.running = true;
+setRunningUI();
+updateSticky();
+timer = setInterval(tick, 24);
+}
+function onFirstHit(res){
+setRunningUI();
+var payout = res.firstPayout;
+hitCarryBadge.classList.toggle("hidden",!(res.poolUsed > 0 && payout >= CARRY_CLASS));
+var fxTier = (res.poolUsed > 0 && payout >= CARRY_CLASS)? 3: 2;
+countUpPayout(payout, fxTier >= 3? 2300: 1600);
+var extra = "";
+var others = [];
+for (var g=2; g<=6; g++) if (res.counts[g] > 0) others.push(g + "等 × " + res.counts[g]);
+if (others.length) extra = "同じ回に " + others.join("／") + " も当せんしました。";
+hitDetail.textContent = "開始から第" + state.draws.toLocaleString("ja-JP") + "回（約" + yearsOf(state.draws) +
+"年目）で " + state.counts[1] + "回目の1等。" +
+(res.poolUsed > 0? "賞金のうち " + fmtFull(res.poolUsed) + " は積み上がったキャリーオーバー分です。": "") +
+"ここまでの購入 " + fmtFull(state.spent) + " に対して生涯収支は " +
+(balance()>0?"+":"") + fmtFull(balance()) + " です。" + extra;
+statusLine.innerHTML = "<strong>1等的中で停止しました。</strong>「ここで辞める」か「続ける」か選んでください。この瞬間の結果は下のボタンからそのままシェアできます。";
+hitGrid.innerHTML = gridHTML(res.ticket);
+refreshShareLinks();
+hitPanel.classList.remove("hidden");
+updateSticky();
+celebrateFx(fxTier);
+hitPanel.scrollIntoView({ behavior:"smooth", block:"center"});
+}
+runBtn.addEventListener("click", startRun);
+$("drawRunBtn").addEventListener("click", startRun);
+pauseBtn.addEventListener("click", function(){
+stopTimer(); setRunningUI();
+statusLine.innerHTML = "一時停止中。第" + state.draws.toLocaleString("ja-JP") + "回まで進みました。口数を変えて再開もできます。";
+});
+$("continueBtn").addEventListener("click", function(){
+$("hitCopyNote").textContent = "";
+startRun();
+});
+$("quitBtn").addEventListener("click", function(){
+hitPanel.classList.add("hidden");
+state.finished = true;
+setRunningUI();
+var b = balance();
+finalVerdict.textContent = b > 0
+? "勝ち逃げ成功。この判断、なかなかできません。"
+: "1等を当てたのに、生涯収支はマイナスでした。";
+finalDetail.textContent = "毎回" + tickets + "口（" + fmtFull(tickets * PRICE) + "）を " +
+state.draws.toLocaleString("ja-JP") + "回（約" + yearsOf(state.draws) + "年）買い続け、1等 " + state.counts[1] +
+"回。購入 " + fmtFull(state.spent) + " ／ 当せん " + fmtFull(state.won) +
+" ／ 生涯収支 " + (b>0?"+":"") + fmtFull(b) + "（回収率 " + (state.spent? (state.won/state.spent*100).toFixed(1): "0.0") + "%）。";
+statusLine.innerHTML = "<strong>結果が確定しました。</strong>もう一度やる場合はリセットしてください。";
+refreshShareLinks();
+finalPanel.classList.remove("hidden");
+updateSticky();
+finalPanel.scrollIntoView({ behavior:"smooth", block:"center"});
+});
+
+/* ===== 1回だけモード ===== */
+function doSingle(){
+if (state.running || state.finished) return;
+hitPanel.classList.add("hidden");
+finalPanel.classList.add("hidden");
+var res = processDraw(false);
+applyDraw(res, true);
+renderAll();
+if (res.counts[1] > 0){ onFirstHit(res); return;}
+var best = 0;
+for (var g=1; g<=6; g++) if (res.counts[g] > 0){ best = g; break;}
+drawPanel.classList.toggle("win2", best === 2 || best === 3);
+drawTitle.textContent = best === 2? "🥈 2等当せん！": best === 3? "🥉 3等当せん！":
+best >= 4? "🎫 当せんあり（" + best + "等）": "🎫 1回分の結果";
+drawDetail.textContent = "第" + state.draws.toLocaleString("ja-JP") + "回：" + tickets + "口購入（" +
+fmtFull(tickets * PRICE) + "）。代表1口は14試合中 " + res.matches + "試合的中" +
+(res.gridGrade? "（" + res.gridGrade + "等）": "") + "。この回の当せん金合計は " + fmtFull(res.total) + " です。" +
+(res.total === 0? "全口はずれでした。": "");
+drawGrid.innerHTML = gridHTML(res.ticket);
+var rows = "";
+for (var g2=1; g2<=6; g2++){
+if (res.counts[g2] > 0){
+rows += '<li><span>' + g2 + '等 × ' + res.counts[g2] + '口</span><span class="pay mono">' + fmtFull(res.payouts[g2]) + '</span></li>';
+}
+}
+if (!rows) rows = '<li><span>当せんなし</span><span class="mono">0円</span></li>';
+drawSummary.innerHTML = rows;
+statusLine.innerHTML = "第" + state.draws.toLocaleString("ja-JP") + "回が終わりました。生涯収支は <strong>" +
+fmtFull(balance()) + "</strong> です。";
+drawPanel.classList.remove("hidden");
+updateSticky();
+if (best === 2) celebrateFx(1);
+drawPanel.scrollIntoView({ behavior:"smooth", block:"center"});
+}
+singleBtn.addEventListener("click", doSingle);
+$("drawAgainBtn").addEventListener("click", doSingle);
+
+/* ===== リセット ===== */
+function doReset(){
+stopTimer();
+if (countRAF){ cancelAnimationFrame(countRAF); countRAF = null; }
+hitPanel.classList.remove("fx-glow");
+state = freshState();
+setTickets(DEFAULT_T, false);
+ticketInput.value = DEFAULT_T;
+hitPanel.classList.add("hidden");
+finalPanel.classList.add("hidden");
+drawPanel.classList.add("hidden");
+$("hitCopyNote").textContent = "";
+$("finalCopyNote").textContent = "";
+$("drawCopyNote").textContent = "";
+statusLine.textContent = "リセットしました。口数を決めてスタートしてください。";
+renderAll();
+setRunningUI();
+window.scrollTo({ top:0, behavior:"smooth"});
+}
+resetBtn.addEventListener("click", doReset);
+$("finalResetBtn").addEventListener("click", doReset);
+
+/* ===== 初期化 ===== */
+setTickets(DEFAULT_T, false);
+renderAll();
+setRunningUI();
+})();
+</script>
+</body>
+</html>
