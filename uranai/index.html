@@ -3,98 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>今日の占い｜毎日の運勢とラッキーアイテム｜確率の現実LABO🧪</title>
-<meta name="description" content="毎朝更新の今日の運勢。総合運・仕事運・金運・恋愛運とラッキーカラー、ラッキーアイテムを無料でチェック。電話占いの案内も。">
+<title>あなたの今日の運勢｜生年月日×血液型で占う｜確率の現実LABO🧪</title>
+<meta name="description" content="生年月日と血液型から、星座・干支・数秘術・九星気学を掛け合わせて「あなただけの今日の運勢」を無料で占います。総合運・恋愛運・仕事運・金運・健康運とラッキーカラー、アイテム、方位まで。">
 <link rel="canonical" href="https://kakugen-labo.github.io/uranai/">
-<meta property="og:title" content="今日の占い｜確率の現実LABO🧪">
-<meta property="og:description" content="毎朝更新の今日の運勢とラッキーアイテム。">
+<meta property="og:title" content="あなたの今日の運勢｜確率の現実LABO🧪">
+<meta property="og:description" content="生年月日×血液型で占う、あなただけの今日の運勢。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kakugen-labo.github.io/uranai/">
 <style>
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#14101f;color:#f2eef8}
-main{max-width:680px;margin:0 auto;padding:32px 18px 56px}
-h1{font-size:26px;margin:0 0 6px}.date{color:#c9bfe0;margin:0 0 24px}
-.box{background:#201839;border:1px solid #3a2d63;border-radius:16px;padding:22px;margin:0 0 16px;line-height:1.9}
-.stars{color:#e8c15a;letter-spacing:2px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
-.grid .box{margin:0}.k{font-size:12px;color:#c9bfe0}
-.cta{display:block;text-align:center;background:#e8c15a;color:#241a05;font-weight:800;border-radius:99px;padding:16px;text-decoration:none;margin:10px 0}
-.sub{display:block;text-align:center;background:#2b2148;color:#f2eef8;border:1px solid #4a3a7d;border-radius:99px;padding:14px;text-decoration:none;margin:10px 0}
-.pr{font-size:11px;color:#9a8fc0;text-align:center}
-footer{color:#8d81b3;font-size:12px;line-height:1.8;margin-top:28px}
-footer a{color:#c9bfe0}
+:root{
+  --bg:#160b2e; --bg2:#2a1454; --card:rgba(255,255,255,.07); --line:rgba(196,167,255,.28);
+  --text:#f4efff; --muted:#c3b3e8; --accent:#b388ff; --gold:#f0c75e; --pink:#ff9ecb;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--text);
+  background:radial-gradient(1200px 700px at 80% -10%,#4a2a8f 0%,transparent 60%),
+             radial-gradient(900px 600px at -10% 30%,#3a1c74 0%,transparent 55%),
+             linear-gradient(180deg,var(--bg2),var(--bg) 55%,#0e0620);min-height:100vh}
+.stars-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.stars-bg i{position:absolute;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
+main{max-width:640px;margin:0 auto;padding:36px 18px 60px;position:relative}
+.hero{text-align:center;margin-bottom:26px}
+.moon{font-size:44px;line-height:1;filter:drop-shadow(0 0 18px rgba(179,136,255,.8))}
+h1{font-size:28px;margin:10px 0 6px;letter-spacing:.04em}
+.hero p{color:var(--muted);margin:0;line-height:1.8;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 16px;
+  backdrop-filter:blur(8px);box-shadow:0 10px 34px rgba(0,0,0,.35)}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+input[type=date],input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(10,4,28,.55);color:var(--text);font-size:16px}
+.blood{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.blood button{padding:14px 0;border-radius:12px;border:1px solid var(--line);background:rgba(10,4,28,.55);
+  color:var(--text);font-size:16px;font-weight:700;cursor:pointer}
+.blood button.on{background:linear-gradient(135deg,#7c4dff,#b388ff);border-color:#d1bfff;color:#fff;
+  box-shadow:0 0 16px rgba(140,90,255,.55)}
+.field{margin-bottom:18px}
+.go{display:block;width:100%;padding:17px;border:0;border-radius:99px;cursor:pointer;
+  background:linear-gradient(135deg,#8e5bff,#c86bff);color:#fff;font-size:17px;font-weight:800;letter-spacing:.06em;
+  box-shadow:0 8px 26px rgba(150,80,255,.5)}
+.go:active{transform:scale(.99)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.7}
+#result{display:none}
+.profile{text-align:center}
+.profile .who{font-size:20px;font-weight:800;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(10,4,28,.45);color:var(--muted)}
+.chip b{color:var(--text)}
+.total{text-align:center}
+.total .k{font-size:13px;color:var(--muted);letter-spacing:.2em}
+.total .stars{font-size:34px;color:var(--gold);letter-spacing:6px;text-shadow:0 0 18px rgba(240,199,94,.55);margin:6px 0}
+.total .score{font-size:15px;color:var(--muted)}
+.total .msg{line-height:1.95;margin:14px 0 0;text-align:left}
+.axis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.axis{grid-template-columns:1fr}}
+.axis .card{margin:0;padding:18px}
+.axis .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.axis .name{font-weight:800}
+.axis .st{color:var(--gold);letter-spacing:2px;font-size:14px}
+.axis p{margin:0;line-height:1.85;font-size:14px;color:#e7defc}
+.lucky{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:480px){.lucky{grid-template-columns:repeat(2,1fr)}}
+.lucky .card{margin:0;padding:16px;text-align:center}
+.lucky .k{font-size:11px;color:var(--muted);letter-spacing:.15em;margin-bottom:6px}
+.lucky .v{font-weight:800;font-size:15px;line-height:1.5}
+.swatch{width:26px;height:26px;border-radius:50%;margin:0 auto 8px;border:2px solid rgba(255,255,255,.5)}
+.share{display:block;width:100%;padding:15px;border-radius:99px;border:1px solid var(--line);cursor:pointer;
+  background:rgba(10,4,28,.5);color:var(--text);font-size:15px;font-weight:700}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#f0c75e,#ffb84d);color:#2a1a02;font-weight:800;
+  border-radius:99px;padding:16px;text-decoration:none;margin:12px 0;box-shadow:0 8px 24px rgba(240,180,80,.35)}
+.sub{display:block;text-align:center;background:rgba(10,4,28,.5);color:var(--text);border:1px solid var(--line);
+  border-radius:99px;padding:14px;text-decoration:none;margin:10px 0}
+.pr{font-size:11px;color:var(--muted);text-align:center;margin:4px 0 0}
+.card h2{font-size:17px;margin:0 0 8px}
+.card .lead{line-height:1.85;margin:0;color:#e7defc;font-size:14px}
+footer{color:var(--muted);font-size:12px;line-height:1.8;margin-top:28px;text-align:center}
+footer a{color:var(--accent)}
+.fade{animation:fade .7s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="stars-bg" id="starsBg"></div>
 <main>
-<h1>🔮 今日の占い</h1>
-<p class="date" id="date"></p>
+  <div class="hero">
+    <div class="moon">🌙</div>
+    <h1>あなたの今日の運勢</h1>
+    <p>生年月日と血液型から、星座・干支・数秘術・九星気学を掛け合わせて占います。<br>同じ日でも、人によって結果は変わります。</p>
+  </div>
 
-<div class="box">
-<div class="k">総合運</div>
-<div class="stars" id="stars"></div>
-<p id="message" style="margin:8px 0 0"></p>
-</div>
+  <div class="card" id="formCard">
+    <div class="field">
+      <label for="birth">生年月日</label>
+      <input type="date" id="birth" min="1920-01-01" max="2026-12-31">
+    </div>
+    <div class="field">
+      <label>血液型</label>
+      <div class="blood" id="blood">
+        <button type="button" data-v="A">A型</button>
+        <button type="button" data-v="B">B型</button>
+        <button type="button" data-v="O">O型</button>
+        <button type="button" data-v="AB">AB型</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="name">名前・ニックネーム（任意）</label>
+      <input type="text" id="name" maxlength="20" placeholder="入れると結果の呼びかけに使います">
+    </div>
+    <button class="go" id="go">今日の運勢を占う</button>
+    <p class="note">入力した情報はこの端末の中だけで使われ、どこにも送信されません。</p>
+  </div>
 
-<div class="grid">
-<div class="box"><div class="k">ラッキーカラー</div><b id="color"></b></div>
-<div class="box"><div class="k">ラッキーアイテム</div><b id="item"></b></div>
-<div class="box"><div class="k">金運ひとこと</div><span id="money"></span></div>
-<div class="box"><div class="k">人間関係ひとこと</div><span id="relation"></span></div>
-</div>
+  <div id="result">
+    <div class="card profile fade">
+      <p class="who" id="who"></p>
+      <div class="chips" id="chips"></div>
+    </div>
 
-<div class="box" style="margin-top:16px">
-<b>もっと深く知りたいときは</b>
-<p style="margin:8px 0 4px">恋愛・仕事・お金の悩みは、占い師に直接相談するのが近道です。自宅から電話で相談できます。</p>
-<!-- ココナラ電話占い（A8.net） -->
-<a class="cta" href="https://px.a8.net/svt/ejp?a8mat=35Y4C9+6V0RGY+2PEO+69HA9" rel="nofollow noopener" target="_blank">電話占いをチェックする</a>
-<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=35Y4C9+6V0RGY+2PEO+69HA9" alt="">
-<p class="pr">PR（広告）</p>
-</div>
+    <div class="card total fade">
+      <div class="k">総 合 運</div>
+      <div class="stars" id="totalStars"></div>
+      <div class="score" id="totalScore"></div>
+      <p class="msg" id="totalMsg"></p>
+    </div>
 
-<div class="box">
-<b>運気を整えるアイテム</b>
-<p style="margin:8px 0 4px">パワーストーンやお香など、毎日の気分を整えるスピリチュアルグッズはこちら。</p>
-<a class="sub" href="https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%AF%E3%83%BC%E3%82%B9%E3%83%88%E3%83%BC%E3%83%B3+%E3%83%96%E3%83%AC%E3%82%B9%E3%83%AC%E3%83%83%E3%83%88&tag=museafi-22" rel="nofollow noopener" target="_blank">Amazonでパワーストーンを見る</a>
-<!-- 楽天市場（A8.net） -->
-<a class="sub" href="https://rpx.a8.net/svt/ejp?a8mat=4BIGB0+5560UY+2HOM+6B70I&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26120190891_4BIGB0_5560UY_2HOM_6B70I%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F" rel="nofollow noopener" target="_blank">楽天でスピリチュアルグッズを見る</a>
-<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIGB0+5560UY+2HOM+6B70I" alt="">
-<p class="pr">PR（広告）</p>
-</div>
+    <div class="axis" id="axis"></div>
 
-<footer>
-<p>※占いは娯楽としてお楽しみください。結果は日付から決まるもので、将来を保証するものではありません。大切な判断はご自身の責任でお願いします。</p>
-<p><a href="../">← 確率の現実LABO🧪 トップへ</a></p>
-</footer>
+    <div class="card fade" style="margin-top:16px">
+      <h2>✨ 今日のラッキー</h2>
+      <div class="lucky" id="lucky" style="margin-top:14px"></div>
+      <p class="lead" id="keyword" style="margin-top:16px"></p>
+    </div>
+
+    <button class="share" id="share">結果をシェアする</button>
+
+    <div class="card" style="margin-top:16px">
+      <h2>もっと深く知りたいときは</h2>
+      <p class="lead">恋愛・仕事・お金の悩みは、占い師に直接相談するのが近道です。自宅から電話で相談できます。</p>
+      <!-- ココナラ電話占い（A8.net） -->
+      <a class="cta" href="https://px.a8.net/svt/ejp?a8mat=35Y4C9+6V0RGY+2PEO+69HA9" rel="nofollow noopener" target="_blank">電話占いをチェックする</a>
+      <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=35Y4C9+6V0RGY+2PEO+69HA9" alt="">
+      <p class="pr">PR（広告）</p>
+    </div>
+
+    <div class="card">
+      <h2>運気を整えるアイテム</h2>
+      <p class="lead">パワーストーンやお香など、毎日の気分を整えるスピリチュアルグッズはこちら。</p>
+      <a class="sub" href="https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%AF%E3%83%BC%E3%82%B9%E3%83%88%E3%83%BC%E3%83%B3+%E3%83%96%E3%83%AC%E3%82%B9%E3%83%AC%E3%83%83%E3%83%88&tag=museafi-22" rel="nofollow noopener" target="_blank">Amazonでパワーストーンを見る</a>
+      <!-- 楽天市場（A8.net） -->
+      <a class="sub" href="https://rpx.a8.net/svt/ejp?a8mat=4BIGB0+5560UY+2HOM+6B70I&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26120190891_4BIGB0_5560UY_2HOM_6B70I%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F" rel="nofollow noopener" target="_blank">楽天でスピリチュアルグッズを見る</a>
+      <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIGB0+5560UY+2HOM+6B70I" alt="">
+      <p class="pr">PR（広告）</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>※占いは娯楽としてお楽しみください。結果は生年月日・血液型・日付から決まるもので、将来を保証するものではありません。大切な判断はご自身の責任でお願いします。</p>
+    <p><a href="../">← 確率の現実LABO🧪 トップへ</a></p>
+  </footer>
 </main>
 <script>
 (function(){
-  var now=new Date();
-  var seed=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
-  function rnd(n){seed=(seed*1103515245+12345)%2147483648;return seed%n;}
-  var msgs=[
-    "焦らず整える日。手をつけかけのことを1つ片づけると、流れが軽くなります。",
-    "人の言葉にヒントがある日。聞き流さず、メモしておくと後で効きます。",
-    "思い切った一歩が吉。ただし大きな買い物は一晩置いてから。",
-    "守りが強い日。約束と期限を守ることが、そのまま信頼に変わります。",
-    "気分転換が運を呼ぶ日。いつもと違う道や店を選んでみて。",
-    "集中力が高まる日。難しい作業は午前中に片づけるのがおすすめ。",
-    "感謝を言葉にする日。短い一言が、思った以上に返ってきます。",
-    "情報収集が吉の日。気になっていたことを調べると、次の一手が見えます。"
+  // 星空背景
+  var bg=document.getElementById("starsBg");
+  for(var i=0;i<70;i++){var s=document.createElement("i");var z=Math.random()*2+1;
+    s.style.width=s.style.height=z+"px";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
+    s.style.animationDelay=(Math.random()*3)+"s";bg.appendChild(s);}
+
+  var blood="";
+  var bloodBtns=document.querySelectorAll("#blood button");
+  bloodBtns.forEach(function(b){b.addEventListener("click",function(){
+    bloodBtns.forEach(function(x){x.classList.remove("on")});b.classList.add("on");blood=b.dataset.v;});});
+
+  // 保存済み入力を復元
+  try{
+    var saved=JSON.parse(localStorage.getItem("uranai-input")||"null");
+    if(saved){
+      document.getElementById("birth").value=saved.birth||"";
+      document.getElementById("name").value=saved.name||"";
+      if(saved.blood){blood=saved.blood;
+        bloodBtns.forEach(function(x){if(x.dataset.v===blood)x.classList.add("on")});}
+    }
+  }catch(e){}
+
+  function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+    return h>>>0;}
+  function rng(seed){var s=seed>>>0;return function(n){s=(Math.imul(s,1103515245)+12345)>>>0;
+    return Math.floor(s/65536)%n;};}
+  function digitSum(n){var s=0;String(n).split("").forEach(function(c){s+=+c});return s;}
+  function reduceNum(n,keepMaster){while(n>9){if(keepMaster&&(n===11||n===22||n===33))break;n=digitSum(n);}return n;}
+
+  var zodiacNames=["山羊座","水瓶座","魚座","牡羊座","牡牛座","双子座","蟹座","獅子座","乙女座","天秤座","蠍座","射手座"];
+  var zodiacEdge=[19,18,20,19,20,21,22,22,22,23,22,21];
+  function zodiac(m,d){return zodiacNames[d<=zodiacEdge[m-1]?m-1:m%12];}
+  var eto=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  var honmeiNames=["","一白水星","二黒土星","三碧木星","四緑木星","五黄土星","六白金星","七赤金星","八白土星","九紫火星"];
+  function honmei(y,m,d){var yy=(m*100+d<204)?y-1:y;var s=reduceNum(digitSum(yy),false);
+    var n=11-s;if(n>9)n-=9;return n;}
+  var bloodTrait={A:"丁寧で気配り上手",B:"自由で発想豊か",O:"おおらかで行動派",AB:"冷静で独特の視点"};
+
+  var totalMsgs=[
+    "星の巡りが味方する日。迷っていたことに踏み出すと、思ったより軽く進みます。周りの反応も温かいので、遠慮せず声をかけてみて。",
+    "整えることが運を呼ぶ日。身の回りと予定を少し片づけるだけで、気持ちの余裕が戻ってきます。焦って決めるより、順番を決めるのが吉。",
+    "人の言葉にヒントが隠れている日。何気ない一言をメモしておくと、後で効いてきます。聞く姿勢が、今日のあなたを助けます。",
+    "守りが強い日。約束と期限を守ることが、そのまま信頼に変わります。派手な動きより、確実な一歩を積み重ねて。",
+    "気分転換が流れを変える日。いつもと違う道、違う店、違う順番。小さな変化が、停滞していたことに風を通します。",
+    "集中力が高まる日。難しい作業は午前中に片づけるのがおすすめ。終わったあとの達成感が、夜のリラックスを深くします。",
+    "感謝を言葉にする日。短い一言が、思った以上に返ってきます。人との距離が縮まるきっかけは、案外シンプルなものです。",
+    "情報収集が吉の日。気になっていたことを調べると、次の一手が見えてきます。調べたことを誰かに話すと、さらに整理されます。",
+    "直感が冴える日。理由は説明できなくても「こっち」と感じた方を選んでみて。ただし大きな出費だけは一晩置いてから。",
+    "静かな充実の日。目立つ成果はなくても、内側では着実に整っています。早めに休むことが、明日の運を育てます。",
+    "挑戦が報われやすい日。少し背伸びした目標でも、手が届く感覚があります。失敗しても笑える範囲で、思い切ってみて。",
+    "縁が動く日。久しぶりの連絡や、偶然の再会に意味があります。返事は短くても早めに返すのが吉。"
   ];
-  var colors=["ゴールド","ラベンダー","深緑","ワインレッド","空色","白","ネイビー","コーラルピンク"];
-  var items=["お気に入りのマグカップ","ハンカチ","小さなノート","ミント系の香り","腕時計","文庫本","温かいお茶","キーホルダー"];
-  var money=["小さな節約が効く日。使わないサブスクを見直して。","財布の中を整えると金運も整います。","値段より長く使えるかを基準に。","衝動買いは明日に回すと吉。"];
-  var relation=["聞く側に回ると好印象。","久しぶりの人に短く連絡を。","頼みごとは具体的に伝えると通りやすい日。","一人の時間も大切に。無理に合わせなくてOK。"];
-  var star=3+rnd(3);
-  document.getElementById("date").textContent=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日の運勢";
-  document.getElementById("stars").textContent="★".repeat(star)+"☆".repeat(5-star);
-  document.getElementById("message").textContent=msgs[rnd(msgs.length)];
-  document.getElementById("color").textContent=colors[rnd(colors.length)];
-  document.getElementById("item").textContent=items[rnd(items.length)];
-  document.getElementById("money").textContent=money[rnd(money.length)];
-  document.getElementById("relation").textContent=relation[rnd(relation.length)];
+  var axisData=[
+    {name:"💕 恋愛運",msgs:[
+      "素直な一言が距離を縮めます。駆け引きより、正直さが効く日。",
+      "相手の話を最後まで聞くと、好印象。相づちを少し多めに。",
+      "身だしなみを整えると気分も上がります。鏡の前で笑顔の練習を。",
+      "無理に合わせなくて大丈夫。自分のペースを守ることが魅力になります。",
+      "感謝を伝えると関係が温まります。短いメッセージでも十分です。",
+      "新しい出会いの気配。いつもと違う場所に顔を出してみて。",
+      "誤解が生まれやすい日。大事な話は言葉を足して、丁寧に。",
+      "一人の時間も大切に。心が満たされると、優しさも自然に出ます。"]},
+    {name:"💼 仕事運",msgs:[
+      "段取りが冴える日。朝に優先順位を決めると、一日が軽くなります。",
+      "確認を怠らないことが評価につながります。送信前に一呼吸を。",
+      "アイデアが浮かびやすい日。メモして、形にするのは明日でもOK。",
+      "頼みごとは具体的に伝えると通りやすい日。期限も一緒に伝えて。",
+      "集中できる環境作りが鍵。通知を切る時間を30分作ってみて。",
+      "周りの助けを借りると早い日。一人で抱え込まないで。",
+      "小さな改善が大きな差に。気になっていた手順を見直してみて。",
+      "無理な引き受けは禁物。断る勇気が、明日の余裕を作ります。"]},
+    {name:"💰 金運",msgs:[
+      "小さな節約が効く日。使わないサブスクを見直してみて。",
+      "財布の中を整えると、お金の流れも整います。レシートは処分を。",
+      "値段より「長く使えるか」を基準に選ぶと満足度が高い日。",
+      "衝動買いは明日に回すと吉。一晩置くと欲しい気持ちが落ち着きます。",
+      "将来への小さな投資が吉。本や道具など、自分を育てる出費は◎。",
+      "お得情報に敏感になれる日。ただし条件の確認は忘れずに。",
+      "人への小さな奢りが巡り巡って返ってくる日。無理のない範囲で。",
+      "家計を眺めるだけでも効果あり。数字を見ると無駄が減ります。"]},
+    {name:"🌿 健康運",msgs:[
+      "水分補給をこまめに。体の巡りが整うと気分も軽くなります。",
+      "軽いストレッチが吉。肩と首を回すだけでも違います。",
+      "睡眠を優先する日。寝る前のスマホは少し早めに置いて。",
+      "温かい飲み物でほっと一息。冷えは万病のもとです。",
+      "歩く量を少し増やすと吉。一駅分歩くくらいで十分です。",
+      "目を休める時間を。遠くを眺めると頭もすっきりします。",
+      "食事はゆっくり噛んで。胃腸への負担が減って調子が上がります。",
+      "深呼吸を3回。緊張がほぐれて、姿勢も整います。"]}
+  ];
+  var colors=[["ラベンダー","#b388ff"],["ゴールド","#f0c75e"],["深緑","#2e7d5b"],["ワインレッド","#8e2a4a"],
+    ["空色","#7ec8f7"],["白","#ffffff"],["ネイビー","#2a3a8f"],["コーラルピンク","#ff9e8a"],
+    ["ミントグリーン","#8fe3c0"],["アメジスト","#9b59d0"],["シルバー","#c0c8d8"],["テラコッタ","#c96f4a"]];
+  var items=["お気に入りのマグカップ","ハンカチ","小さなノート","ミント系の香り","腕時計","文庫本",
+    "温かいお茶","キーホルダー","観葉植物","キャンドル","万年筆","スカーフ","水晶の小物","アロマオイル"];
+  var directions=["北","北東","東","南東","南","南西","西","北西"];
+  var times=["朝7時台","午前10時台","正午ごろ","午後3時台","夕方5時台","夜8時台"];
+  var keywords=["整える","一歩踏み出す","聞く","手放す","感謝する","集中する","休む","つながる",
+    "調べる","笑う","選ぶ","待つ"];
+
+  function starStr(n){return "★".repeat(n)+"☆".repeat(5-n);}
+
+  var lastShare="";
+  function fortune(){
+    var birth=document.getElementById("birth").value;
+    var name=document.getElementById("name").value.trim();
+    if(!birth){alert("生年月日を入れてください");return;}
+    if(!blood){alert("血液型を選んでください");return;}
+    try{localStorage.setItem("uranai-input",JSON.stringify({birth:birth,blood:blood,name:name}));}catch(e){}
+
+    var p=birth.split("-"),y=+p[0],m=+p[1],d=+p[2];
+    var now=new Date();
+    var today=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+    var z=zodiac(m,d), e=eto[(y-4)%12], h=honmei(y,m,d);
+    var life=reduceNum(digitSum(y)+digitSum(m)+digitSum(d),true);
+    var personalDay=reduceNum(digitSum(m)+digitSum(d)+digitSum(today),false);
+
+    // 人×日でほぼ一意になるシード
+    var seed=hash(birth+"|"+blood+"|"+name+"|"+today);
+    var r=rng(seed);
+    // 軸ごとに独立した乱数列（順番に依存しない）
+    function axisRng(i){return rng(hash(seed+"|axis"+i));}
+
+    document.getElementById("who").textContent=
+      (name?name+"さんの":"あなたの")+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日の運勢";
+    document.getElementById("chips").innerHTML=
+      "<span class='chip'>星座 <b>"+z+"</b></span>"+
+      "<span class='chip'>干支 <b>"+e+"年</b></span>"+
+      "<span class='chip'>血液型 <b>"+blood+"型</b>（"+bloodTrait[blood]+"）</span>"+
+      "<span class='chip'>数秘術 <b>運命数"+life+"</b></span>"+
+      "<span class='chip'>九星気学 <b>"+honmeiNames[h]+"</b></span>"+
+      "<span class='chip'>今日の数 <b>"+personalDay+"</b></span>";
+
+    var scores=[],axisHtml="";
+    axisData.forEach(function(ax,i){
+      var ar=axisRng(i);
+      var sc=1+ar(5); // 1..5
+      // 運命数・本命星・今日の数との相性で微調整（人ごとに偏りが出る）
+      if((life+personalDay+i)%7===0&&sc<5)sc++;
+      if((h+blood.charCodeAt(0)+i)%11===0&&sc>1)sc--;
+      scores.push(sc);
+      axisHtml+="<div class='card fade'><div class='head'><span class='name'>"+ax.name+
+        "</span><span class='st'>"+starStr(sc)+"</span></div><p>"+ax.msgs[ar(ax.msgs.length)]+"</p></div>";
+    });
+    document.getElementById("axis").innerHTML=axisHtml;
+
+    var avg=scores.reduce(function(a,b){return a+b},0)/scores.length;
+    var total=Math.max(1,Math.min(5,Math.round(avg)));
+    document.getElementById("totalStars").textContent=starStr(total);
+    document.getElementById("totalScore").textContent="運勢スコア "+Math.round(avg*20)+" / 100";
+    document.getElementById("totalMsg").textContent=totalMsgs[r(totalMsgs.length)];
+
+    var c=colors[r(colors.length)];
+    var lucky=[
+      ["ラッキーカラー","<div class='swatch' style='background:"+c[1]+"'></div>"+c[0]],
+      ["ラッキーアイテム",items[r(items.length)]],
+      ["ラッキーナンバー",String(1+r(99))],
+      ["ラッキー方位",directions[r(directions.length)]],
+      ["ラッキータイム",times[r(times.length)]],
+      ["開運フード",["味噌汁","旬の果物","温かいスープ","発酵食品","緑の野菜","柑橘類","ナッツ","ハーブティー"][r(8)]]
+    ];
+    document.getElementById("lucky").innerHTML=lucky.map(function(x){
+      return "<div class='card'><div class='k'>"+x[0]+"</div><div class='v'>"+x[1]+"</div></div>";}).join("");
+    var kw=keywords[r(keywords.length)];
+    document.getElementById("keyword").innerHTML="今日のキーワードは<b>「"+kw+"」</b>。"+
+      z+"×"+blood+"型のあなたらしく、無理のないペースでどうぞ。";
+
+    lastShare="🔮 "+(name?name+"さんの":"私の")+"今日の運勢は"+starStr(total)+
+      "（スコア"+Math.round(avg*20)+"/100）\nラッキーカラーは"+c[0]+"、キーワードは「"+kw+"」\n"+
+      "https://kakugen-labo.github.io/uranai/";
+
+    var res=document.getElementById("result");
+    res.style.display="block";
+    res.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  document.getElementById("go").addEventListener("click",fortune);
+  document.getElementById("share").addEventListener("click",function(){
+    if(navigator.share){navigator.share({text:lastShare}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(lastShare).then(function(){
+      alert("結果をコピーしました");});}
+  });
+
+  // 前回入力があれば自動で結果表示
+  if(document.getElementById("birth").value&&blood){fortune();}
 })();
 </script>
 </body>
