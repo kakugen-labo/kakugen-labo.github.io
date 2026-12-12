@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日の占い｜毎日の運勢とラッキーアイテム｜確率の現実LABO🧪</title>
+<meta name="description" content="毎朝更新の今日の運勢。総合運・仕事運・金運・恋愛運とラッキーカラー、ラッキーアイテムを無料でチェック。電話占いの案内も。">
+<link rel="canonical" href="https://kakugen-labo.github.io/uranai/">
+<meta property="og:title" content="今日の占い｜確率の現実LABO🧪">
+<meta property="og:description" content="毎朝更新の今日の運勢とラッキーアイテム。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kakugen-labo.github.io/uranai/">
+<style>
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#14101f;color:#f2eef8}
+main{max-width:680px;margin:0 auto;padding:32px 18px 56px}
+h1{font-size:26px;margin:0 0 6px}.date{color:#c9bfe0;margin:0 0 24px}
+.box{background:#201839;border:1px solid #3a2d63;border-radius:16px;padding:22px;margin:0 0 16px;line-height:1.9}
+.stars{color:#e8c15a;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.grid .box{margin:0}.k{font-size:12px;color:#c9bfe0}
+.cta{display:block;text-align:center;background:#e8c15a;color:#241a05;font-weight:800;border-radius:99px;padding:16px;text-decoration:none;margin:10px 0}
+.sub{display:block;text-align:center;background:#2b2148;color:#f2eef8;border:1px solid #4a3a7d;border-radius:99px;padding:14px;text-decoration:none;margin:10px 0}
+.pr{font-size:11px;color:#9a8fc0;text-align:center}
+footer{color:#8d81b3;font-size:12px;line-height:1.8;margin-top:28px}
+footer a{color:#c9bfe0}
+</style>
+</head>
+<body>
+<main>
+<h1>🔮 今日の占い</h1>
+<p class="date" id="date"></p>
+
+<div class="box">
+<div class="k">総合運</div>
+<div class="stars" id="stars"></div>
+<p id="message" style="margin:8px 0 0"></p>
+</div>
+
+<div class="grid">
+<div class="box"><div class="k">ラッキーカラー</div><b id="color"></b></div>
+<div class="box"><div class="k">ラッキーアイテム</div><b id="item"></b></div>
+<div class="box"><div class="k">金運ひとこと</div><span id="money"></span></div>
+<div class="box"><div class="k">人間関係ひとこと</div><span id="relation"></span></div>
+</div>
+
+<div class="box" style="margin-top:16px">
+<b>もっと深く知りたいときは</b>
+<p style="margin:8px 0 4px">恋愛・仕事・お金の悩みは、占い師に直接相談するのが近道です。自宅から電話で相談できます。</p>
+<!-- A8で新サイト登録後、ココナラ電話占いのリンクに差し替え -->
+<a class="cta" href="{{COCONALA_A8_LINK}}" rel="nofollow noopener" target="_blank">電話占いをチェックする</a>
+<p class="pr">PR（広告）</p>
+</div>
+
+<div class="box">
+<b>運気を整えるアイテム</b>
+<p style="margin:8px 0 4px">パワーストーンやお香など、毎日の気分を整えるスピリチュアルグッズはこちら。</p>
+<a class="sub" href="https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%AF%E3%83%BC%E3%82%B9%E3%83%88%E3%83%BC%E3%83%B3+%E3%83%96%E3%83%AC%E3%82%B9%E3%83%AC%E3%83%83%E3%83%88&tag=museafi-22" rel="nofollow noopener" target="_blank">Amazonでパワーストーンを見る</a>
+<!-- A8で新サイト登録後、楽天アフィリエイトのリンクに差し替え -->
+<a class="sub" href="{{RAKUTEN_A8_LINK}}" rel="nofollow noopener" target="_blank">楽天でスピリチュアルグッズを見る</a>
+<p class="pr">PR（広告）</p>
+</div>
+
+<footer>
+<p>※占いは娯楽としてお楽しみください。結果は日付から決まるもので、将来を保証するものではありません。大切な判断はご自身の責任でお願いします。</p>
+<p><a href="../">← 確率の現実LABO🧪 トップへ</a></p>
+</footer>
+</main>
+<script>
+(function(){
+  var now=new Date();
+  var seed=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+  function rnd(n){seed=(seed*1103515245+12345)%2147483648;return seed%n;}
+  var msgs=[
+    "焦らず整える日。手をつけかけのことを1つ片づけると、流れが軽くなります。",
+    "人の言葉にヒントがある日。聞き流さず、メモしておくと後で効きます。",
+    "思い切った一歩が吉。ただし大きな買い物は一晩置いてから。",
+    "守りが強い日。約束と期限を守ることが、そのまま信頼に変わります。",
+    "気分転換が運を呼ぶ日。いつもと違う道や店を選んでみて。",
+    "集中力が高まる日。難しい作業は午前中に片づけるのがおすすめ。",
+    "感謝を言葉にする日。短い一言が、思った以上に返ってきます。",
+    "情報収集が吉の日。気になっていたことを調べると、次の一手が見えます。"
+  ];
+  var colors=["ゴールド","ラベンダー","深緑","ワインレッド","空色","白","ネイビー","コーラルピンク"];
+  var items=["お気に入りのマグカップ","ハンカチ","小さなノート","ミント系の香り","腕時計","文庫本","温かいお茶","キーホルダー"];
+  var money=["小さな節約が効く日。使わないサブスクを見直して。","財布の中を整えると金運も整います。","値段より長く使えるかを基準に。","衝動買いは明日に回すと吉。"];
+  var relation=["聞く側に回ると好印象。","久しぶりの人に短く連絡を。","頼みごとは具体的に伝えると通りやすい日。","一人の時間も大切に。無理に合わせなくてOK。"];
+  var star=3+rnd(3);
+  document.getElementById("date").textContent=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日の運勢";
+  document.getElementById("stars").textContent="★".repeat(star)+"☆".repeat(5-star);
+  document.getElementById("message").textContent=msgs[rnd(msgs.length)];
+  document.getElementById("color").textContent=colors[rnd(colors.length)];
+  document.getElementById("item").textContent=items[rnd(items.length)];
+  document.getElementById("money").textContent=money[rnd(money.length)];
+  document.getElementById("relation").textContent=relation[rnd(relation.length)];
+})();
+</script>
+</body>
+</html>
